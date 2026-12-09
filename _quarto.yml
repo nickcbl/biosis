@@ -1,6 +1,15 @@
 project:
   type: website
 
+# Questões com correção automática (extensão em _extensions/quiz)
+filters:
+  - quiz
+
+# Para ativar a correção de questões discursivas por IA, descomente e
+# coloque a URL do seu Cloudflare Worker (veja _extensions/quiz/worker/README.md)
+# quiz:
+#   ia-endpoint: https://corretor-biosis.SEU-USUARIO.workers.dev
+
 publish:
   gh-pages:
     branch: biosite

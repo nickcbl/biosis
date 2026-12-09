@@ -1,0 +1,13 @@
+name = "corretor-biosis"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[ai]
+binding = "AI"
+
+[vars]
+# Sites autorizados a usar o corretor (separados por vírgula)
+ALLOWED_ORIGINS = "https://nickcbl.github.io,http://localhost:4200"
+# Modelo do Workers AI. Alternativa mais forte (e ~5x mais cara em cota):
+# "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+MODEL = "@cf/google/gemma-4-26b-a4b-it"

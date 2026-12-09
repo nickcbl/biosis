@@ -260,6 +260,126 @@ COVID-19 e ACE2: a modelagem sistêmica revelou que a proteína **TMPRSS2** faci
 
 ---
 
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 1"}
+
+::: {.questao}
+Segundo a Biologia de Sistemas, o que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente que se mantém igual quando ele é isolado do sistema.
+- [x] É uma característica que surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É qualquer propriedade que pode ser medida experimentalmente em larga escala, como dados ômicos.
+- [ ] É o resultado da soma linear das atividades de cada componente do sistema.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002). Por isso não são explicadas pela simples soma das partes, ideia central do holismo.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+O reducionismo parte do pressuposto de que compreender cada parte de um sistema biológico, isoladamente, levará à compreensão do todo.
+
+::: {.explicacao}
+Verdadeiro. Essa é a definição de reducionismo usada no módulo, em contraponto ao holismo, que foca nas interações e nas propriedades emergentes.
+:::
+:::
+
+::: {.questao}
+Qual sequência representa corretamente o **ciclo iterativo de trabalho** da Biologia de Sistemas?
+
+- [ ] Validação experimental → Teoria → Refinamento → Modelagem
+- [ ] Modelagem → Teoria → Refinamento → Validação experimental
+- [x] Teoria → Modelagem → Validação experimental → Refinamento do modelo ou teoria
+- [ ] Teoria → Validação experimental → Modelagem → Publicação
+
+::: {.explicacao}
+O ciclo começa na teoria, que é formalizada em um modelo (analítico ou computacional). O modelo gera previsões que são validadas experimentalmente, e os resultados levam ao refinamento do modelo ou da teoria, reiniciando o ciclo.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença conceitual entre a Biologia de Sistemas e a Bioinformática é que apenas a Biologia de Sistemas utiliza computadores e bancos de dados.
+
+::: {.explicacao}
+Falso. As duas áreas usam ferramentas computacionais. A diferença conceitual destacada no módulo é o **foco na dinâmica e na interação** entre os componentes do sistema estudado.
+:::
+:::
+
+::: {.questao}
+No modelo de **reação-difusão** proposto por Alan Turing (1952), padrões espaciais estáveis surgem porque:
+
+- [ ] o ativador se difunde mais rápido que o inibidor, espalhando o padrão por todo o tecido.
+- [x] o ativador reforça sua própria produção, enquanto o inibidor o suprime e se difunde mais rapidamente.
+- [ ] os dois morfógenos se difundem na mesma velocidade, mantendo o sistema homogêneo.
+- [ ] o padrão é determinado diretamente pela sequência de DNA de cada célula, sem interação entre moléculas.
+
+::: {.explicacao}
+A combinação de **autoativação local** com **inibição de longo alcance** (inibidor mais difusível) faz pequenas perturbações em um meio homogêneo crescerem até formar listras ou manchas estáveis.
+:::
+:::
+
+::: {.questao}
+O modelo de Hodgkin e Huxley (1952) é considerado um marco da Biologia de Sistemas porque:
+
+- [ ] sequenciou pela primeira vez os genes dos canais iônicos de sódio e potássio.
+- [ ] descreveu qualitativamente o comportamento de redes neurais em mamíferos.
+- [x] combinou experimentos de *voltage clamp* com equações diferenciais para descrever quantitativamente o potencial de ação.
+- [ ] propôs a Teoria Geral dos Sistemas aplicada ao sistema nervoso.
+
+::: {.explicacao}
+Foi um dos primeiros **modelos matemáticos quantitativos** de um processo biológico, integrando dados experimentais (axônio gigante da lula) e modelagem da dinâmica dos canais de Na⁺ e K⁺.
+:::
+:::
+
+::: {.questao}
+Quais das contribuições abaixo estão associadas a **Hiroaki Kitano**? (Marque todas as corretas.)
+
+- [x] O software *CellDesigner*, para modelagem de redes biológicas.
+- [x] O padrão *SBML* (*Systems Biology Markup Language*).
+- [ ] A Teoria Geral dos Sistemas.
+- [ ] O modelo matemático da função cardíaca (1960).
+
+::: {.explicacao}
+CellDesigner e SBML estão ligados a Kitano. A Teoria Geral dos Sistemas é de **Ludwig von Bertalanffy**, e o modelo da função cardíaca é de **Denis Noble**.
+:::
+:::
+
+::: {.questao}
+Uma equipe parte de dados de sequenciamento de tumores e de perfis de expressão gênica para reconstruir uma rede de interações e, a partir dela, propor alvos terapêuticos. Essa estratégia corresponde à abordagem:
+
+- [x] *Top-down*
+- [ ] *Bottom-up*
+- [ ] *Middle-out*
+- [ ] Reducionista clássica
+
+::: {.explicacao}
+A abordagem *top-down* parte de **dados ômicos em larga escala** para reconstruir uma visão global do sistema e só depois investigar componentes individuais.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+Na abordagem *middle-out*, a modelagem pode começar em qualquer nível de organização (molécula, célula, órgão), sem assumir prioridade causal entre os níveis.
+
+::: {.explicacao}
+Verdadeiro. Esse é o conceito proposto por Denis Noble, em contraponto às abordagens *bottom-up* e *top-down*.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Explique a diferença entre as visões **holista** e **reducionista** no estudo de sistemas biológicos e dê um exemplo, de preferência ligado à Biotecnologia, em que uma propriedade emergente só pode ser compreendida a partir das interações entre os componentes.
+
+::: {.gabarito}
+**Resposta esperada:** o reducionismo estuda os componentes isoladamente, assumindo que entender cada parte explica o todo; o holismo considera que as interações entre as partes geram propriedades emergentes, que não existem nos componentes isolados. Um bom exemplo cita uma propriedade que depende da rede de interações, como o fluxo da glicólise (resultado da ação coordenada das 10 enzimas), a produção de um metabólito de interesse em uma linhagem industrial (que depende de toda a rede metabólica, como nos modelos *Yeast8*) ou a resistência bacteriana por alterações coordenadas na expressão gênica.
+
+**Critérios:** (1) define corretamente reducionismo; (2) define corretamente holismo e propriedade emergente; (3) apresenta exemplo pertinente e explica por que ele depende das interações.
+:::
+:::
+
+:::
+
+---
+
 # Referências
 
 1. BRUGGEMAN, F. J.; WESTERHOFF, H. V. The nature of systems biology. *Trends in Microbiology*, v. 15, n. 1, p. 45–50, 2007.
