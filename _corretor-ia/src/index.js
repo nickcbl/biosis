@@ -38,7 +38,7 @@ function extrairJSON(texto) {
 
 export default {
   async fetch(request, env) {
-    const permitidos = (env.ALLOWED_ORIGINS || '').split(',').map((s) => s.trim()).filter(Boolean);
+    const permitidos = (env.ALLOWED_ORIGINS || 'https://nickcbl.github.io,http://localhost:4200').split(',').map((s) => s.trim()).filter(Boolean);
     const origin = request.headers.get('Origin') || '';
     const ok = permitidos.includes(origin);
     const corsOrigin = ok ? origin : permitidos[0] || '*';

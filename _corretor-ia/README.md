@@ -15,7 +15,30 @@ este Worker, que roda na conta Cloudflare do professor e não expõe nenhuma cha
 - Quando a cota acaba, o site mostra uma mensagem e o aluno ainda pode ver a
   resposta esperada. Nada é cobrado se você não cadastrar forma de pagamento.
 
-## Como publicar (uma vez só, ~10 minutos)
+## Como publicar pelo navegador (sem instalar nada)
+
+1. Crie a conta gratuita em <https://dash.cloudflare.com/sign-up> (só e-mail e senha) e confirme o e-mail.
+2. No painel, abra **Workers & Pages** → **Create application** e escolha
+   o modelo **Hello World** (Worker simples). Dê o nome `corretor-biosis` e
+   clique em **Deploy**. Na primeira vez, a Cloudflare pede para escolher o
+   subdomínio `*.workers.dev` (por exemplo, `nickcbl`).
+3. Abra o Worker e clique em **Edit code**. Apague o código de exemplo, cole
+   todo o conteúdo de `src/index.js` e clique em **Deploy**.
+4. Volte ao Worker → **Settings** → **Bindings** → **Add binding** →
+   **Workers AI**. No nome da variável, escreva exatamente `AI` e salve
+   (isso faz um novo deploy sozinho).
+5. Copie a URL do Worker (algo como `https://corretor-biosis.nickcbl.workers.dev`) e coloque no `_quarto.yml`:
+
+   ```yaml
+   quiz:
+     ia-endpoint: https://corretor-biosis.nickcbl.workers.dev
+   ```
+
+As variáveis `ALLOWED_ORIGINS` e `MODEL` são opcionais (em Settings →
+Variables and Secrets). Sem elas, o Worker aceita só `nickcbl.github.io` e
+`localhost:4200` e usa o modelo Gemma.
+
+## Como publicar pela linha de comando (alternativa, ~10 minutos)
 
 1. Crie uma conta gratuita em <https://dash.cloudflare.com/sign-up>.
 2. Instale o Node.js e rode, dentro desta pasta:

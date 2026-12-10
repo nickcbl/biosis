@@ -49,3 +49,26 @@ quando o aluno clica em "Ver resposta esperada").
 - `titulo` é opcional.
 - Correção de discursivas por IA: veja `_corretor-ia/README.md`. Sem o
   endpoint configurado, o aluno escreve a resposta e compara com o gabarito.
+
+## Slides RevealJS e placar geral
+
+Em slides, cada questão costuma ficar num slide. Use um bloco `.quiz` por
+slide com `placar="false"` e, num slide final, um placar que soma todos:
+
+```markdown
+## Questão 1
+
+::: {.quiz placar="false"}
+::: {.questao}
+...
+:::
+:::
+
+## Resultado
+
+::: {.placar-geral titulo="Seu resultado"}
+:::
+```
+
+O `.placar-geral` também funciona em páginas comuns, somando todos os blocos
+`.quiz` da página.

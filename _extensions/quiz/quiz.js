@@ -31,21 +31,21 @@
     return s === b.slice().sort().join(',');
   }
 
-  function initQuiz(quiz) {
-    var id = quiz.getAttribute('data-quiz');
-    var storeKey = 'quiz:' + location.pathname + ':' + id;
-    var state = {};
-    try { state = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch (e) { state = {}; }
-    function save() { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) { } }
+  var registro = [];
+  var gerais = [];
+  function atualizarTodos() {
+    registro.forEach(function (r) { r.atualizar(); });
+    if (gerais.length) {
+      var c = { total: 0, certas: 0, erradas: 0 };
+      registro.forEach(function (r) { var x = r.contagem(); c.total += x.total; c.certas += x.certas; c.erradas += x.erradas; });
+      gerais.forEach(function (u) { u(c); });
+    }
+  }
 
-    var questoes = Array.prototype.slice.call(quiz.querySelectorAll('.quiz-questao'));
-    var objetivas = questoes.filter(function (q) { return q.getAttribute('data-tipo') !== 'discursiva'; });
-    var discursivas = questoes.filter(function (q) { return q.getAttribute('data-tipo') === 'discursiva'; });
-
-    // ---------- Placar ----------
+  function criarPlacar(tituloTxt, onReset) {
     var placar = el('div', 'quiz-placar');
     placar.setAttribute('aria-live', 'polite');
-    var titulo = el('div', 'quiz-placar-titulo', quiz.getAttribute('data-titulo') || 'Questões do módulo');
+    var titulo = el('div', 'quiz-placar-titulo', tituloTxt);
     var nums = el('div', 'quiz-placar-numeros');
     function stat(label, cls) {
       var box = el('div', 'quiz-stat ' + cls);
@@ -66,37 +66,62 @@
     var msg = el('div', 'quiz-placar-msg');
     var reset = el('button', 'quiz-btn quiz-btn-sec', 'Refazer questões');
     reset.type = 'button';
-    reset.addEventListener('click', function () {
-      state = {}; save();
-      objetivas.forEach(resetQuestao);
-      atualizarPlacar();
-    });
+    reset.addEventListener('click', onReset);
     placar.appendChild(titulo); placar.appendChild(nums); placar.appendChild(barra);
     placar.appendChild(msg); placar.appendChild(reset);
-    quiz.insertBefore(placar, quiz.firstChild);
-
-    function atualizarPlacar() {
-      var total = objetivas.length, certas = 0, erradas = 0;
-      objetivas.forEach(function (q) {
-        var s = state[q.getAttribute('data-n')];
-        if (s && s.ok === true) certas++;
-        else if (s && s.ok === false) erradas++;
-      });
-      var resp = certas + erradas;
-      vTotal.textContent = total;
+    function update(c) {
+      var resp = c.certas + c.erradas;
+      vTotal.textContent = c.total;
       vResp.textContent = resp;
-      vCertas.textContent = certas;
-      vErradas.textContent = erradas;
-      barCertas.style.width = total ? (100 * certas / total) + '%' : '0';
-      barErradas.style.width = total ? (100 * erradas / total) + '%' : '0';
-      if (total && resp === total) {
-        var pct = Math.round(100 * certas / total);
-        msg.textContent = 'Você concluiu! Aproveitamento: ' + pct + '% (' + certas + ' de ' + total + ').';
+      vCertas.textContent = c.certas;
+      vErradas.textContent = c.erradas;
+      barCertas.style.width = c.total ? (100 * c.certas / c.total) + '%' : '0';
+      barErradas.style.width = c.total ? (100 * c.erradas / c.total) + '%' : '0';
+      if (c.total && resp === c.total) {
+        msg.textContent = 'Você concluiu! Aproveitamento: ' + Math.round(100 * c.certas / c.total) + '% (' + c.certas + ' de ' + c.total + ').';
       } else {
-        msg.textContent = total ? 'Faltam ' + (total - resp) + ' questão(ões).' : '';
+        msg.textContent = c.total ? 'Faltam ' + (c.total - resp) + ' questão(ões).' : '';
       }
       reset.style.display = resp > 0 ? '' : 'none';
     }
+    return { el: placar, update: update };
+  }
+
+  function initQuiz(quiz) {
+    var id = quiz.getAttribute('data-quiz');
+    var storeKey = 'quiz:' + location.pathname + ':' + id;
+    var state = {};
+    try { state = JSON.parse(localStorage.getItem(storeKey)) || {}; } catch (e) { state = {}; }
+    function save() { try { localStorage.setItem(storeKey, JSON.stringify(state)); } catch (e) { } }
+
+    var questoes = Array.prototype.slice.call(quiz.querySelectorAll('.quiz-questao'));
+    var objetivas = questoes.filter(function (q) { return q.getAttribute('data-tipo') !== 'discursiva'; });
+    var discursivas = questoes.filter(function (q) { return q.getAttribute('data-tipo') === 'discursiva'; });
+
+    // ---------- Placar ----------
+    var placarUpd = null;
+    if (quiz.getAttribute('data-placar') !== 'false') {
+      var placar = criarPlacar(quiz.getAttribute('data-titulo') || 'Questões do módulo', function () {
+        refazer(); atualizarTodos();
+      });
+      quiz.insertBefore(placar.el, quiz.firstChild);
+      placarUpd = placar.update;
+    }
+    function refazer() {
+      state = {}; save();
+      objetivas.forEach(resetQuestao);
+    }
+    function contagem() {
+      var c = { total: objetivas.length, certas: 0, erradas: 0 };
+      objetivas.forEach(function (q) {
+        var s = state[q.getAttribute('data-n')];
+        if (s && s.ok === true) c.certas++;
+        else if (s && s.ok === false) c.erradas++;
+      });
+      return c;
+    }
+    function atualizarPlacar() { if (placarUpd) placarUpd(contagem()); }
+    registro.push({ contagem: contagem, atualizar: atualizarPlacar, refazer: refazer });
 
     // ---------- Questões objetivas ----------
     function resetQuestao(q) {
@@ -128,7 +153,7 @@
       if (salvar) {
         state[q.getAttribute('data-n')] = { sel: sel, ok: ok };
         save();
-        atualizarPlacar();
+        atualizarTodos();
       }
     }
 
@@ -251,10 +276,20 @@
       }
     });
 
-    atualizarPlacar();
   }
 
-  function start() { document.querySelectorAll('.quiz').forEach(initQuiz); }
+  function start() {
+    document.querySelectorAll('.quiz').forEach(initQuiz);
+    document.querySelectorAll('.quiz-placar-geral').forEach(function (g) {
+      var p = criarPlacar(g.getAttribute('data-titulo') || 'Placar geral', function () {
+        registro.forEach(function (r) { r.refazer(); });
+        atualizarTodos();
+      });
+      g.appendChild(p.el);
+      gerais.push(p.update);
+    });
+    atualizarTodos();
+  }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
   else start();
 })();

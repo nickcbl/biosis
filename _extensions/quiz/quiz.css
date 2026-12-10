@@ -70,3 +70,12 @@
 .quiz-erro { background: rgba(208,69,63,.10); }
 .quiz-carregando { font-style: italic; opacity: .8; }
 @media print { .quiz-placar { position: static; } .quiz-explicacao, .quiz-gabarito { display: block; } }
+
+/* Placar geral e ajustes para slides RevealJS */
+.quiz-placar-geral .quiz-placar { position: static; }
+.reveal .quiz { margin: .5rem 0; font-size: .72em; text-align: left; }
+.reveal .quiz-placar { position: static; box-shadow: none; }
+.reveal .quiz-questao { margin: .4rem 0; padding: .6rem .9rem; }
+.reveal .quiz-opcao { padding: .3rem .6rem; }
+.reveal .quiz-btn { font-size: .85em; }
+.reveal .quiz-placar-geral { font-size: .7em; }

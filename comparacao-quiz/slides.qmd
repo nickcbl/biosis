@@ -1,0 +1,159 @@
+---
+title: "Comparação de extensões de quiz (slides)"
+lang: pt-BR
+format:
+  revealjs:
+    css: include/webex.css
+    include-after-body: include/webex.js
+    slide-number: true
+filters:
+  - naquiz
+  - quizdown
+  - quiz
+---
+
+```{r}
+#| include: false
+library(webexercises)
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+# A. Extensão própria (`quiz`)
+
+## A1. Múltipla escolha
+
+::: {.quiz placar="false"}
+::: {.questao}
+O que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente isolado.
+- [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É o resultado da soma linear das atividades de cada componente.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::
+:::
+
+## A2. Verdadeiro ou falso
+
+::: {.quiz placar="false"}
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::: {.explicacao}
+Falso. A diferença está no foco na **dinâmica e na interação**.
+:::
+:::
+:::
+
+## A3. Várias corretas
+
+::: {.quiz placar="false"}
+::: {.questao}
+Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] *CellDesigner*
+- [x] *SBML*
+- [ ] Teoria Geral dos Sistemas
+- [ ] Modelo de reação-difusão
+:::
+:::
+
+## A4. Resultado
+
+::: {.placar-geral titulo="Seu resultado nas questões A1 a A3"}
+:::
+
+# B. naquiz
+
+## B1. Múltipla escolha
+
+:::::{.question}
+O que caracteriza uma **propriedade emergente**?
+
+::::{.choices}
+
+:::{.choice}
+É uma propriedade de um único componente isolado.
+:::
+
+:::{.choice .correct-choice}
+Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+:::
+
+:::{.choice}
+É o resultado da soma linear das atividades de cada componente.
+:::
+
+:::{.button-clear title="Limpar resposta" button-class="btn btn-light btn-sm"}
+:::
+
+::::
+
+:::{.button-answer title="Explicação"}
+Propriedades emergentes surgem **das interações** entre os componentes.
+:::
+:::::
+
+## B2. Verdadeiro ou falso
+
+:::::{.question}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::::{.choices}
+
+:::{.choice}
+Verdadeiro
+:::
+
+:::{.choice .correct-choice}
+Falso
+:::
+
+::::
+:::::
+
+# C. quizdown
+
+## C1. Três questões em sequência
+
+```quizdown
+---
+locale: pt
+---
+
+# O que caracteriza uma propriedade emergente?
+
+1. [ ] É uma propriedade de um único componente isolado.
+1. [x] Surge das interações entre os componentes.
+1. [ ] É a soma linear das atividades de cada componente.
+
+# Quais contribuições estão associadas a Kitano?
+
+- [x] CellDesigner
+- [x] SBML
+- [ ] Teoria Geral dos Sistemas
+
+# Ordene as etapas do ciclo de trabalho
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo
+```
+
+# D. webexercises
+
+## D1. Questões no mesmo slide
+
+::: {.webex-check .webex-box}
+
+**1.** Uma propriedade emergente `r mcq(c("pertence a um componente isolado", answer = "surge das interações entre componentes", "é a soma das partes"))`
+
+**2.** Só a Biologia de Sistemas usa computadores. `r torf(FALSE)`
+
+**3.** Quantas enzimas participam da glicólise? `r fitb(10)`
+
+:::

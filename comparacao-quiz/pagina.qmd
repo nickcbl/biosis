@@ -1,0 +1,298 @@
+---
+title: "Comparação de extensões de quiz (página)"
+lang: pt-BR
+format:
+  html:
+    toc: true
+    css: include/webex.css
+    include-after-body: include/webex.js
+filters:
+  - naquiz
+  - quizdown
+  - quiz
+---
+
+```{r}
+#| include: false
+library(webexercises)
+knitr::opts_chunk$set(echo = FALSE)
+```
+
+Esta página mostra **as mesmas questões** do Módulo 1 escritas com quatro ferramentas, para comparar a aparência, o uso e a forma de escrever. Cada seção mostra primeiro o resultado e depois o código-fonte.
+
+| | Extensão própria (`quiz`) | naquiz | quizdown | webexercises |
+|---|---|---|---|---|
+| Instalação | pasta `_extensions/quiz` | `quarto add nareal/naquiz` | `quarto add parmsam/quarto-quizdown` | pacote R + arquivos `webex.css`/`webex.js` |
+| Precisa de R? | não | não | não | **sim** (na renderização) |
+| Múltipla escolha | sim | sim (só 1 correta) | sim | sim (menu suspenso ou lista) |
+| Várias corretas | sim | não | sim | não |
+| V/F próprio | sim | não | não | sim (`torf()`) |
+| Ordenar itens | não | não | sim | não |
+| Completar lacuna | não | não | não | sim (`fitb()`) |
+| Explicação/dica | explicação após responder | botões "Dica" e "Resposta" | dica (`>`) | `hide()`/`unhide()` |
+| Placar certas/erradas | sim (total, respondidas, certas, erradas) | não | resultado ao final | total de acertos com `.webex-check` |
+| Salva progresso | sim (navegador) | não | não | não |
+| Discursiva | sim (gabarito + IA opcional) | não | não | só esconder/mostrar solução |
+| Slides RevealJS | ver [slides](slides.qmd) | sim | ver [slides](slides.qmd) | ver [slides](slides.qmd) |
+
+# A. Extensão própria (`quiz`)
+
+::: {.quiz titulo="Extensão própria"}
+
+::: {.questao}
+O que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente isolado.
+- [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É o resultado da soma linear das atividades de cada componente.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::: {.explicacao}
+Falso. A diferença está no foco na **dinâmica e na interação** entre os componentes.
+:::
+:::
+
+::: {.questao}
+Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] *CellDesigner*
+- [x] *SBML*
+- [ ] Teoria Geral dos Sistemas
+- [ ] Modelo de reação-difusão
+
+::: {.explicacao}
+A Teoria Geral dos Sistemas é de Bertalanffy; a reação-difusão, de Turing.
+:::
+:::
+
+:::
+
+```` markdown
+::: {.quiz titulo="Extensão própria"}
+
+::: {.questao}
+O que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente isolado.
+- [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É o resultado da soma linear das atividades de cada componente.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::: {.explicacao}
+Falso. A diferença está no foco na **dinâmica e na interação** entre os componentes.
+:::
+:::
+
+(... mais questões ...)
+:::
+````
+
+# B. naquiz
+
+:::::{.question}
+O que caracteriza uma **propriedade emergente**?
+
+::::{.choices}
+
+:::{.choice}
+É uma propriedade de um único componente isolado.
+:::
+
+:::{.choice .correct-choice}
+Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+:::
+
+:::{.choice}
+É o resultado da soma linear das atividades de cada componente.
+:::
+
+:::{.button-clear title="Limpar resposta" button-class="btn btn-light btn-sm"}
+:::
+
+::::
+
+:::{.button-hint title="Dica"}
+Pense no que acontece quando os componentes **interagem**.
+:::
+
+:::{.button-answer title="Explicação"}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::::
+
+:::::{.question}
+**Verdadeiro ou falso?** A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::::{.choices}
+
+:::{.choice}
+Verdadeiro
+:::
+
+:::{.choice .correct-choice}
+Falso
+:::
+
+::::
+:::::
+
+```` markdown
+:::::{.question}
+O que caracteriza uma **propriedade emergente**?
+
+::::{.choices}
+
+:::{.choice}
+É uma propriedade de um único componente isolado.
+:::
+
+:::{.choice .correct-choice}
+Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+:::
+
+:::{.choice}
+É o resultado da soma linear das atividades de cada componente.
+:::
+
+::::
+
+:::{.button-hint title="Dica"}
+Pense no que acontece quando os componentes **interagem**.
+:::
+
+:::{.button-answer title="Explicação"}
+Propriedades emergentes surgem **das interações** entre os componentes.
+:::
+:::::
+````
+
+A questão de várias corretas (Kitano) não tem equivalente no naquiz.
+
+# C. quizdown
+
+```quizdown
+---
+shuffleAnswers: true
+locale: pt
+---
+
+# O que caracteriza uma propriedade emergente?
+
+> Pense no que acontece quando os componentes interagem.
+
+1. [ ] É uma propriedade de um único componente isolado.
+1. [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+1. [ ] É o resultado da soma linear das atividades de cada componente.
+
+# Verdadeiro ou falso? A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+1. [ ] Verdadeiro
+1. [x] Falso
+
+# Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] CellDesigner
+- [x] SBML
+- [ ] Teoria Geral dos Sistemas
+- [ ] Modelo de reação-difusão
+
+# Coloque as etapas do ciclo de trabalho na ordem correta
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo
+```
+
+````` markdown
+```quizdown
+---
+shuffleAnswers: true
+locale: pt
+---
+
+# O que caracteriza uma propriedade emergente?
+
+> Pense no que acontece quando os componentes interagem.
+
+1. [ ] É uma propriedade de um único componente isolado.
+1. [x] Surge das interações entre os componentes ...
+1. [ ] É o resultado da soma linear das atividades de cada componente.
+
+# Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] CellDesigner
+- [x] SBML
+- [ ] Teoria Geral dos Sistemas
+
+# Coloque as etapas do ciclo de trabalho na ordem correta
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo
+```
+`````
+
+# D. webexercises
+
+::: {.webex-check .webex-box}
+
+**1.** O que caracteriza uma **propriedade emergente**?
+
+```{r}
+#| results: asis
+opcoes <- c(
+  "É uma propriedade de um único componente isolado.",
+  answer = "Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.",
+  "É o resultado da soma linear das atividades de cada componente."
+)
+cat(longmcq(opcoes))
+```
+
+**2.** A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores. `r torf(FALSE)`
+
+**3.** Quantas enzimas participam da glicólise? `r fitb(10)`
+
+:::
+
+`r hide("Ver explicação")`
+Propriedades emergentes surgem **das interações** entre os componentes. A diferença entre Biologia de Sistemas e Bioinformática está no foco na dinâmica. A glicólise tem 10 enzimas.
+`r unhide()`
+
+```` markdown
+::: {.webex-check .webex-box}
+
+**1.** O que caracteriza uma **propriedade emergente**?
+
+```{{r}}
+#| results: asis
+opcoes <- c(
+  "É uma propriedade de um único componente isolado.",
+  answer = "Surge das interações entre os componentes ...",
+  "É o resultado da soma linear das atividades de cada componente."
+)
+cat(longmcq(opcoes))
+```
+
+**2.** A principal diferença ... só a primeira usa computadores. `r knitr::inline_expr("torf(FALSE)")`
+
+**3.** Quantas enzimas participam da glicólise? `r knitr::inline_expr("fitb(10)")`
+:::
+````
+
+A questão de várias corretas não tem equivalente no webexercises. Em troca, ele tem o "completar lacuna" (`fitb()`).

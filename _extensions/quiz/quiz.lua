@@ -34,6 +34,7 @@
 
 local ia_endpoint = nil
 local quiz_count = 0
+local rotulo_count = 0  -- numeração contínua das questões no documento
 
 -- base64 simples, só para não deixar o gabarito legível "a olho" no HTML
 local b64chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/'
@@ -93,6 +94,7 @@ local function build_options(opts)
 end
 
 local function questao(div, n, qid)
+  rotulo_count = rotulo_count + 1
   local tipo = (div.attributes['tipo'] or 'multipla'):lower()
   local enunciado = pandoc.List()
   local extra = pandoc.List()
@@ -113,7 +115,7 @@ local function questao(div, n, qid)
   local attrs = { ['data-tipo'] = tipo, ['data-n'] = tostring(n) }
   local content = pandoc.List()
   local rotulo = tipo == 'vf' and 'Verdadeiro ou falso' or (tipo == 'discursiva' and 'Discursiva' or 'Múltipla escolha')
-  content:insert(pandoc.Div({ pandoc.Plain({ pandoc.Strong({ pandoc.Str('Questão ' .. n) }), pandoc.Space(),
+  content:insert(pandoc.Div({ pandoc.Plain({ pandoc.Strong({ pandoc.Str('Questão ' .. rotulo_count) }), pandoc.Space(),
     pandoc.Span({ pandoc.Str(rotulo) }, pandoc.Attr('', { 'quiz-tipo' })) }) }, pandoc.Attr('', { 'quiz-cabecalho' })))
   content:insert(pandoc.Div(enunciado, pandoc.Attr('', { 'quiz-enunciado' })))
 
@@ -145,8 +147,14 @@ local function questao(div, n, qid)
 end
 
 local function quiz(div)
-  if not has_class(div, 'quiz') then return nil end
   if not quarto.doc.is_format('html') then return nil end
+  if has_class(div, 'placar-geral') then
+    add_deps()
+    local a = {}
+    if div.attributes['titulo'] then a['data-titulo'] = div.attributes['titulo'] end
+    return pandoc.Div({}, pandoc.Attr(div.identifier, { 'quiz-placar-geral' }, a))
+  end
+  if not has_class(div, 'quiz') then return nil end
   add_deps()
   quiz_count = quiz_count + 1
   local out = pandoc.List()
@@ -163,6 +171,7 @@ local function quiz(div)
   if div.attributes['embaralhar'] then attrs['data-embaralhar'] = div.attributes['embaralhar'] end
   if ia_endpoint then attrs['data-ia'] = ia_endpoint end
   if div.attributes['titulo'] then attrs['data-titulo'] = div.attributes['titulo'] end
+  if div.attributes['placar'] then attrs['data-placar'] = div.attributes['placar'] end
   return pandoc.Div(out, pandoc.Attr(div.identifier, { 'quiz' }, attrs))
 end
 
