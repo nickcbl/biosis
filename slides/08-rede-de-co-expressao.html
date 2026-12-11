@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="pt-BR"><head>
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -7,27 +7,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.37">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="Nicholas Barroso">
-  <title>CI0932 - Biologia de Sistemas – 08   Rede de co-expressão</title>
+  <title>CI0932 - Biologia de Sistemas – 08   Redes de Coexpressão</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -36,7 +39,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-89d05c9c7f8a0a1d591afc160e5fe99d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-e9d190e1bfc5d5a701d2d1cbb9ac3e47.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -128,11 +131,13 @@
       margin-right: 0; 
     }
   </style>
-<meta property="og:title" content="08  Rede de co-expressão – CI0932 - Biologia de Sistemas">
-<meta property="og:image" content="https://nickcbl.github.io/biosis/slides/imagens/social-preview.jpg">
+<meta property="og:title" content="08  Redes de Coexpressão – CI0932 - Biologia de Sistemas">
+<meta property="og:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
-<meta name="twitter:title" content="08  Rede de co-expressão – CI0932 - Biologia de Sistemas">
-<meta name="twitter:image" content="https://nickcbl.github.io/biosis/slides/imagens/social-preview.jpg">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
+<meta name="twitter:title" content="08  Redes de Coexpressão – CI0932 - Biologia de Sistemas">
+<meta name="twitter:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="quarto-light">
@@ -140,61 +145,61 @@
     <div class="slides">
 
 <section id="title-slide" class="quarto-title-block center">
-  <h1 class="title">08 <br> Rede de co-expressão</h1>
+  <h1 class="title">08 <br> Redes de Coexpressão</h1>
 
 <div class="quarto-title-authors">
 <div class="quarto-title-author">
 <div class="quarto-title-author-name">
-Nicholas Barroso 
+Nicholas Barroso
 </div>
 </div>
 </div>
 
 </section>
-<section id="rede-de-co-expressão" class="title-slide slide level1 center">
-<h1>Rede de co-expressão</h1>
-<p>É uma rede de genes que possuem a tendência de serem co-expressos (<span style="color:#4169E1; font-weight:bold;">ativados</span> ou <span style="color:#4169E1; font-weight:bold;">reprimidos</span>) através de um grupo de amostras.</p>
+<section id="rede-de-coexpressão" class="title-slide slide level1 center">
+<h1>Rede de coexpressão</h1>
+<p>É uma rede de genes que possuem a tendência de serem coexpressos (<span style="color:#4169E1; font-weight:bold;">ativados</span> ou <span style="color:#4169E1; font-weight:bold;">reprimidos</span>) através de um grupo de amostras.</p>
 </section>
 
-<section id="redes-de-co-expressão-cont." class="title-slide slide level1 center">
-<h1>Redes de co-expressão (cont.)</h1>
+<section id="redes-de-coexpressão-cont." class="title-slide slide level1 center">
+<h1>Redes de coexpressão (cont.)</h1>
 <div class="columns">
 <div class="column">
 <p>São grafos não-direcionados.</p>
 <ul>
 <li><strong>Vértices</strong>: genes.</li>
-<li><strong>Arestas</strong>: relação de co-expressão.</li>
+<li><strong>Arestas</strong>: relação de coexpressão.</li>
 </ul>
 </div><div class="column">
 <p><a href="img/08-Rede-de-Co-expressao_0.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img data-src="img/08-Rede-de-Co-expressao_0.png"></a></p>
 </div></div>
 </section>
 
-<section id="redes-de-co-expressão-cont.-1" class="title-slide slide level1 center">
-<h1>Redes de co-expressão (cont.)</h1>
+<section id="redes-de-coexpressão-cont.-1" class="title-slide slide level1 center">
+<h1>Redes de coexpressão (cont.)</h1>
 <ul>
-<li>Para construir redes de co-expressão, precisamos de várias amostras.
+<li>Para construir redes de coexpressão, precisamos de várias amostras.
 <ul>
 <li><strong>Para quê?</strong></li>
 </ul></li>
 </ul>
 </section>
 
-<section id="redes-de-co-expressão-cont.-2" class="title-slide slide level1 center">
-<h1>Redes de co-expressão (cont.)</h1>
+<section id="redes-de-coexpressão-cont.-2" class="title-slide slide level1 center">
+<h1>Redes de coexpressão (cont.)</h1>
 <ul>
-<li>Uma rede de co-expressão gênica pode ser construída procurando pares de genes que mostram:
+<li>Uma rede de coexpressão gênica pode ser construída procurando pares de genes que mostram:
 <ul>
 <li><span style="color:#4169E1; font-weight:bold;">Padrão de expressão similar entre amostras</span>
 <ul>
-<li>Dois genes co-expressos podem subir ou descer juntos em amostras.</li>
+<li>Dois genes coexpressos podem subir ou descer juntos em amostras.</li>
 </ul></li>
 </ul></li>
 </ul>
 </section>
 
-<section id="redes-de-co-expressão-cont.-3" class="title-slide slide level1 center">
-<h1>Redes de co-expressão (cont.)</h1>
+<section id="redes-de-coexpressão-cont.-3" class="title-slide slide level1 center">
+<h1>Redes de coexpressão (cont.)</h1>
 <div class="columns">
 <div class="column">
 <p><strong>Podem ser usadas para:</strong></p>
@@ -215,8 +220,8 @@ Nicholas Barroso
 </div></div>
 </section>
 
-<section id="construção-de-redes-de-co-expressão" class="title-slide slide level1 center">
-<h1>Construção de redes de co-expressão</h1>
+<section id="construção-de-redes-de-coexpressão" class="title-slide slide level1 center">
+<h1>Construção de redes de coexpressão</h1>
 <p><strong>É feita em três passos:</strong></p>
 <div style="display: flex; flex-direction: column; gap: 15px; width: 60%; margin: 2em auto;">
 <div style="background-color: #005689; color: white; padding: 20px 0; display: flex; justify-content: center; align-items: center; font-weight: bold;">
@@ -345,21 +350,21 @@ Nicholas Barroso
 <img data-src="img/08-Rede-de-Co-expressao_2.png" class="r-stretch quarto-figure quarto-figure-center"></section></section>
 <section id="passo-2-construir-a-rede" class="title-slide slide level1 center">
 <h1>Passo 2: Construir a rede</h1>
-<p>As associações de co-expressão são usadas para reconstruir a rede. Vértices são genes e arestas são a presença da correlação (além da presença podem refletir a <strong>força da correlação</strong>).</p>
+<p>As associações de coexpressão são usadas para reconstruir a rede. Vértices são genes e arestas são a presença da correlação (além da presença podem refletir a <strong>força da correlação</strong>).</p>
 
 <img data-src="img/08-Rede-de-Co-expressao_3.png" class="r-stretch quarto-figure quarto-figure-center"></section>
 
-<section id="tipos-de-redes-de-co-expressão" class="title-slide slide level1 center">
-<h1>Tipos de redes de co-expressão</h1>
+<section id="tipos-de-redes-de-coexpressão" class="title-slide slide level1 center">
+<h1>Tipos de redes de coexpressão</h1>
 <ul>
 <li><p>Redes com sinal e sem sinal.</p></li>
 <li><p>Redes ponderadas e não-ponderadas</p></li>
 </ul>
 </section>
 
-<section id="redes-de-co-expressão-com-sinal-e-sem-sinal" class="title-slide slide level1 center">
-<h1>Redes de co-expressão com sinal e sem sinal</h1>
-<p>Numa rede de co-expressão baseada em correlação, às medidas de correlação têm valores entre:</p>
+<section id="redes-de-coexpressão-com-sinal-e-sem-sinal" class="title-slide slide level1 center">
+<h1>Redes de coexpressão com sinal e sem sinal</h1>
+<p>Numa rede de coexpressão baseada em correlação, às medidas de correlação têm valores entre:</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
 <div class="callout-title">
@@ -375,13 +380,13 @@ Nicholas Barroso
 </div>
 </div>
 <ul>
-<li>Em uma rede sem sinal , os absolutos dos valores de correlação são usados. Então teremos somente a informação de correlação mas não saberemos se são positiviamente ou negativamente co-expressos.</li>
+<li>Em uma rede sem sinal , os absolutos dos valores de correlação são usados. Então teremos somente a informação de correlação mas não saberemos se são positiviamente ou negativamente coexpressos.</li>
 <li>Mas teremos a relação de crescem juntos, decrescem juntos ou aumentam e diminuem ao mesmo tempo na mesma proporção.</li>
 </ul>
 </section>
 
-<section id="redes-de-co-expressão-com-sinal-e-sem-sinal-cont." class="title-slide slide level1 center">
-<h1>Redes de co-expressão com sinal e sem sinal (cont.)</h1>
+<section id="redes-de-coexpressão-com-sinal-e-sem-sinal-cont." class="title-slide slide level1 center">
+<h1>Redes de coexpressão com sinal e sem sinal (cont.)</h1>
 <p>Uma rede com sinal resolve esse problema escalonando os valores de correlação entre 0 e 1.</p>
 <div class="callout callout-note callout-titled callout-style-default">
 <div class="callout-body">
@@ -417,8 +422,8 @@ Nicholas Barroso
       }</style></aside>
 </section>
 
-<section id="redes-de-co-expressão-com-peso-e-sem-peso" class="title-slide slide level1 smaller center">
-<h1>Redes de co-expressão com peso e sem peso</h1>
+<section id="redes-de-coexpressão-com-peso-e-sem-peso" class="title-slide slide level1 smaller center">
+<h1>Redes de coexpressão com peso e sem peso</h1>
 <div class="columns">
 <div class="column">
 <ul>
@@ -458,7 +463,7 @@ Nicholas Barroso
 <section id="passo-3-definição-de-módulos" class="title-slide slide level1 center">
 <h1>Passo 3: Definição de módulos</h1>
 <ul>
-<li>Módulos de genes co-expressos são identificados usando técnicas de agrupamento (clusterização).</li>
+<li>Módulos de genes coexpressos são identificados usando técnicas de agrupamento (clusterização).</li>
 <li>O agrupamento é usado para fazer grupos de genes com padrões de expressão similares entre as amostras.</li>
 <li>Os módulos podem ser subsequentemente interpretados por Análise de Enriquecimento Funcional.
 <ul>
@@ -470,11 +475,11 @@ Nicholas Barroso
 <section id="passo-3-definição-de-módulos-cont." class="title-slide slide level1 smaller center">
 <h1>Passo 3: Definição de módulos (cont.)</h1>
 <p><strong>É importante considerar a heterogeneidade das amostras.</strong></p>
-<p>Análises de co-expressão enfrentam um <em>troca</em>: redes <strong>multitecido/multicondição</strong> diluem o sinal e escondem módulos específicos, enquanto redes de <strong>tecido/condição única</strong> reduzem o tamanho da amostra e perdem poder estatístico para detectar módulos compartilhados.</p>
+<p>Análises de coexpressão enfrentam um <em>troca</em>: redes <strong>multitecido/multicondição</strong> diluem o sinal e escondem módulos específicos, enquanto redes de <strong>tecido/condição única</strong> reduzem o tamanho da amostra e perdem poder estatístico para detectar módulos compartilhados.</p>
 <p><strong>Solução:</strong></p>
 <ul>
-<li><strong>Métodos gerais (sem distinção):</strong> ideais para identificar módulos de co-expressão <strong>comuns/compartilhados</strong>.</li>
-<li><strong>Co-expressão diferencial (comparativa):</strong> ideal para identificar módulos <strong>específicos/exclusivos</strong>.</li>
+<li><strong>Métodos gerais (sem distinção):</strong> ideais para identificar módulos de coexpressão <strong>comuns/compartilhados</strong>.</li>
+<li><strong>Coexpressão diferencial (comparativa):</strong> ideal para identificar módulos <strong>específicos/exclusivos</strong>.</li>
 </ul>
 </section>
 
@@ -484,9 +489,9 @@ Nicholas Barroso
 <div class="columns">
 <div class="column">
 <ul>
-<li><p>O pacote de clustering mais usado para a análise de redes co-expressão é o Análise Ponderada de Rede de Correlação de Genes (WGCNA, <em>Weighted Gene Co-expression Network Analysis</em>).</p></li>
-<li><p>Essa ferramenta fácil de usar constrói módulos de co-expressão usando o agrupamento hierárquico em uma rede de correlação criada a partir de dados de expressão.</p></li>
-<li><p>O agrupamento em clusters hierárquicos divide iterativamente cada cluster em subclusters para criar uma árvore com ramificações representando módulos de co-expressão. Os módulos são definidos cortando os ramos a uma certa altura (valor de corte) definida pelo usuário.</p></li>
+<li><p>O pacote de clustering mais usado para a análise de redes coexpressão é o Análise Ponderada de Rede de Correlação de Genes (WGCNA, <em>Weighted Gene Co-expression Network Analysis</em>).</p></li>
+<li><p>Essa ferramenta fácil de usar constrói módulos de coexpressão usando o agrupamento hierárquico em uma rede de correlação criada a partir de dados de expressão.</p></li>
+<li><p>O agrupamento em clusters hierárquicos divide iterativamente cada cluster em subclusters para criar uma árvore com ramificações representando módulos de coexpressão. Os módulos são definidos cortando os ramos a uma certa altura (valor de corte) definida pelo usuário.</p></li>
 </ul>
 </div><div class="column">
 <div class="quarto-figure quarto-figure-center">
@@ -516,11 +521,11 @@ Nicholas Barroso
 <p>van Dam S, Võsa U, van der Graaf A, Franke L, de Magalhães JP. (2017) Gene co-expression analysis for functional classification and gene-disease predictions. Brief Bioinform</p>
 </div>
 </section></section>
-<section id="redes-de-co-expressão-diferencial" class="title-slide slide level1 center">
-<h1>Redes de co-expressão diferencial</h1>
-<p><strong>Além da Co-Expressão Tradicional: Análise Diferencial de Redes</strong></p>
+<section id="redes-de-coexpressão-diferencial" class="title-slide slide level1 center">
+<h1>Redes de coexpressão diferencial</h1>
+<p><strong>Além da Coexpressão Tradicional: Análise Diferencial de Redes</strong></p>
 <ul>
-<li><p>O que faz: Mapeia genes que alteram dinamicamente seus parceiros de co-expressão conforme a condição (tecidos, doenças ou estágios de desenvolvimento).</p></li>
+<li><p>O que faz: Mapeia genes que alteram dinamicamente seus parceiros de coexpressão conforme a condição (tecidos, doenças ou estágios de desenvolvimento).</p></li>
 <li><p>Importância Biológica: Genes com conexões flexíveis têm maior potencial regulatório e são chaves para explicar diferenças fenotípicas.</p></li>
 <li><p>Validação Multi-Ômica: O papel regulatório desses genes é investigado integrando:</p>
 <ul>
@@ -534,7 +539,7 @@ Nicholas Barroso
 <section>
 <section id="identificando-hubs" class="title-slide slide level1 center">
 <h1>Identificando hubs</h1>
-<p><strong>Priorização e Papel dos Genes Hub em Redes de Co-Expressão</strong></p>
+<p><strong>Priorização e Papel dos Genes Hub em Redes de Coexpressão</strong></p>
 <ul>
 <li><p><strong>Desafio</strong>: Módulos de clustering costumam ser extensos, exigindo a identificação dos genes que melhor explicam o comportamento do grupo.</p></li>
 <li><p><strong>Solução</strong>: Identificação de genes hub — nós altamente conectados e biologicamente mais relevantes para a topologia da rede.</p></li>
@@ -567,7 +572,7 @@ Nicholas Barroso
 <p><strong>Significado Biológico e o Princípio GBA</strong></p>
 <ul>
 <li><p>Enriquecimento Funcional: Principal método para traduzir uma lista de genes em uma função biológica compreensível (o “papel” do módulo).</p></li>
-<li><p>Princípio GBA (Guilt by Association / “Culpado por Associação”): Premissa de que genes co-expressos participam do mesmo processo biológico.</p></li>
+<li><p>Princípio GBA (Guilt by Association / “Culpado por Associação”): Premissa de que genes coexpressos participam do mesmo processo biológico.</p></li>
 <li><p>Anotação Funcional: Permite inferir a função de genes desconhecidos (mal anotados) com base nos genes bem conhecidos do mesmo grupo.</p></li>
 <li><p>Aplicações Clínicas: Identifica novos genes candidatos para doenças se o módulo como um todo apresentar forte ligação com uma patologia.</p></li>
 </ul>
@@ -578,11 +583,11 @@ Nicholas Barroso
 </figure>
 </div>
 </div></div>
-<!-- # Redes de co-expressão
+<!-- # Redes de coexpressão
 
-A maneira mais comum de construir redes de co-expressão baseadas em dados de RNA-seq é fundir todas as isoformas de um gene em uma única versão e só depois construir a rede usando o nível de genes.
+A maneira mais comum de construir redes de coexpressão baseadas em dados de RNA-seq é fundir todas as isoformas de um gene em uma única versão e só depois construir a rede usando o nível de genes.
 
-O ideal, e mais interessante, é que usássemos as isoformas de splicing para construir a rede, porém usar todas as isoformas de um gene  aumenta muito o tamanho da rede de co-expressão o que aumenta o tempo de análise. -->
+O ideal, e mais interessante, é que usássemos as isoformas de splicing para construir a rede, porém usar todas as isoformas de um gene  aumenta muito o tamanho da rede de coexpressão o que aumenta o tempo de análise. -->
 </section>
 
 <section id="ferramentas" class="title-slide slide level1 center">
@@ -596,7 +601,7 @@ O ideal, e mais interessante, é que usássemos as isoformas de splicing para co
 </ul>
 <!-- # Testa: simulação
 
-```jyk
+```sxo
 #| echo: false
 #| fig-align: "center"
 #| output-location: slide
@@ -632,7 +637,7 @@ ggraph(rede, layout = 'stress') +
   geom_node_point(aes(size = degree(rede)), color = "#005689") + 
   geom_node_text(aes(label = name), vjust = -1, fontface = "bold") +
   theme_void() +
-  labs(title = "Simulação de Rede de Co-expressão (|r| > 0.6)",
+  labs(title = "Simulação de Rede de Coexpressão (|r| > 0.6)",
        size = "Grau (Hub)")
 ```
 
@@ -649,7 +654,7 @@ import numpy as np
 import networkx as nx
 import matplotlib.pyplot as plt
 
-# 1. Criar rede sintética de co-expressão (Modelo Scale-Free / Barabási-Albert)
+# 1. Criar rede sintética de coexpressão (Modelo Scale-Free / Barabási-Albert)
 np.random.seed(42)
 G = nx.barabasi_albert_graph(n=15, m=2, seed=42)
 
@@ -715,7 +720,7 @@ plt.show()
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"},{"title":"Navegação","icon":"🏠","content":"<p><a href=\"slides.html\">&larr; Voltar para a Home do Biosis</a></p>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"},{"title":"Navegação","icon":"🏠","content":"\u003cp>\u003ca href=\"slides.html\">&larr; Voltar para a Home do Biosis\u003c/a>\u003c/p>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -917,12 +922,12 @@ plt.show()
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Copiada");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Copiada");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",
@@ -970,7 +975,8 @@ plt.show()
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -979,8 +985,69 @@ plt.show()
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -994,6 +1061,7 @@ plt.show()
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

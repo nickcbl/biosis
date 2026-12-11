@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +27,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -34,17 +57,20 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../modulos/modulo7.html" rel="next">
+<link href="../modulos/modulo5.html" rel="prev">
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-f9f455dc64e413ef7d6b4e46eacfda3e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-06c1fa67c387e6d9c2baf2d791e95a45.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -78,32 +104,29 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="06 — Integração de Dados – CI0932 - Biologia de Sistemas">
-<meta property="og:description" content="">
+<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/06-Integracao-de-dados_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="2267">
 <meta property="og:image:width" content="2500">
 <meta name="twitter:title" content="06 — Integração de Dados – CI0932 - Biologia de Sistemas">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/06-Integracao-de-dados_0.png">
-<meta name="twitter:image-height" content="2267">
-<meta name="twitter:image-width" content="2500">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">CI0932 - Biologia de Sistemas</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Procurar"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -112,19 +135,40 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Início</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../modulos/modulos.html"> 
+<span class="menu-text">Módulos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/slides.html"> 
+<span class="menu-text">Slides</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../roteiros/roteiros.html"> 
+<span class="menu-text">Roteiros</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../listas/listas.html"> 
+<span class="menu-text">Listas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../referencias/referencias.html"> 
+<span class="menu-text">Referências</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo6.html">06 — Integração de Dados</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo6.html">06 — Integração de Dados</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -132,18 +176,15 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulos</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Módulos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo1.html" class="sidebar-item-text sidebar-link">
@@ -189,7 +230,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 — Redes de Co-Expressão</span></a>
+ <span class="menu-text">08 — Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -202,13 +243,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Slides</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Slides</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/01-historico-e-conceitos.html" class="sidebar-item-text sidebar-link">
@@ -248,13 +286,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/07-rede-metabolica.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">07 <br> Rede Metabólicas</span></a>
+ <span class="menu-text">07 <br> Redes Metabólicas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/08-rede-de-co-expressao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 <br> Rede de co-expressão</span></a>
+ <span class="menu-text">08 <br> Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -273,13 +311,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Roteiros</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Roteiros</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/input/input.html" class="sidebar-item-text sidebar-link">
@@ -289,13 +324,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 1: Unix Básico</span></a>
+ <span class="menu-text">Aula Prática 1 – Unix Básico</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 2: Fundamentos de Lógica de Programação</span></a>
+ <span class="menu-text">Aula Prática 2 – Fundamentos de Lógica de Programação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -331,7 +366,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Redes Metabólicas: Análise de Redes de Coexpressão com WGCNA</span></a>
+ <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -362,13 +397,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Listas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Listas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../listas/ed1.html" class="sidebar-item-text sidebar-link">
@@ -397,17 +429,26 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Teste</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Teste</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../teste/teste.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Teste de funcionalidades - Quarto MD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/pagina.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (página)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
       </ul>
@@ -418,7 +459,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
@@ -430,11 +471,26 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#integração-e-redução-de-dimensionalidade" id="toc-integração-e-redução-de-dimensionalidade" class="nav-link" data-scroll-target="#integração-e-redução-de-dimensionalidade"><span class="header-section-number">6</span> Integração e redução de dimensionalidade</a></li>
   <li><a href="#etapas-principais" id="toc-etapas-principais" class="nav-link" data-scroll-target="#etapas-principais"><span class="header-section-number">7</span> Etapas principais</a>
   <ul class="collapse">
-  <li><a href="#processamento-de-dados" id="toc-processamento-de-dados" class="nav-link" data-scroll-target="#processamento-de-dados"><span class="header-section-number">7.1</span> Processamento de Dados</a></li>
-  <li><a href="#controle-de-qualidade-qc-pré-processamento-e-limpeza" id="toc-controle-de-qualidade-qc-pré-processamento-e-limpeza" class="nav-link" data-scroll-target="#controle-de-qualidade-qc-pré-processamento-e-limpeza"><span class="header-section-number">7.2</span> Controle de Qualidade (QC), Pré-processamento e Limpeza</a></li>
-  <li><a href="#alinhamentomapeamento-e-quantificação" id="toc-alinhamentomapeamento-e-quantificação" class="nav-link" data-scroll-target="#alinhamentomapeamento-e-quantificação"><span class="header-section-number">7.3</span> Alinhamento/Mapeamento e Quantificação</a></li>
-  <li><a href="#normalização" id="toc-normalização" class="nav-link" data-scroll-target="#normalização"><span class="header-section-number">7.4</span> Normalização</a></li>
-  <li><a href="#análise-estatística" id="toc-análise-estatística" class="nav-link" data-scroll-target="#análise-estatística"><span class="header-section-number">7.5</span> Análise estatística</a></li>
+  <li><a href="#processamento-de-dados" id="toc-processamento-de-dados" class="nav-link" data-scroll-target="#processamento-de-dados"><span class="header-section-number">7.1</span> Processamento de Dados</a>
+  <ul class="collapse">
+  <li><a href="#etapas-do-processamento" id="toc-etapas-do-processamento" class="nav-link" data-scroll-target="#etapas-do-processamento"><span class="header-section-number">7.1.1</span> Etapas do processamento</a></li>
+  </ul></li>
+  <li><a href="#controle-de-qualidade-qc-pré-processamento-e-limpeza" id="toc-controle-de-qualidade-qc-pré-processamento-e-limpeza" class="nav-link" data-scroll-target="#controle-de-qualidade-qc-pré-processamento-e-limpeza"><span class="header-section-number">7.2</span> Controle de Qualidade (QC), Pré-processamento e Limpeza</a>
+  <ul class="collapse">
+  <li><a href="#ferramentas-para-qc-e-filtragem" id="toc-ferramentas-para-qc-e-filtragem" class="nav-link" data-scroll-target="#ferramentas-para-qc-e-filtragem"><span class="header-section-number">7.2.1</span> Ferramentas para QC e filtragem</a></li>
+  </ul></li>
+  <li><a href="#alinhamentomapeamento-e-quantificação" id="toc-alinhamentomapeamento-e-quantificação" class="nav-link" data-scroll-target="#alinhamentomapeamento-e-quantificação"><span class="header-section-number">7.3</span> Alinhamento/Mapeamento e Quantificação</a>
+  <ul class="collapse">
+  <li><a href="#ferramentas-de-quantificação" id="toc-ferramentas-de-quantificação" class="nav-link" data-scroll-target="#ferramentas-de-quantificação"><span class="header-section-number">7.3.1</span> Ferramentas de quantificação</a></li>
+  </ul></li>
+  <li><a href="#normalização" id="toc-normalização" class="nav-link" data-scroll-target="#normalização"><span class="header-section-number">7.4</span> Normalização</a>
+  <ul class="collapse">
+  <li><a href="#ferramentas-de-normalização" id="toc-ferramentas-de-normalização" class="nav-link" data-scroll-target="#ferramentas-de-normalização"><span class="header-section-number">7.4.1</span> Ferramentas de normalização</a></li>
+  </ul></li>
+  <li><a href="#análise-estatística" id="toc-análise-estatística" class="nav-link" data-scroll-target="#análise-estatística"><span class="header-section-number">7.5</span> Análise estatística</a>
+  <ul class="collapse">
+  <li><a href="#exemplo-de-fluxo-de-processamento" id="toc-exemplo-de-fluxo-de-processamento" class="nav-link" data-scroll-target="#exemplo-de-fluxo-de-processamento"><span class="header-section-number">7.5.1</span> Exemplo de fluxo de processamento</a></li>
+  </ul></li>
   </ul></li>
   <li><a href="#integração-dos-dados" id="toc-integração-dos-dados" class="nav-link" data-scroll-target="#integração-dos-dados"><span class="header-section-number">8</span> Integração dos Dados</a>
   <ul class="collapse">
@@ -452,13 +508,14 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#métodos-de-integração-baseados-em-redes" id="toc-métodos-de-integração-baseados-em-redes" class="nav-link" data-scroll-target="#métodos-de-integração-baseados-em-redes"><span class="header-section-number">10.1</span> Métodos de integração baseados em redes</a></li>
   <li><a href="#outros-métodos-de-integração" id="toc-outros-métodos-de-integração" class="nav-link" data-scroll-target="#outros-métodos-de-integração"><span class="header-section-number">10.2</span> Outros métodos de integração</a></li>
   </ul></li>
+  <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo6.html">06 — Integração de Dados</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo6.html">06 — Integração de Dados</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">06 — Integração de Dados</h1>
 </div>
@@ -474,13 +531,13 @@ ul.task-list li input[type="checkbox"] {
           </div>
   </div>
     
+  
     <div>
-    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">11 de novembro de 2026</p>
+      <p class="date-modified">11 de dezembro de 2026</p>
     </div>
   </div>
-  
     
   </div>
   
@@ -489,8 +546,18 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="geração-e-análise-de-dados" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="geração-e-análise-de-dados"><span class="header-section-number">1</span> Geração e análise de dados</h2>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Material desta aula:</strong> <a href="../slides/06-integracao-e-dados.html">slides da aula 06</a> · <a href="../roteiros/roteiros.html">todos os roteiros práticos</a> · <a href="../listas/listas.html">listas de exercícios</a></p>
+</div>
+</div>
+</div>
+<section id="geração-e-análise-de-dados" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Geração e análise de dados</h1>
 <ul>
 <li>A geração e análise de dados são partes essenciais da biologia de sistemas.</li>
 <li>Grandes quantidades de dados ômicos podem ser gerados de forma rápida e econômica, graças ao desenvolvimento de técnicas modernas de medição de alto rendimento.</li>
@@ -498,8 +565,8 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 <hr>
 </section>
-<section id="necessidade-de-integração" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="necessidade-de-integração"><span class="header-section-number">2</span> Necessidade de integração</h2>
+<section id="necessidade-de-integração" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Necessidade de integração</h1>
 <p><img src="img/06-Integracao-de-dados_0.png" class="img-fluid"></p>
 <ul>
 <li>A integração é necessária para capturar a complexidade dos sistemas biológicos, onde diferentes camadas (DNA, RNA, proteína, metabólito) interagem de forma não linear.</li>
@@ -509,18 +576,19 @@ ul.task-list li input[type="checkbox"] {
 Alterações no transcriptoma (RNA) podem não se traduzir em alterações no proteoma devido à regulação pós-traducional. Somente integrando ambas as camadas é possível compreender verdadeiramente o estado funcional da célula.</p>
 <hr>
 </section>
-<section id="análise-integrativa" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="análise-integrativa"><span class="header-section-number">3</span> Análise integrativa</h2>
+<section id="análise-integrativa" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Análise integrativa</h1>
 <p>Uma análise <strong>integrativa</strong> fornece uma estrutura para a análise dos dados <strong>ômicos</strong> a partir de uma perspectiva biológica: dos dados brutos, via pré-processamento e análise estatística, até a interpretação dos resultados.</p>
 <hr>
 </section>
-<section id="recursos-de-dados-ômicos" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="recursos-de-dados-ômicos"><span class="header-section-number">4</span> Recursos de dados ômicos</h2>
+<section id="recursos-de-dados-ômicos" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Recursos de dados ômicos</h1>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">---
 config:
    theme:redux
@@ -539,8 +607,8 @@ flowchart LR
 <p><img src="img/06-Integracao-de-dados_1.jpg" class="img-fluid"></p>
 <hr>
 </section>
-<section id="etapas-da-análise-integrativa" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="etapas-da-análise-integrativa"><span class="header-section-number">5</span> Etapas da análise integrativa</h2>
+<section id="etapas-da-análise-integrativa" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Etapas da análise integrativa</h1>
 <ol type="1">
 <li><strong>Recurso de dados</strong>
 <ul>
@@ -564,8 +632,8 @@ flowchart LR
 </ol>
 <hr>
 </section>
-<section id="integração-e-redução-de-dimensionalidade" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="integração-e-redução-de-dimensionalidade"><span class="header-section-number">6</span> Integração e redução de dimensionalidade</h2>
+<section id="integração-e-redução-de-dimensionalidade" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Integração e redução de dimensionalidade</h1>
 <p><img src="img/06-Integracao-de-dados_2.jpg" class="img-fluid"></p>
 <p>Quando há integração dos dados, há redução de dimensionalidade, resultando em:</p>
 <ul>
@@ -575,16 +643,16 @@ flowchart LR
 </ul>
 <hr>
 </section>
-<section id="etapas-principais" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="etapas-principais"><span class="header-section-number">7</span> Etapas principais</h2>
+<section id="etapas-principais" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Etapas principais</h1>
 <p>O processo de análise integrativa pode ser dividido em dois passos principais:</p>
 <ol type="1">
 <li><strong>Processamento dos dados</strong></li>
 <li><strong>Integração dos dados</strong></li>
 </ol>
 <hr>
-<section id="processamento-de-dados" class="level3" data-number="7.1">
-<h3 data-number="7.1" class="anchored" data-anchor-id="processamento-de-dados"><span class="header-section-number">7.1</span> Processamento de Dados</h3>
+<section id="processamento-de-dados" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="processamento-de-dados"><span class="header-section-number">7.1</span> Processamento de Dados</h2>
 <p><img src="img/06-Integracao-de-dados_3.png" class="img-fluid"></p>
 <p>Aplica ferramentas computacionais e estatísticas aos dados ômicos de alta dimensionalidade para:</p>
 <ul>
@@ -605,8 +673,8 @@ Importante
 </div>
 </div>
 <hr>
-<section id="etapas-do-processamento" class="level4" data-number="7.1.1">
-<h4 data-number="7.1.1" class="anchored" data-anchor-id="etapas-do-processamento"><span class="header-section-number">7.1.1</span> Etapas do processamento</h4>
+<section id="etapas-do-processamento" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="etapas-do-processamento"><span class="header-section-number">7.1.1</span> Etapas do processamento</h3>
 <ol type="1">
 <li><strong>Controle de Qualidade, Pré-processamento e Limpeza</strong></li>
 <li><strong>Alinhamento/Mapeamento e Quantificação</strong></li>
@@ -616,8 +684,8 @@ Importante
 <hr>
 </section>
 </section>
-<section id="controle-de-qualidade-qc-pré-processamento-e-limpeza" class="level3" data-number="7.2">
-<h3 data-number="7.2" class="anchored" data-anchor-id="controle-de-qualidade-qc-pré-processamento-e-limpeza"><span class="header-section-number">7.2</span> Controle de Qualidade (QC), Pré-processamento e Limpeza</h3>
+<section id="controle-de-qualidade-qc-pré-processamento-e-limpeza" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="controle-de-qualidade-qc-pré-processamento-e-limpeza"><span class="header-section-number">7.2</span> Controle de Qualidade (QC), Pré-processamento e Limpeza</h2>
 <p>Passo vital, que deve sempre ser feito independentemente do tipo de dados: DNA, RNA, proteínas, metabólitos, doenças, entre outros.</p>
 <ul>
 <li>Inspeção sistemática dos dados brutos, para identificar e, se possível, corrigir vieses técnicos e erros.</li>
@@ -625,8 +693,8 @@ Importante
 </ul>
 <p>A natureza dos erros é fortemente dependente da técnica e de suas propriedades bioquímicas, e os métodos para avaliação da qualidade devem, portanto, ser selecionados com base na plataforma de medição aplicada.</p>
 <p><strong>Erros comuns:</strong> - <strong>DNA-seq</strong>: baixa qualidade no final da leitura, substituições, inserções, deleções, adaptadores. - <strong>RNA-seq</strong>: todas as anteriores + excesso de rRNA. - <strong>Espectrometria de massa</strong>: espectros de baixa qualidade, que podem não gerar dado nenhum ou gerar falsos positivos.</p>
-<section id="ferramentas-para-qc-e-filtragem" class="level4" data-number="7.2.1">
-<h4 data-number="7.2.1" class="anchored" data-anchor-id="ferramentas-para-qc-e-filtragem"><span class="header-section-number">7.2.1</span> Ferramentas para QC e filtragem</h4>
+<section id="ferramentas-para-qc-e-filtragem" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="ferramentas-para-qc-e-filtragem"><span class="header-section-number">7.2.1</span> Ferramentas para QC e filtragem</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -666,16 +734,16 @@ Importante
 <hr>
 </section>
 </section>
-<section id="alinhamentomapeamento-e-quantificação" class="level3" data-number="7.3">
-<h3 data-number="7.3" class="anchored" data-anchor-id="alinhamentomapeamento-e-quantificação"><span class="header-section-number">7.3</span> Alinhamento/Mapeamento e Quantificação</h3>
+<section id="alinhamentomapeamento-e-quantificação" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="alinhamentomapeamento-e-quantificação"><span class="header-section-number">7.3</span> Alinhamento/Mapeamento e Quantificação</h2>
 <p>O passo de quantificação transforma o dado que já passou por avaliação de qualidade em dado quantitativo que descreve a abundância de variantes genéticas, transcritos ou proteínas.</p>
 <ul>
 <li><strong>DNA</strong>: mapeamento das leituras em uma referência, e determinação de variantes pela verificação do alinhamento.</li>
 <li><strong>RNA</strong>: mapeamento das leituras em regiões do genoma anotadas como genes, com posterior contagem da quantidade de alinhamentos dentro de uma região codificante.</li>
 <li><strong>Proteína</strong>: comparação com espectros padrão, e o quanto esse espectro é detectado.</li>
 </ul>
-<section id="ferramentas-de-quantificação" class="level4" data-number="7.3.1">
-<h4 data-number="7.3.1" class="anchored" data-anchor-id="ferramentas-de-quantificação"><span class="header-section-number">7.3.1</span> Ferramentas de quantificação</h4>
+<section id="ferramentas-de-quantificação" class="level3" data-number="7.3.1">
+<h3 data-number="7.3.1" class="anchored" data-anchor-id="ferramentas-de-quantificação"><span class="header-section-number">7.3.1</span> Ferramentas de quantificação</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -715,8 +783,8 @@ Importante
 <hr>
 </section>
 </section>
-<section id="normalização" class="level3" data-number="7.4">
-<h3 data-number="7.4" class="anchored" data-anchor-id="normalização"><span class="header-section-number">7.4</span> Normalização</h3>
+<section id="normalização" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="normalização"><span class="header-section-number">7.4</span> Normalização</h2>
 <p>Os dados ômicos exibem grandes variações e vieses, dos quais uma parte substancial é de natureza técnica, introduzida pelas técnicas de medição e pelas etapas experimentais sensíveis necessárias para a preparação da amostra. O objetivo da normalização é remover essa variabilidade indesejada, para tornar o dado mais uniforme e comparável entre amostras.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -732,8 +800,8 @@ Importante
 </div>
 </div>
 <p><strong>Exemplos:</strong> - <strong>RNA</strong>: FPKM/RPKM — fragmentos/<em>reads</em> por kilobase por milhão de <em>reads</em> mapeados. - <strong>Proteína</strong>: métodos de regressão; escala baseada na intensidade total do íon em relação ao comprimento total da proteína.</p>
-<section id="ferramentas-de-normalização" class="level4" data-number="7.4.1">
-<h4 data-number="7.4.1" class="anchored" data-anchor-id="ferramentas-de-normalização"><span class="header-section-number">7.4.1</span> Ferramentas de normalização</h4>
+<section id="ferramentas-de-normalização" class="level3" data-number="7.4.1">
+<h3 data-number="7.4.1" class="anchored" data-anchor-id="ferramentas-de-normalização"><span class="header-section-number">7.4.1</span> Ferramentas de normalização</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 23%">
@@ -763,12 +831,12 @@ Importante
 <hr>
 </section>
 </section>
-<section id="análise-estatística" class="level3" data-number="7.5">
-<h3 data-number="7.5" class="anchored" data-anchor-id="análise-estatística"><span class="header-section-number">7.5</span> Análise estatística</h3>
+<section id="análise-estatística" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="análise-estatística"><span class="header-section-number">7.5</span> Análise estatística</h2>
 <p>Os dados ômicos são de alta dimensionalidade, onde milhares de características (ex.: variantes genéticas, transcritos ou proteínas) são medidas simultaneamente, e onde apenas uma minoria delas contém informações valiosas para o estudo.</p>
 <p>A análise estatística visa reduzir a dimensão dos dados, distinguindo entre as características biologicamente relevantes e aquelas que contêm principalmente ruído.</p>
-<section id="exemplo-de-fluxo-de-processamento" class="level4" data-number="7.5.1">
-<h4 data-number="7.5.1" class="anchored" data-anchor-id="exemplo-de-fluxo-de-processamento"><span class="header-section-number">7.5.1</span> Exemplo de fluxo de processamento</h4>
+<section id="exemplo-de-fluxo-de-processamento" class="level3" data-number="7.5.1">
+<h3 data-number="7.5.1" class="anchored" data-anchor-id="exemplo-de-fluxo-de-processamento"><span class="header-section-number">7.5.1</span> Exemplo de fluxo de processamento</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 17%">
@@ -814,13 +882,13 @@ Importante
 </section>
 </section>
 </section>
-<section id="integração-dos-dados" class="level2" data-number="8">
-<h2 data-number="8" class="anchored" data-anchor-id="integração-dos-dados"><span class="header-section-number">8</span> Integração dos Dados</h2>
+<section id="integração-dos-dados" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Integração dos Dados</h1>
 <p>Após os passos de processamento dos dados, obtemos uma <strong>lista de genes</strong> relevantes que pode nos direcionar à resposta biológica de interesse.</p>
 <p>A lista de genes é usada para identificar funções e vias relevantes, integrando os dados com uma base comum, construída usando informações biológicas estabelecidas coletadas de vários recursos e bancos de dados (como Gene Ontology e KEGG). O resultado, baseado na análise combinada de genes com propriedades funcionais similares, tem dimensão substancialmente reduzida, o que facilita consideravelmente sua interpretação.</p>
 <hr>
-<section id="integração-funcional" class="level3" data-number="8.1">
-<h3 data-number="8.1" class="anchored" data-anchor-id="integração-funcional"><span class="header-section-number">8.1</span> Integração funcional</h3>
+<section id="integração-funcional" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="integração-funcional"><span class="header-section-number">8.1</span> Integração funcional</h2>
 <ul>
 <li>O conjunto reduzido de genes, transcritos ou proteínas é anotado com um vocabulário padronizado comum:
 <ul>
@@ -832,8 +900,8 @@ Importante
 </ul>
 <hr>
 </section>
-<section id="análise-de-conjunto-de-genes-gene-set-analysis-gsa" class="level3" data-number="8.2">
-<h3 data-number="8.2" class="anchored" data-anchor-id="análise-de-conjunto-de-genes-gene-set-analysis-gsa"><span class="header-section-number">8.2</span> Análise de Conjunto de Genes (<em>Gene Set Analysis</em> — GSA)</h3>
+<section id="análise-de-conjunto-de-genes-gene-set-analysis-gsa" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="análise-de-conjunto-de-genes-gene-set-analysis-gsa"><span class="header-section-number">8.2</span> Análise de Conjunto de Genes (<em>Gene Set Analysis</em> — GSA)</h2>
 <p>Método usado para interpretar resultados de experimentos de larga escala, focado em grupos de genes que compartilham uma característica biológica comum.</p>
 <p><strong>Pergunta central:</strong><br>
 “Dada uma lista de genes que mudaram em um experimento, quais processos ou vias biológicas estão sendo afetados de forma significativa?”</p>
@@ -842,10 +910,10 @@ Importante
 <hr>
 </section>
 </section>
-<section id="estratégias-de-integração" class="level2" data-number="9">
-<h2 data-number="9" class="anchored" data-anchor-id="estratégias-de-integração"><span class="header-section-number">9</span> Estratégias de Integração</h2>
-<section id="integração-antecipada-ou-completa" class="level3" data-number="9.1">
-<h3 data-number="9.1" class="anchored" data-anchor-id="integração-antecipada-ou-completa"><span class="header-section-number">9.1</span> Integração Antecipada (ou completa)</h3>
+<section id="estratégias-de-integração" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Estratégias de Integração</h1>
+<section id="integração-antecipada-ou-completa" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="integração-antecipada-ou-completa"><span class="header-section-number">9.1</span> Integração Antecipada (ou completa)</h2>
 <ul>
 <li>Combina os conjuntos de dados de tipos diferentes em um único conjunto de dados, fundindo os dados brutos ou de características em uma única <strong>matriz combinada</strong> antes da aplicação de qualquer algoritmo de modelagem.</li>
 <li>Requer uma transformação dos conjuntos de dados heterogêneos para uma representação comum.</li>
@@ -853,16 +921,16 @@ Importante
 </ul>
 <hr>
 </section>
-<section id="integração-tardia-ou-de-decisão" class="level3" data-number="9.2">
-<h3 data-number="9.2" class="anchored" data-anchor-id="integração-tardia-ou-de-decisão"><span class="header-section-number">9.2</span> Integração Tardia (ou de decisão)</h3>
+<section id="integração-tardia-ou-de-decisão" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="integração-tardia-ou-de-decisão"><span class="header-section-number">9.2</span> Integração Tardia (ou de decisão)</h2>
 <ul>
 <li>Cria modelos independentes para cada conjunto de dados, combinando os resultados em um modelo unificado.</li>
 <li>Ao modelar cada conjunto isoladamente, as relações entre as diferentes camadas de dados (ex.: como a metilação do DNA regula a expressão gênica) são ignoradas, perdendo a sinergia central da Biologia de Sistemas.</li>
 </ul>
 <hr>
 </section>
-<section id="integração-intermediária-ou-parcial" class="level3" data-number="9.3">
-<h3 data-number="9.3" class="anchored" data-anchor-id="integração-intermediária-ou-parcial"><span class="header-section-number">9.3</span> Integração Intermediária (ou parcial)</h3>
+<section id="integração-intermediária-ou-parcial" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="integração-intermediária-ou-parcial"><span class="header-section-number">9.3</span> Integração Intermediária (ou parcial)</h2>
 <ul>
 <li>Infere um modelo conjunto que aprende uma representação compartilhada ou <strong>latente</strong> a partir de todos os conjuntos de dados simultaneamente.</li>
 <li>Modela explicitamente as relações entre as diferentes modalidades de dados, capturando a sinergia entre elas.</li>
@@ -871,14 +939,14 @@ Importante
 <hr>
 </section>
 </section>
-<section id="integração-de-redes" class="level2" data-number="10">
-<h2 data-number="10" class="anchored" data-anchor-id="integração-de-redes"><span class="header-section-number">10</span> Integração de Redes</h2>
+<section id="integração-de-redes" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Integração de Redes</h1>
 <ul>
 <li><strong>Homogênea</strong>: quando as duas redes a serem integradas possuem o mesmo tipo de vértices, mas diferentes tipos de arestas.</li>
 <li><strong>Heterogênea</strong>: quando as duas redes a serem integradas possuem, como vértices e arestas, tipos diferentes de dados e relações.</li>
 </ul>
-<section id="métodos-de-integração-baseados-em-redes" class="level3" data-number="10.1">
-<h3 data-number="10.1" class="anchored" data-anchor-id="métodos-de-integração-baseados-em-redes"><span class="header-section-number">10.1</span> Métodos de integração baseados em redes</h3>
+<section id="métodos-de-integração-baseados-em-redes" class="level2" data-number="10.1">
+<h2 data-number="10.1" class="anchored" data-anchor-id="métodos-de-integração-baseados-em-redes"><span class="header-section-number">10.1</span> Métodos de integração baseados em redes</h2>
 <ul>
 <li><strong>Projeção de Rede</strong>: usada para integrar redes heterogêneas — por exemplo, projetar uma rede Fármaco-Alvo em uma rede Alvo-Doença para inferir uma nova rede Fármaco-Doença.</li>
 </ul>
@@ -893,8 +961,8 @@ Importante
 </center>
 <p><img src="img/06-Integracao-de-dados_7.png" class="img-fluid"> <img src="img/06-Integracao-de-dados_8.png" class="img-fluid"></p>
 </section>
-<section id="outros-métodos-de-integração" class="level3" data-number="10.2">
-<h3 data-number="10.2" class="anchored" data-anchor-id="outros-métodos-de-integração"><span class="header-section-number">10.2</span> Outros métodos de integração</h3>
+<section id="outros-métodos-de-integração" class="level2" data-number="10.2">
+<h2 data-number="10.2" class="anchored" data-anchor-id="outros-métodos-de-integração"><span class="header-section-number">10.2</span> Outros métodos de integração</h2>
 <ul>
 <li><strong>Bayesianos</strong>: constroem modelos probabilísticos que explicitamente representam as dependências entre diferentes tipos de dados (ex.: genótipo → expressão gênica → fenótipo).</li>
 </ul>
@@ -918,15 +986,33 @@ Nota
 <div class="callout-body-container callout-body">
 <p><strong>Referências e leituras complementares:</strong></p>
 <ul>
-<li>Nielsen, J., Hohmann, S., &amp; A, R. (2017). <em>Systems Biology</em>. Capítulo 1.</li>
-<li><em>Methods for biological data integration: perspectives and challenges</em>.</li>
-<li><em>Network propagation: a universal amplifier of genetic associations</em> — https://towardsdatascience.com/network-learning-from-network-propagation-to-graph-convolution-eb3c62d09de8</li>
+<li><span class="citation" data-cites="nielsen2017">Nielsen; Hohmann (<a href="#ref-nielsen2017" role="doc-biblioref">2017</a>)</span>, capítulo 1.</li>
+<li><ol class="example" type="1">
+<li></li>
+</ol></li>
+<li><ol start="2" class="example" type="1">
+<li></li>
+</ol></li>
 </ul>
 </div>
 </div>
-
-
 </section>
+</section>
+<section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
+<h1 class="unnumbered">Referências e leituras recomendadas</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-cowen2017" class="csl-entry" role="listitem">
+COWEN, Lenore <em>et al.</em> <a href="https://doi.org/10.1038/nrg.2017.38">Network propagation: a universal amplifier of genetic associations</a>. <strong>Nature Reviews Genetics</strong>, v. 18, p. 551–562, 2017.
+</div>
+<div id="ref-gligorijevic2015" class="csl-entry" role="listitem">
+GLIGORIJEVIĆ, Vladimir; PRŽULJ, Nataša. <a href="https://doi.org/10.1098/rsif.2015.0571">Methods for biological data integration: perspectives and challenges</a>. <strong>Journal of the Royal Society Interface</strong>, v. 12, p. 20150571, 2015.
+</div>
+<div id="ref-nielsen2017" class="csl-entry" role="listitem">
+NIELSEN, Jens; HOHMANN, Stefan (ORGS.). <strong>Systems Biology</strong>. Weinheim: Wiley-VCH, 2017.
+</div>
+</div>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -1008,7 +1094,8 @@ Nota
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1017,8 +1104,69 @@ Nota
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1032,6 +1180,7 @@ Nota
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1194,44 +1343,54 @@ Nota
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1330,20 +1489,33 @@ Nota
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../modulos/modulo5.html" class="pagination-link" aria-label="05 — Obtenção de dados e banco de dados">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">05 — Obtenção de dados e banco de dados</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../modulos/modulo7.html" class="pagination-link" aria-label="07 — Redes Metabólicas">
+        <span class="nav-page-text">07 — Redes Metabólicas</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>CI0932 · Biologia de Sistemas · Departamento de Bioquímica e Biologia Molecular · UFC</p>
+</div>   
     <div class="nav-footer-center">
-<p class="status-badge">
-em construção · v2 · 2026
-</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Prof.&nbsp;Nicholas Barroso</p>
+</div>
   </div>
 </footer>
 

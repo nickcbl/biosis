@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="pt-BR"><head>
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../site_libs/quarto-html/tabby.min.js"></script>
@@ -7,27 +7,30 @@
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../site_libs/quarto-html/light-border.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
 <link href="../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet"><meta charset="utf-8">
-  <meta name="generator" content="quarto-1.9.37">
+  <meta name="generator" content="quarto-1.11.9">
 
   <meta name="author" content="">
   <title>CI0932 - Biologia de Sistemas – 01   Histórico e Conceitos</title>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reset.css">
   <link rel="stylesheet" href="../site_libs/revealjs/dist/reveal.css">
   <style>
     /* Default styles provided by pandoc.
     ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
     */
-    code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
     div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
     ul.task-list{list-style: none;}
     ul.task-list li input[type="checkbox"] {
@@ -36,7 +39,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-89d05c9c7f8a0a1d591afc160e5fe99d.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-e9d190e1bfc5d5a701d2d1cbb9ac3e47.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -129,10 +132,12 @@
     }
   </style>
 <meta property="og:title" content="01  Histórico e Conceitos – CI0932 - Biologia de Sistemas">
-<meta property="og:image" content="https://nickcbl.github.io/biosis/slides/imagens/social-preview.jpg">
+<meta property="og:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
+<meta property="og:image:height" content="900">
+<meta property="og:image:width" content="1600">
 <meta name="twitter:title" content="01  Histórico e Conceitos – CI0932 - Biologia de Sistemas">
-<meta name="twitter:image" content="https://nickcbl.github.io/biosis/slides/imagens/social-preview.jpg">
+<meta name="twitter:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body class="quarto-light">
@@ -245,7 +250,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, Current Biology) explicam como falhas em pontos de checagem levam a câncer, guiando terapias-alvo.</p>
+<p>Modelos dinâmicos do ciclo celular de levedura reproduzem o comportamento de mais de cem linhagens mutantes e mostram como retroalimentações garantem a ordem das fases do ciclo (Tyson; Chen; Novák, 2003; Chen et al., 2004).</p>
 </div>
 </div>
 </div>
@@ -336,7 +341,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p><span style="color:#4169E1; font-weight:bold;">Rede metabólica da glicólise:</span> as 10 enzimas envolvidas convertem glicose em piruvato, mas o fluxo energético só emerge da interação entre elas (Almaas et al., 2004, Nature).</p>
+<p><span style="color:#4169E1; font-weight:bold;">Rede metabólica da glicólise:</span> 10 reações enzimáticas convertem glicose em piruvato; o fluxo pela via e a produção de ATP emergem da interação e da regulação coordenada entre elas, não de uma enzima isolada.</p>
 </div>
 </div>
 </div>
@@ -392,7 +397,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p><span style="color:#4169E1; font-weight:bold;">Regulação do pH sanguíneo</span>: Sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm pH ~7,4 mesmo sob variações metabólica (Hamm et al., 2015, Physiological Reviews).</p>
+<p><span style="color:#4169E1; font-weight:bold;">Regulação do pH sanguíneo</span>: Sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm pH ~7,4 mesmo sob variações metabólica (Hamm; Nakhoul; Hering-Smith, 2015, Clin. J. Am. Soc. Nephrol.).</p>
 </div>
 </div>
 </div>
@@ -504,7 +509,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <div class="callout callout-none no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p><span style="color:#4169E1; font-weight:bold;">Fotossíntese</span>: A taxa de fixação de CO₂ em plantas C4 é maior que em C3 devido a diferenças na anatomia foliar (Wang et al., 2016, Plant Cell).</p>
+<p><span style="color:#4169E1; font-weight:bold;">Fotossíntese</span>: Em alta luz e temperatura, a taxa de fixação de CO₂ em plantas C4 é maior que em C3, graças a um mecanismo de concentração de CO₂ (anatomia Kranz + PEP carboxilase) (Sage, 2004, New Phytologist).</p>
 </div>
 </div>
 </div>
@@ -538,7 +543,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 </div></div>
 <p><strong>Modelagem Matemática do Impulso Nervoso (1952)</strong></p>
 <p><strong>Contexto</strong>:</p>
-<p>Em 1952, <strong>Hodgkin</strong> e <strong>Huxley</strong> publicaram um marco da biologia de sistemas: um modelo matemático quantitativo que descreve a geração e propagação do potencial de ação em neurônios do axônio gigante da lula (<em>Loligo pealei</em>).</p>
+<p>Em 1952, <strong>Hodgkin</strong> e <strong>Huxley</strong> publicaram um marco da biologia de sistemas: um modelo matemático quantitativo que descreve a geração e propagação do potencial de ação em no axônio gigante da lula (gênero <em>Loligo</em>).</p>
 <p><strong>Metodologia</strong>:</p>
 <p>Combinaram experimentos eletrofisiológicos (com técnicas de voltage clamp) com equações diferenciais.</p>
 <p>Modelaram a dinâmica dos canais iônicos de sódio (<span class="math inline">\(Na⁺\)</span>) e potássio (<span class="math inline">\(K⁺\)</span>), prevendo como variações de voltagem controlam o fluxo de íons.</p>
@@ -559,7 +564,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li><p><strong>Fundamentos da Neurociência Computacional</strong>: Seu modelo (equações de Hodgkin-Huxley) é a base para simulações de redes neuronais modernas, incluindo estudos sobre epilepsia e Parkinson (Dayan &amp; Abbott, 2001).</p></li>
 <li><p><strong>Biotecnologia</strong>: Inspirou o desenvolvimento de interfaces cérebro-máquina e próteses neurais (Nicolelis, 2003).</p></li>
 <li><p><strong>Prêmio Nobel (1963)</strong>: Receberam o Nobel de Fisiologia/Medicina por revelar os “mecanismos iônicos envolvidos na excitação e inibição de neurônios”.</p></li>
-<li><p><strong>Exemplo Atual</strong>: Modelos derivados são usados para otimizar estimulação cerebral profunda em pacientes com Parkinson (Mainen &amp; Sejnowski, 1996).</p></li>
+<li><p><strong>Exemplo Atual</strong>: Modelos derivados são usados para estudar a estimulação cerebral profunda no tratamento da doença de Parkinson (Rubin &amp; Terman, 2004).</p></li>
 </ul>
 </div></div>
 </section>
@@ -607,7 +612,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li>Engenharia de tecidos para regeneração de estruturas padronizadas (cartilagem, folículos capilares).</li>
 <li>Síntese de Padrões em Biologia Sintética:
 <ul>
-<li>Células geneticamente modificadas para produzir padrões Turing <em>in vitro</em> (Sick et al., 2020, Nature Chemical Biology).</li>
+<li>Populações de bactérias geneticamente modificadas que formam padrões do tipo Turing (Karig et al., 2018, PNAS).</li>
 </ul></li>
 </ul>
 </div></div>
@@ -624,8 +629,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 </div>
 </div><div class="column">
 <ul>
-<li><strong>Agricultura</strong>: Manipulação de padrões florais para aumentar atratividade a polinizadores (Reichelt &amp; Burdet, 2023, Plant Biotechnology Journal).</li>
-<li><strong>Ferramentas Computacionais Derivadas</strong>: Softwares como Morpheus (Starruß et al., 2014) usam as equações de Turing para prever padrões em tecidos.</li>
+<li><strong>Ferramentas Computacionais</strong>: softwares como Morpheus (Starruß et al., 2014) permitem simular modelos de reação-difusão e prever padrões em tecidos.</li>
 </ul>
 </div></div>
 </section>
@@ -696,7 +700,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li><strong>Entrada → Dados ômicos</strong>: Sequenciamento de tumor (genômica) + perfis de expressão gênica (transcriptômica).</li>
 <li><strong>Saída</strong>:
 <ul>
-<li>Identificação de alvos terapêuticos (ex.: inibidores de AKT). Fonte: Thiele et al., 2013 (Nature Biotechnology).</li>
+<li>Identificação de candidatos a alvo terapêutico, como componentes da própria via PI3K-AKT (exemplo ilustrativo).</li>
 </ul></li>
 </ul></li>
 </ul>
@@ -777,7 +781,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <ul>
 <li>Dominância do reducionismo: Foco da comunidade científica na Biologia Molecular (ex.: sequenciamento de DNA individual, PCR).</li>
 <li>Limitações tecnológicas: Dificuldade em gerar/processar dados complexos (sem técnicas ômicas ou computação poderosa).</li>
-<li>Exemplo: Entre 1975 e 1995, o termo “Biologia de Sistemas” teve poucas citações (Kitano, 2002).</li>
+<li>Exemplo: Entre 1975 e 1995, o termo “Biologia de Sistemas” foi pouco usado na literatura.</li>
 </ul></li>
 </ul>
 </div><div class="column">
@@ -833,7 +837,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li><strong>Contexto da Popularização (2002)</strong></li>
 </ol>
 <ul>
-<li>Publicação Seminal: Kitano foi autor do artigo “Systems Biology: A Brief Overview” (<em>Science</em>, 2002), que definiu os pilares da disciplina: “A biologia de sistemas busca entender os sistemas vivos como redes dinâmicas de interações, integrando modelagem computacional e experimentos.”</li>
+<li>Publicação Seminal: Kitano foi autor do artigo “Systems Biology: A Brief Overview” (<em>Science</em>, 2002), que apresentou os pilares da disciplina: entender os sistemas vivos como redes dinâmicas de interações, integrando modelagem computacional e experimentos.</li>
 <li><strong>DOI</strong>: <a href="https://doi.org/10.1126/science.1069492">10.1126/science.1069492</a>.</li>
 <li><strong>Criação do Systems Biology Institute (SBI)</strong>:
 <ul>
@@ -862,7 +866,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li><strong>Aplicação Prática</strong></li>
 </ol>
 <ul>
-<li>Modelagem do Câncer: Kitano desenvolveu modelos de redes de sinalização em tumores, mostrando como falhas em vias como PI3K-AKT geram resistência a terapias (<em>Kitano, 2004, Cancer Research</em>).</li>
+<li>Câncer como sistema robusto: redundâncias e retroalimentações nas redes de sinalização permitem ao tumor compensar a inibição de uma única via, ajudando a explicar a resistência a terapias de alvo único (<em>Kitano, 2004, Nature Reviews Cancer</em>).</li>
 </ul>
 </section>
 
@@ -874,10 +878,10 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <ul>
 <li>Projeto <em>Yeast 8</em>: Modelo do metabolismo de <em>Saccharomyces cerevisiae</em> que prevê como deleções genéticas afetam a produção de etanol.
 <ul>
-<li>Aplicação: Otimização de cepas para biocombustíveis pela empresa Novozymes (Lu et al., 2019, <em>Nature Communications</em>).</li>
+<li>Aplicação: orientar a engenharia de cepas industriais (Lu et al., 2019, <em>Nature Communications</em>).</li>
 <li>Ferramenta: <em>COBRA Toolbox</em> para simulações (<em>Schellenberger et al., 2011</em>).</li>
 </ul></li>
-<li>Modelos metabólicos reduziram em 70% o tempo para desenvolver linhagens produtoras de insulina humana em <em>E. coli</em> (Burgard et al., 2003).</li>
+<li>Algoritmos como o <em>OptKnock</em> (Burgard; Pharkya; Maranas, 2003) indicam deleções gênicas que acoplam a produção de um composto ao crescimento; a estratégia ajudou a criar <em>E. coli</em> produtora de 1,4-butanodiol (Yim et al., 2011, <em>Nature Chemical Biology</em>).</li>
 </ul>
 </section>
 
@@ -892,10 +896,9 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li>Personalizada: Sequenciamento do tumor para identificar mutações em <em>BRCA1</em>.</li>
 <li>Preditiva: Modelos de risco baseados em transcriptômica (ex.: assinatura de 70 genes, <em>MammaPrint</em>).</li>
 <li>Preventiva: Uso de inibidores de PARP em pacientes com predisposição genética.</li>
-<li>Participativa: Plataformas como <strong>PatientsLikeMe</strong> integram dados de pacientes para refinamento de terapias.</li>
-<li>Fonte: <em>Chen et al., 2021, Nature Reviews Drug Discovery</em>.</li>
+<li>Participativa: plataformas como <strong>PatientsLikeMe</strong>, em que pacientes compartilham dados; já usados para avaliar o lítio na ELA (<em>Wicks et al., 2011, Nature Biotechnology</em>).</li>
 </ul></li>
-<li>“A medicina P4 já reduz custos hospitalares em até 30% ao evitar terapias inefficazes (Hood &amp; Flores, 2012).”</li>
+<li>O conceito de medicina P4 foi proposto por Leroy Hood como aplicação da Biologia de Sistemas à saúde (Hood &amp; Flores, 2012).</li>
 </ul>
 </section>
 
@@ -907,11 +910,9 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <ul>
 <li>Projeto Cancer Cell Map Initiative (CCMI):
 <ul>
-<li>Mapeou redes de interação proteica em tumores para identificar “nós críticos” (ex.: proteína <em>MYC</em>).</li>
-<li>Resultado: Inibidores de <em>MYC</em> em testes clínicos para leucemia (Krogan et al., 2020, <em>Science</em>).</li>
+<li>Mapear as redes de interação gênica e proteica alteradas em tumores, para identificar módulos e “nós críticos” que expliquem como mutações diferentes levam ao mesmo fenótipo (Krogan et al., 2015, <em>Molecular Cell</em>).</li>
 </ul></li>
 <li>Ferramenta: <em>Cytoscape</em> para visualização de redes.</li>
-<li>“Modelos de câncer de pâncreas preveem resistência a gemcitabina com 92% de acurácia (Rahman et al., 2022).”</li>
 </ul>
 </section>
 
@@ -923,11 +924,10 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <ul>
 <li>COVID-19 e ACE2:
 <ul>
-<li>Modelagem sistêmica revelou que a proteína TMPRSS2 facilita a entrada do SARS-CoV-2.</li>
-<li>Terapia: Inibidores de TMPRSS2 (ex.: camostat) reduziram infecções <em>in vitro</em> (Hoffmann et al., 2020, <em>Cell</em>).</li>
+<li>Experimentos mostraram que o SARS-CoV-2 usa ACE2 e a protease TMPRSS2 para entrar na célula.</li>
+<li>Terapia: o inibidor de TMPRSS2 camostat bloqueou a infecção <em>in vitro</em> (Hoffmann et al., 2020, <em>Cell</em>).</li>
 </ul></li>
-<li>Ferramenta: <em>PerturbNet</em> para simular interações vírus-célula (<em>Bojkova et al., 2021</em>).</li>
-<li>“Em 2009, modelos de gripe H1N1 levaram 6 meses para identificar alvos; em 2020, o SARS-CoV-2 foi mapeado em 3 semanas.”</li>
+<li>Mapa de interações vírus-hospedeiro: cerca de 330 interações entre proteínas virais e humanas e dezenas de fármacos candidatos a reposicionamento (<em>Gordon et al., 2020, Nature</em>).</li>
 </ul>
 </section>
 
@@ -943,10 +943,17 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 <li><p>RO, D.-K. et al.&nbsp;Production of the antimalarial drug precursor artemisinic acid in yeast. Nature, v. 440, n.&nbsp;7086, p.&nbsp;940-943, 2006. DOI:10.1038/nature04640. (Engenharia metabólica com sistemas)</p></li>
 <li><p>BRO, C. et al.&nbsp;<em>In silico</em> aided metabolic engineering of <em>Saccharomyces cerevisiae</em> for improved bioethanol production. Metabolic Engineering, v. 8, n.&nbsp;2, p.&nbsp;102-111, 2006. DOI:10.1016/j.ymben.2005.09.007.</p></li>
 <li><p>HOOD, L.; FLORES, M. A personal view on systems medicine. Nature Reviews Genetics, v. 13, n.&nbsp;9, p.&nbsp;647-650, 2012. DOI:10.1038/nrg3368. (Conceito de Medicina P4)</p></li>
-<li><p>KROGAN, N. J. et al.&nbsp;The Cancer Cell Map Initiative. Science, v. 369, n.&nbsp;6509, eaba4902, 2020. DOI:10.1126/science.aba4902.</p></li>
+<li><p>KROGAN, N. J. et al.&nbsp;The Cancer Cell Map Initiative: defining the hallmark networks of cancer. Molecular Cell, v. 58, n.&nbsp;4, p.&nbsp;690-698, 2015. DOI:10.1016/j.molcel.2015.05.008.</p></li>
 <li><p>HOFFMANN, M. et al.&nbsp;SARS-CoV-2 cell entry depends on ACE2 and TMPRSS2. Cell, v. 181, n.&nbsp;2, p.&nbsp;271-280, 2020. DOI:10.1016/j.cell.2020.02.052.</p></li>
 <li><p>HODGKIN, A. L.; HUXLEY, A. F. A quantitative description of membrane current and its application to conduction and excitation in nerve. The Journal of Physiology, v. 117, n.&nbsp;4, p.&nbsp;500-544, 1952. DOI:10.1113/jphysiol.1952.sp004764. (Modelo pioneiro)</p></li>
 <li><p>TURING, A. M. The chemical basis of morphogenesis. Philosophical Transactions of the Royal Society B, v. 237, n.&nbsp;641, p.&nbsp;37-72, 1952. DOI:10.1098/rstb.1952.0012. (Padrões de Turing)</p></li>
+<li><p>GORDON, D. E. et al.&nbsp;A SARS-CoV-2 protein interaction map reveals targets for drug repurposing. Nature, v. 583, p.&nbsp;459-468, 2020. DOI:10.1038/s41586-020-2286-9.</p></li>
+<li><p>KITANO, H. Cancer as a robust system: implications for anticancer therapy. Nature Reviews Cancer, v. 4, p.&nbsp;227-235, 2004. DOI:10.1038/nrc1300.</p></li>
+<li><p>TYSON, J. J.; CHEN, K. C.; NOVÁK, B. Sniffers, buzzers, toggles and blinkers: dynamics of regulatory and signaling pathways in the cell. Current Opinion in Cell Biology, v. 15, n.&nbsp;2, p.&nbsp;221-231, 2003. DOI:10.1016/S0955-0674(03)00017-6.</p></li>
+<li><p>HAMM, L. L.; NAKHOUL, N.; HERING-SMITH, K. S. Acid-base homeostasis. Clinical Journal of the American Society of Nephrology, v. 10, n.&nbsp;12, p.&nbsp;2232-2242, 2015. DOI:10.2215/CJN.07400715.</p></li>
+<li><p>KARIG, D. et al.&nbsp;Stochastic Turing patterns in a synthetic bacterial population. PNAS, v. 115, n.&nbsp;26, p.&nbsp;6572-6577, 2018. DOI:10.1073/pnas.1720770115.</p></li>
+<li><p>YIM, H. et al.&nbsp;Metabolic engineering of Escherichia coli for direct production of 1,4-butanediol. Nature Chemical Biology, v. 7, p.&nbsp;445-452, 2011. DOI:10.1038/nchembio.580.</p></li>
+<li><p>WICKS, P. et al.&nbsp;Accelerated clinical discovery using self-reported patient data collected online and a patient-matching algorithm. Nature Biotechnology, v. 29, p.&nbsp;411-414, 2011.</p></li>
 </ol>
 <!-- Isso deu certo. -->
 <!-- 
@@ -1035,7 +1042,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
-'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"},{"title":"Navegação","icon":"🏠","content":"<p><a href=\"slides.html\">&larr; Voltar para a Home do Biosis</a></p>"}],"openButton":true},
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"},{"title":"Navegação","icon":"🏠","content":"\u003cp>\u003ca href=\"slides.html\">&larr; Voltar para a Home do Biosis\u003c/a>\u003c/p>"}],"openButton":true,"openButtonLabel":"Slide menu"},
 'smaller': false,
  
         // Display controls in the bottom right corner
@@ -1237,12 +1244,12 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
           // flash "checked"
           button.classList.add('code-copy-button-checked');
           var currentTitle = button.getAttribute("title");
-          button.setAttribute("title", "Copied!");
+          button.setAttribute("title", "Copiada");
           let tooltip;
           if (window.bootstrap) {
             button.setAttribute("data-bs-toggle", "tooltip");
             button.setAttribute("data-bs-placement", "left");
-            button.setAttribute("data-bs-title", "Copied!");
+            button.setAttribute("data-bs-title", "Copiada");
             tooltip = new bootstrap.Tooltip(button, 
               { trigger: "manual", 
                 customClass: "code-copy-button-tooltip",
@@ -1290,7 +1297,8 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
               return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
           }
           // Inspect non-navigation links and adorn them if external
-         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
           for (var i=0; i<links.length; i++) {
             const link = links[i];
             if (!isInternal(link.href)) {
@@ -1299,8 +1307,69 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
               if (link.dataset.originalHref !== undefined) {
                 link.href = link.dataset.originalHref;
               }
+              if (!link.classList.contains('no-external-icon')) {
+              }
             }
           }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
         function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
           const config = {
             allowHTML: true,
@@ -1314,6 +1383,7 @@ DiagrammeR::grViz("digraph G { A -> B; B -> C; A -> C; }")
             interactiveBorder: 10,
             theme: 'light-border',
             placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
           };
           if (contentFn) {
             config.content = contentFn;

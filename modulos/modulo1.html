@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -24,7 +27,27 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -34,17 +57,21 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../modulos/modulo2.html" rel="next">
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-f9f455dc64e413ef7d6b4e46eacfda3e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-06c1fa67c387e6d9c2baf2d791e95a45.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,32 +102,29 @@ ul.task-list li input[type="checkbox"] {
 
 
 <meta property="og:title" content="01 — Histórico e Conceitos – CI0932 - Biologia de Sistemas">
-<meta property="og:description" content="">
+<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/Picture1.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="671">
 <meta property="og:image:width" content="1271">
 <meta name="twitter:title" content="01 — Histórico e Conceitos – CI0932 - Biologia de Sistemas">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/Picture1.png">
-<meta name="twitter:image-height" content="671">
-<meta name="twitter:image-width" content="1271">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">CI0932 - Biologia de Sistemas</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Procurar"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -109,19 +133,40 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Início</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../modulos/modulos.html"> 
+<span class="menu-text">Módulos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/slides.html"> 
+<span class="menu-text">Slides</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../roteiros/roteiros.html"> 
+<span class="menu-text">Roteiros</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../listas/listas.html"> 
+<span class="menu-text">Listas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../referencias/referencias.html"> 
+<span class="menu-text">Referências</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo1.html">01 — Histórico e Conceitos</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo1.html">01 — Histórico e Conceitos</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -129,18 +174,15 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulos</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Módulos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo1.html" class="sidebar-item-text sidebar-link active">
@@ -186,7 +228,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 — Redes de Co-Expressão</span></a>
+ <span class="menu-text">08 — Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -199,13 +241,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Slides</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Slides</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/01-historico-e-conceitos.html" class="sidebar-item-text sidebar-link">
@@ -245,13 +284,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/07-rede-metabolica.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">07 <br> Rede Metabólicas</span></a>
+ <span class="menu-text">07 <br> Redes Metabólicas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/08-rede-de-co-expressao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 <br> Rede de co-expressão</span></a>
+ <span class="menu-text">08 <br> Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -270,13 +309,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Roteiros</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Roteiros</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/input/input.html" class="sidebar-item-text sidebar-link">
@@ -286,13 +322,13 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 1: Unix Básico</span></a>
+ <span class="menu-text">Aula Prática 1 – Unix Básico</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 2: Fundamentos de Lógica de Programação</span></a>
+ <span class="menu-text">Aula Prática 2 – Fundamentos de Lógica de Programação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -328,7 +364,7 @@ ul.task-list li input[type="checkbox"] {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Redes Metabólicas: Análise de Redes de Coexpressão com WGCNA</span></a>
+ <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -359,13 +395,10 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Listas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Listas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../listas/ed1.html" class="sidebar-item-text sidebar-link">
@@ -394,17 +427,26 @@ ul.task-list li input[type="checkbox"] {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Teste</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Teste</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../teste/teste.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Teste de funcionalidades - Quarto MD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/pagina.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (página)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
       </ul>
@@ -415,7 +457,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
@@ -454,14 +496,15 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#estudo-do-câncer" id="toc-estudo-do-câncer" class="nav-link" data-scroll-target="#estudo-do-câncer"><span class="header-section-number">9.3</span> Estudo do câncer</a></li>
   <li><a href="#interações-hospedeiro-patógeno" id="toc-interações-hospedeiro-patógeno" class="nav-link" data-scroll-target="#interações-hospedeiro-patógeno"><span class="header-section-number">9.4</span> Interações hospedeiro-patógeno</a></li>
   </ul></li>
-  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências"><span class="header-section-number">10</span> Referências</a></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">10</span> Questões de fixação</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências">Referências</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo1.html">01 — Histórico e Conceitos</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo1.html">01 — Histórico e Conceitos</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">01 — Histórico e Conceitos</h1>
 </div>
@@ -477,13 +520,13 @@ ul.task-list li input[type="checkbox"] {
           </div>
   </div>
     
+  
     <div>
-    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">11 de novembro de 2026</p>
+      <p class="date-modified">11 de dezembro de 2026</p>
     </div>
   </div>
-  
     
   </div>
   
@@ -492,17 +535,23 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Material desta aula:</strong> <a href="../slides/01-historico-e-conceitos.html">slides da aula 01</a> · <a href="../roteiros/roteiros.html">todos os roteiros práticos</a> · <a href="../listas/listas.html">listas de exercícios</a></p>
+</div>
+</div>
+</div>
 <section id="definição-de-biologia-de-sistemas" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Definição de Biologia de Sistemas</h1>
 <p>A <strong>Biologia de Sistemas</strong> é uma abordagem <strong>holista</strong> para o estudo de sistemas biológicos. Holismo é a ideia de que as propriedades de um sistema — sejam seres humanos ou outros organismos — não podem ser explicadas apenas pela soma dos seus componentes: o sistema como um todo determina como se comportam as partes.</p>
-<p>O conceito de <strong>holismo</strong> foi proposto por <strong>Jan Christiaan Smuts</strong> (1926), que sustentava que as propriedades de um sistema não podem ser explicadas apenas pela soma de suas partes, pois o todo influencia o comportamento de cada componente.</p>
-<p>Por consequência, a Biologia de Sistemas permite modelar e descobrir <strong>propriedades emergentes</strong>: características que <strong>surgem das interações</strong> entre os componentes de um sistema biológico e <strong>não podem ser atribuídas a nenhuma parte isolada</strong> (Kitano, 2002).</p>
-<blockquote class="blockquote">
-<p>“A biologia de sistemas não é apenas uma disciplina, mas uma revolução na forma como estudamos a vida.”<br>
-— <em>Hiroaki Kitano, 2002</em></p>
-</blockquote>
+<p>O conceito de <strong>holismo</strong> foi proposto por <strong>Jan Christiaan Smuts</strong> <span class="citation" data-cites="smuts1926">(<a href="#ref-smuts1926" role="doc-biblioref">1926</a>)</span>, que sustentava que as propriedades de um sistema não podem ser explicadas apenas pela soma de suas partes, pois o todo influencia o comportamento de cada componente.</p>
+<p>Por consequência, a Biologia de Sistemas permite modelar e descobrir <strong>propriedades emergentes</strong>: características que <strong>surgem das interações</strong> entre os componentes de um sistema biológico e <strong>não podem ser atribuídas a nenhuma parte isolada</strong> <span class="citation" data-cites="kitano2002">(<a href="#ref-kitano2002" role="doc-biblioref">Kitano, 2002</a>)</span>.</p>
 <p><strong>Exemplo:</strong><br>
-A rede metabólica da <strong>glicólise</strong> envolve 10 enzimas que convertem glicose em piruvato. O fluxo energético emerge <strong>somente</strong> da interação coordenada entre elas (Almaas et al., 2004, <em>Nature</em>).</p>
+A <strong>glicólise</strong> envolve 10 reações enzimáticas que convertem glicose em piruvato. O fluxo pela via e a produção de ATP não são propriedades de nenhuma enzima isolada: emergem da interação coordenada entre elas, incluindo a regulação alostérica (por exemplo, da fosfofrutocinase) e a disponibilidade de cofatores.</p>
 <hr>
 <section id="área-e-campo-de-estudo" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="área-e-campo-de-estudo"><span class="header-section-number">1.1</span> Área e campo de estudo</h2>
@@ -513,10 +562,7 @@ A rede metabólica da <strong>glicólise</strong> envolve 10 enzimas que convert
 <section id="holismo-x-reducionismo" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Holismo x Reducionismo</h1>
 <p>Esse paradigma é usualmente empregado como contraponto ao chamado <strong>reducionismo</strong>.</p>
-<blockquote class="blockquote">
-<p><em>“O reducionismo é a abordagem que busca compreender sistemas biológicos complexos dissecando-os em suas partes componentes, partindo do pressuposto de que entender cada parte levará à compreensão do todo.”</em><br>
-— Kitano, H. (2002). Systems Biology: A Brief Overview. <em>Science</em>, 295(5560), 1662–1664. https://doi.org/10.1126/science.1069492</p>
-</blockquote>
+<p>O reducionismo busca compreender sistemas biológicos complexos dissecando-os em suas partes componentes, partindo do pressuposto de que entender cada parte levará à compreensão do todo. <span class="citation" data-cites="kitano2002">Kitano (<a href="#ref-kitano2002" role="doc-biblioref">2002</a>)</span> argumenta que conhecer genes e proteínas isoladamente é necessário, mas não suficiente: é preciso entender a estrutura e a dinâmica do sistema.</p>
 <p>O <strong>reducionismo</strong> dissecta sistemas em partes para compreendê-los, assumindo que o entendimento de cada elemento levará à compreensão do todo. Já o <strong>holismo</strong> foca na rede de interações e nas propriedades emergentes.</p>
 <table class="caption-top table">
 <colgroup>
@@ -556,14 +602,14 @@ A rede metabólica da <strong>glicólise</strong> envolve 10 enzimas que convert
 <li><strong>Refinamento do modelo ou teoria</strong></li>
 </ol>
 <p><strong>Exemplo:</strong><br>
-O ciclo teoria–modelagem–validação foi usado para desenvolver linhagens de <em>Saccharomyces cerevisiae</em> produtoras do precursor da artemisinina, integrando <strong>dados transcriptômicos</strong> e <strong>modelagem de fluxo metabólico</strong> (Ro et al., 2006, <em>Nature</em>).</p>
+Ciclos sucessivos de projeto, construção e teste foram usados para desenvolver linhagens de <em>Saccharomyces cerevisiae</em> produtoras de ácido artemisínico, precursor do antimalárico artemisinina, combinando a introdução de genes vegetais com o ajuste de vias do metabolismo da levedura <span class="citation" data-cites="ro2006">(<a href="#ref-ro2006" role="doc-biblioref"><span class="nocase">Ro et al.</span>, 2006</a>)</span>.</p>
 <hr>
 </section>
 <section id="teoria-de-sistemas-dinâmicos-aplicada-à-biologia-molecular" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Teoria de Sistemas Dinâmicos aplicada à Biologia Molecular</h1>
 <p>O foco na <strong>dinâmica e na interação</strong> dos indivíduos nos sistemas estudados é a principal diferença conceitual entre a Biologia de Sistemas e a Bioinformática.</p>
 <p><strong>Exemplo:</strong><br>
-Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Current Biology</em>) explicam como falhas em pontos de checagem levam ao câncer, orientando o desenho de terapias-alvo.</p>
+Modelos dinâmicos do ciclo celular de levedura, baseados em equações diferenciais, reproduzem o comportamento de mais de cem linhagens mutantes e mostram como a arquitetura da rede (retroalimentações, biestabilidade) garante a ordem correta das fases do ciclo <span class="citation" data-cites="tyson2003 chen2004">(<a href="#ref-chen2004" role="doc-biblioref"><span class="nocase">Chen et al.</span>, 2004</a>; <a href="#ref-tyson2003" role="doc-biblioref">Tyson; Chen; Novák, 2003</a>)</span>.</p>
 <hr>
 </section>
 <section id="fenômeno-sócio-científico-e-disciplinas-associadas" class="level1" data-number="5">
@@ -618,32 +664,32 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <tr class="even">
 <td><strong>Fronteiras</strong></td>
 <td>Limites que definem o sistema e o diferenciam de outros sistemas e do ambiente; limites físicos ou funcionais que regulam trocas com o ambiente</td>
-<td>Membrana celular; organoides tumorais mantêm fronteiras que simulam microambientes tumorais, permitindo estudos de invasão (Drost &amp; Clevers, 2018, <em>Nature Reviews Cancer</em>)</td>
+<td>Membrana celular; organoides tumorais mantêm fronteiras que simulam microambientes tumorais, permitindo estudos de invasão <span class="citation" data-cites="drost2018">(<a href="#ref-drost2018" role="doc-biblioref">Drost; Clevers, 2018</a>)</span></td>
 </tr>
 <tr class="odd">
 <td><strong>Homeostase</strong></td>
 <td>Tendência de um sistema a ser resiliente frente a fatores externos, mantendo suas características por meio de mecanismos de feedback</td>
-<td>Regulação do pH sanguíneo: sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm o pH em ~7,4 mesmo sob variação metabólica (Hamm et al., 2015, <em>Physiological Reviews</em>)</td>
+<td>Regulação do pH sanguíneo: sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm o pH em ~7,4 mesmo sob variação metabólica <span class="citation" data-cites="hamm2015">(<a href="#ref-hamm2015" role="doc-biblioref">Hamm; Nakhoul; Hering-Smith, 2015</a>)</span></td>
 </tr>
 <tr class="even">
 <td><strong>Adaptação</strong></td>
 <td>Tendência de um sistema auto-adaptativo de se ajustar internamente para se proteger e manter seu propósito; ajuste estrutural ou funcional em resposta a mudanças ambientais</td>
-<td>Bactérias resistentes a antibióticos: alterações no transcritoma (ex.: <em>upregulation</em> de bombas de efluxo) surgem como adaptação a drogas (Blair et al., 2015, <em>Nature Reviews Microbiology</em>)</td>
+<td>Bactérias resistentes a antibióticos: alterações no transcritoma (ex.: <em>upregulation</em> de bombas de efluxo) surgem como adaptação a drogas <span class="citation" data-cites="blair2015">(<a href="#ref-blair2015" role="doc-biblioref"><span class="nocase">Blair et al.</span>, 2015</a>)</span></td>
 </tr>
 <tr class="odd">
 <td><strong>Transações Recíprocas</strong></td>
 <td>Interações circulares ou cíclicas em que sistemas se envolvem de tal forma que influenciam uns aos outros; interações bidirecionais que criam ciclos de dependência</td>
-<td>Eixo intestino-cérebro: metabólitos bacterianos (ex.: butirato) modulam a síntese de serotonina no hospedeiro, influenciando o comportamento (Sharon et al., 2016, <em>Cell</em>)</td>
+<td>Eixo intestino-cérebro: metabólitos produzidos por bactérias intestinais estimulam a síntese de serotonina pelas células enterocromafins do hospedeiro, e a serotonina, por sua vez, afeta a fisiologia intestinal <span class="citation" data-cites="yano2015 sharon2016">(<a href="#ref-sharon2016" role="doc-biblioref"><span class="nocase">Sharon et al.</span>, 2016</a>; <a href="#ref-yano2015" role="doc-biblioref"><span class="nocase">Yano et al.</span>, 2015</a>)</span></td>
 </tr>
 <tr class="even">
 <td><strong>Retroalimentação</strong></td>
 <td>Sinal pelo qual os sistemas se autocorrigem com base em reações de outros sistemas do ambiente; mecanismo de autorregulação em que a saída do sistema controla sua própria atividade (positiva: amplifica; negativa: atenua)</td>
-<td>Feedback negativo na insulina: glicose alta → secreção de insulina → captação de glicose → redução da secreção (Saltiel &amp; Kahn, 2001, <em>Nature</em>)</td>
+<td>Feedback negativo na insulina: glicose alta → secreção de insulina → captação de glicose → redução da secreção <span class="citation" data-cites="saltiel2001">(<a href="#ref-saltiel2001" role="doc-biblioref">Saltiel; Kahn, 2001</a>)</span></td>
 </tr>
 <tr class="odd">
 <td><strong>Taxa de Transferência</strong></td>
 <td>Taxa de transferência de energia ou matéria entre o sistema e o ambiente durante o funcionamento do sistema; velocidade de fluxo de matéria/energia/informação, crítica para a função do sistema</td>
-<td>Fotossíntese: a taxa de fixação de CO₂ em plantas C4 é maior que em C3, devido a diferenças na anatomia foliar (Wang et al., 2016, <em>Plant Cell</em>)</td>
+<td>Fotossíntese: em condições de alta luz e temperatura, a taxa de fixação de CO₂ em plantas C4 é maior que em C3, graças a um mecanismo de concentração de CO₂ que combina a anatomia foliar Kranz e a enzima PEP carboxilase <span class="citation" data-cites="sage2004">(<a href="#ref-sage2004" role="doc-biblioref">Sage, 2004</a>)</span></td>
 </tr>
 </tbody>
 </table>
@@ -655,7 +701,7 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <section id="alan-hodgkin-andrew-huxley-1952" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="alan-hodgkin-andrew-huxley-1952"><span class="header-section-number">7.1</span> Alan Hodgkin &amp; Andrew Huxley (1952)</h2>
 <p><img src="img/01-Historico-e-Conceitos-1.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Alan Hodgkin"> <img src="img/01-Historico-e-Conceitos-2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Andrew Huxley"></p>
-<p>Em 1952, Hodgkin e Huxley publicaram um marco da Biologia de Sistemas: um <strong>modelo matemático quantitativo</strong> que descreve a geração e propagação do <strong>potencial de ação</strong> em neurônios do axônio gigante da lula (<em>Loligo pealei</em>).</p>
+<p>Em 1952, Hodgkin e Huxley publicaram um marco da Biologia de Sistemas: um <strong>modelo matemático quantitativo</strong> que descreve a geração e propagação do <strong>potencial de ação</strong> em no axônio gigante da lula (gênero <em>Loligo</em>).</p>
 <ul>
 <li><strong>Metodologia</strong>: combinaram experimentos eletrofisiológicos (técnica de <em>voltage clamp</em>) com <strong>equações diferenciais</strong>, modelando a dinâmica dos canais iônicos de sódio (Na⁺) e potássio (K⁺) e prevendo como variações de voltagem controlam o fluxo de íons.</li>
 </ul>
@@ -668,10 +714,10 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <ul>
 <li><strong>Impacto científico</strong>:
 <ul>
-<li>Fundamentaram a <strong>neurociência computacional</strong> — as equações de Hodgkin-Huxley são a base para simulações de redes neuronais modernas, incluindo estudos sobre epilepsia e Parkinson (Dayan &amp; Abbott, 2001).</li>
-<li>Inspiraram o desenvolvimento de interfaces cérebro-máquina e próteses neurais (Nicolelis, 2003).</li>
+<li>Fundamentaram a <strong>neurociência computacional</strong> — as equações de Hodgkin-Huxley são a base para simulações de redes neuronais modernas, incluindo estudos sobre epilepsia e Parkinson <span class="citation" data-cites="dayan2001">(<a href="#ref-dayan2001" role="doc-biblioref">Dayan; Abbott, 2001</a>)</span>.</li>
+<li>Inspiraram o desenvolvimento de interfaces cérebro-máquina e próteses neurais <span class="citation" data-cites="nicolelis2003">(<a href="#ref-nicolelis2003" role="doc-biblioref">Nicolelis, 2003</a>)</span>.</li>
 <li>Receberam o <strong>Prêmio Nobel de Fisiologia/Medicina em 1963</strong> por revelar os mecanismos iônicos envolvidos na excitação e inibição de neurônios.</li>
-<li>Modelos derivados são usados hoje para otimizar a estimulação cerebral profunda em pacientes com Parkinson (Mainen &amp; Sejnowski, 1996).</li>
+<li>Modelos derivados são usados para estudar a estimulação cerebral profunda no tratamento da doença de Parkinson <span class="citation" data-cites="rubin2004">(<a href="#ref-rubin2004" role="doc-biblioref">Rubin; Terman, 2004</a>)</span>.</li>
 </ul></li>
 </ul>
 </section>
@@ -688,14 +734,13 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <li><strong>Ativador</strong>: auto-reforça sua própria produção.</li>
 <li><strong>Inibidor</strong>: suprime o ativador e se difunde mais rapidamente.</li>
 </ul>
-<p>Seu modelo matemático descreve como pequenas perturbações em um sistema homogêneo levam a padrões espaciais estáveis (Turing, 1952).</p>
+<p>Seu modelo matemático descreve como pequenas perturbações em um sistema homogêneo levam a padrões espaciais estáveis <span class="citation" data-cites="turing1952">(<a href="#ref-turing1952" role="doc-biblioref">Turing, 1952</a>)</span>.</p>
 <p><strong>Impacto na Biologia de Sistemas:</strong></p>
 <ul>
-<li>Padrões em desenvolvimento embrionário, como a formação de dígitos em membros de vertebrados (Sheth et al., 2012, <em>Science</em>).</li>
+<li>Padrões em desenvolvimento embrionário, como a formação de dígitos em membros de vertebrados <span class="citation" data-cites="sheth2012">(<a href="#ref-sheth2012" role="doc-biblioref"><span class="nocase">Sheth et al.</span>, 2012</a>)</span>.</li>
 <li>Engenharia de tecidos para regeneração de estruturas padronizadas (cartilagem, folículos capilares).</li>
-<li>Síntese de padrões em biologia sintética: células geneticamente modificadas produzindo padrões de Turing <em>in vitro</em> (Sick et al., 2020, <em>Nature Chemical Biology</em>).</li>
-<li>Aplicações em agricultura, como a manipulação de padrões florais para aumentar a atratividade a polinizadores (Reichelt &amp; Burdet, 2023, <em>Plant Biotechnology Journal</em>).</li>
-<li>Ferramentas computacionais derivadas, como o <em>Morpheus</em> (Starruß et al., 2014), que usam as equações de Turing para prever padrões em tecidos.</li>
+<li>Síntese de padrões em biologia sintética: populações de bactérias geneticamente modificadas que formam padrões do tipo Turing <span class="citation" data-cites="karig2018">(<a href="#ref-karig2018" role="doc-biblioref"><span class="nocase">Karig et al.</span>, 2018</a>)</span>.</li>
+<li>Ferramentas computacionais, como o <em>Morpheus</em> <span class="citation" data-cites="starruss2014">(<a href="#ref-starruss2014" role="doc-biblioref"><span class="nocase">Starruß et al.</span>, 2014</a>)</span>, que permitem simular modelos de reação-difusão e prever padrões em tecidos.</li>
 </ul>
 <p>Aplicado hoje em <strong>engenharia de tecidos</strong> e <strong>biologia sintética</strong>.</p>
 </section>
@@ -740,7 +785,7 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <ul>
 <li>Dominância do reducionismo, com o foco da comunidade científica voltado à Biologia Molecular (ex.: sequenciamento de DNA individual, PCR).</li>
 <li>Limitações tecnológicas: dificuldade em gerar e processar dados complexos, sem técnicas ômicas ou computação poderosa.</li>
-<li>Entre 1975 e 1995, o termo “Biologia de Sistemas” teve poucas citações (Kitano, 2002).</li>
+<li>Entre 1975 e 1995, o termo “Biologia de Sistemas” foi pouco usado na literatura.</li>
 </ul></li>
 <li><strong>Fase de “reuso” e expansão (a partir dos anos 2000)</strong>
 <ul>
@@ -760,7 +805,7 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <li><strong>SBML</strong> (<em>Systems Biology Markup Language</em>): padrão computacional para representar modelos biológicos, adotado globalmente.</li>
 <li><strong>Prêmios</strong>: recebeu o <em>Nature Award for Mentoring in Science</em> (2015) por promover colaborações entre biólogos e engenheiros.</li>
 </ul>
-<p><strong>Aplicação prática:</strong> Kitano desenvolveu modelos de redes de sinalização em tumores, mostrando como falhas em vias como PI3K-AKT geram resistência a terapias (Kitano, 2004, <em>Cancer Research</em>).</p>
+<p><strong>Aplicação prática:</strong> Kitano propôs entender o câncer como um <strong>sistema robusto</strong>: redundâncias e retroalimentações nas redes de sinalização permitem que o tumor compense a inibição de uma única via, o que ajuda a explicar a resistência a terapias de alvo único <span class="citation" data-cites="kitano2004">(<a href="#ref-kitano2004" role="doc-biblioref">Kitano, 2004</a>)</span>.</p>
 <hr>
 </section>
 </section>
@@ -777,7 +822,7 @@ Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, <em>Curren
 <li><strong>Complexidade computacional</strong>: modelos de genoma completo exigem supercomputadores (ex.: modelo <em>Recon3D</em> humano).</li>
 </ul>
 <p><strong>Exemplo — modelagem do câncer de mama:</strong><br>
-Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: via PI3K-AKT). Entrada: dados de sequenciamento de tumor (genômica) e perfis de expressão gênica (transcriptômica). Saída: identificação de alvos terapêuticos, como inibidores de AKT (Thiele et al., 2013, <em>Nature Biotechnology</em>).</p>
+Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: via PI3K-AKT). Entrada: dados de sequenciamento de tumor (genômica) e perfis de expressão gênica (transcriptômica). Saída: identificação de candidatos a alvo terapêutico, como componentes da própria via PI3K-AKT. (Exemplo ilustrativo.)</p>
 </section>
 <section id="middle-out" class="level2" data-number="8.2">
 <h2 data-number="8.2" class="anchored" data-anchor-id="middle-out"><span class="header-section-number">8.2</span> Middle-out</h2>
@@ -794,8 +839,8 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
 <section id="criação-de-modelos-metabólicos" class="level2" data-number="9.1">
 <h2 data-number="9.1" class="anchored" data-anchor-id="criação-de-modelos-metabólicos"><span class="header-section-number">9.1</span> Criação de modelos metabólicos</h2>
 <ul>
-<li>Projeto <strong><em>Yeast8</em></strong>: modelo do metabolismo de <em>Saccharomyces cerevisiae</em> que prevê como deleções genéticas afetam a produção de etanol; usado pela Novozymes para otimização de cepas industriais destinadas a biocombustíveis (Lu et al., 2019, <em>Nature Communications</em>). Ferramenta associada: <em>COBRA Toolbox</em>, para simulações (Schellenberger et al., 2011).</li>
-<li>Modelos metabólicos reduziram em <strong>70%</strong> o tempo para desenvolver linhagens produtoras de insulina humana em <em>E. coli</em> (Burgard et al., 2003).</li>
+<li>Projeto <strong><em>Yeast8</em></strong>: modelo do metabolismo de <em>Saccharomyces cerevisiae</em> que prevê como deleções genéticas afetam a produção de etanol; usado para orientar a engenharia de cepas industriais <span class="citation" data-cites="lu2019">(<a href="#ref-lu2019" role="doc-biblioref"><span class="nocase">Lu et al.</span>, 2019</a>)</span>. Ferramenta associada: <em>COBRA Toolbox</em>, para simulações <span class="citation" data-cites="schellenberger2011">(<a href="#ref-schellenberger2011" role="doc-biblioref"><span class="nocase">Schellenberger et al.</span>, 2011</a>)</span>.</li>
+<li>Algoritmos baseados em modelos metabólicos, como o <em>OptKnock</em> <span class="citation" data-cites="burgard2003">(<a href="#ref-burgard2003" role="doc-biblioref">Burgard; Pharkya; Maranas, 2003</a>)</span>, indicam quais genes deletar para acoplar a produção de um composto ao crescimento celular. Essa estratégia ajudou a criar linhagens de <em>E. coli</em> que produzem 1,4-butanodiol, um composto que a bactéria não produz naturalmente <span class="citation" data-cites="yim2011">(<a href="#ref-yim2011" role="doc-biblioref"><span class="nocase">Yim et al.</span>, 2011</a>)</span>.</li>
 </ul>
 </section>
 <section id="medicina-p4" class="level2" data-number="9.2">
@@ -805,38 +850,357 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
 <li><strong>Personalizada</strong>: sequenciamento do tumor para identificar mutações em <em>BRCA1</em>.</li>
 <li><strong>Preditiva</strong>: modelos de risco baseados em transcriptômica (ex.: assinatura de 70 genes, <em>MammaPrint</em>).</li>
 <li><strong>Preventiva</strong>: uso de inibidores de PARP em pacientes com predisposição genética.</li>
-<li><strong>Participativa</strong>: plataformas como <em>PatientsLikeMe</em>, que integram dados de pacientes para refinamento de terapias (Chen et al., 2021, <em>Nature Reviews Drug Discovery</em>).</li>
+<li><strong>Participativa</strong>: plataformas como <em>PatientsLikeMe</em>, em que pacientes compartilham dados sobre sua condição; esses dados já foram usados para avaliar, por exemplo, o efeito do lítio na esclerose lateral amiotrófica <span class="citation" data-cites="wicks2011">(<a href="#ref-wicks2011" role="doc-biblioref"><span class="nocase">Wicks et al.</span>, 2011</a>)</span>.</li>
 </ul>
-<p>A medicina P4 já reduz custos hospitalares em até <strong>30%</strong> ao evitar terapias inefficazes (Hood &amp; Flores, 2012).</p>
+<p>O conceito de medicina P4 foi proposto por Leroy Hood como aplicação direta da Biologia de Sistemas à saúde <span class="citation" data-cites="hood2012">(<a href="#ref-hood2012" role="doc-biblioref">Hood; Flores, 2012</a>)</span>.</p>
 </section>
 <section id="estudo-do-câncer" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="estudo-do-câncer"><span class="header-section-number">9.3</span> Estudo do câncer</h2>
-<p>Projeto <strong><em>Cancer Cell Map Initiative</em> (CCMI)</strong>: mapeou redes de interação proteica em tumores para identificar “nós críticos” (ex.: proteína <em>MYC</em>), levando a inibidores de MYC em testes clínicos para leucemia (Krogan et al., 2020, <em>Science</em>). Ferramenta associada: <em>Cytoscape</em>, para visualização de redes. Modelos de câncer de pâncreas preveem resistência à gemcitabina com <strong>92% de acurácia</strong> (Rahman et al., 2022).</p>
+<p>Projeto <strong><em>Cancer Cell Map Initiative</em> (CCMI)</strong>: iniciativa para mapear as redes de interação gênica e proteica alteradas em tumores, com o objetivo de identificar módulos e “nós críticos” que expliquem como mutações diferentes levam ao mesmo fenótipo e que possam servir de alvo terapêutico <span class="citation" data-cites="krogan2015">(<a href="#ref-krogan2015" role="doc-biblioref">Krogan et al., 2015</a>)</span>. Ferramenta associada: <em>Cytoscape</em>, para visualização de redes.</p>
 </section>
 <section id="interações-hospedeiro-patógeno" class="level2" data-number="9.4">
 <h2 data-number="9.4" class="anchored" data-anchor-id="interações-hospedeiro-patógeno"><span class="header-section-number">9.4</span> Interações hospedeiro-patógeno</h2>
-<p>COVID-19 e ACE2: a modelagem sistêmica revelou que a proteína <strong>TMPRSS2</strong> facilita a entrada do SARS-CoV-2 nas células. Inibidores de TMPRSS2 (ex.: camostat) reduziram infecções <em>in vitro</em> (Hoffmann et al., 2020, <em>Cell</em>). Ferramenta associada: <em>PerturbNet</em>, para simular interações vírus-célula (Bojkova et al., 2021). Em 2009, modelos da gripe H1N1 levaram 6 meses para identificar alvos terapêuticos; em 2020, o SARS-CoV-2 foi mapeado em apenas 3 semanas.</p>
+<p>COVID-19: experimentos mostraram que o SARS-CoV-2 usa o receptor <strong>ACE2</strong> e a protease <strong>TMPRSS2</strong> para entrar nas células, e que um inibidor de TMPRSS2 (camostat) bloqueia a infecção <em>in vitro</em> <span class="citation" data-cites="hoffmann2020">(<a href="#ref-hoffmann2020" role="doc-biblioref"><span class="nocase">Hoffmann et al.</span>, 2020</a>)</span>. Poucos meses após o início da pandemia, um mapa de interações entre proteínas virais e humanas identificou cerca de 330 interações e dezenas de fármacos candidatos a reposicionamento <span class="citation" data-cites="gordon2020">(<a href="#ref-gordon2020" role="doc-biblioref"><span class="nocase">Gordon et al.</span>, 2020</a>)</span>.</p>
 <hr>
 </section>
 </section>
-<section id="referências" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Referências</h1>
-<ol type="1">
-<li>BRUGGEMAN, F. J.; WESTERHOFF, H. V. The nature of systems biology. <em>Trends in Microbiology</em>, v. 15, n.&nbsp;1, p.&nbsp;45–50, 2007.</li>
-<li>KITANO, H. Systems biology: a brief overview. <em>Science</em>, v. 295, n.&nbsp;5560, p.&nbsp;1662–1665, 2002. DOI: 10.1126/science.1069492.</li>
-<li>MESAROVIĆ, M. D. (Ed.). <em>Systems Theory and Biology</em>. Berlin: Springer-Verlag, 1966. (Obra seminal que definiu a disciplina)</li>
-<li>BERTALANFFY, L. von. <em>General System Theory: Foundations, Development, Applications</em>. New York: Braziller, 1968.</li>
-<li>NOBLE, D. <em>The Music of Life: Biology Beyond the Genome</em>. Oxford: Oxford University Press, 2006. (Abordagem <em>middle-out</em>)</li>
-<li>LU, H. et al.&nbsp;A consensus <em>S. cerevisiae</em> metabolic model Yeast8. <em>Nature Communications</em>, v. 10, 3586, 2019. DOI: 10.1038/s41467-019-11581-3.</li>
-<li>ORTH, J. D. et al.&nbsp;What is flux balance analysis? <em>Nature Biotechnology</em>, v. 28, n.&nbsp;3, p.&nbsp;245–248, 2010. DOI: 10.1038/nbt.1614.</li>
-<li>RO, D.-K. et al.&nbsp;Production of the antimalarial drug precursor artemisinic acid in yeast. <em>Nature</em>, v. 440, n.&nbsp;7086, p.&nbsp;940–943, 2006. DOI: 10.1038/nature04640.</li>
-<li>BRO, C. et al.&nbsp;<em>In silico</em> aided metabolic engineering of <em>Saccharomyces cerevisiae</em> for improved bioethanol production. <em>Metabolic Engineering</em>, v. 8, n.&nbsp;2, p.&nbsp;102–111, 2006. DOI: 10.1016/j.ymben.2005.09.007.</li>
-<li>HOOD, L.; FLORES, M. A personal view on systems medicine. <em>Nature Reviews Genetics</em>, v. 13, n.&nbsp;9, p.&nbsp;647–650, 2012. DOI: 10.1038/nrg3368.</li>
-<li>KROGAN, N. J. et al.&nbsp;The Cancer Cell Map Initiative. <em>Science</em>, v. 369, n.&nbsp;6509, eaba4902, 2020. DOI: 10.1126/science.aba4902.</li>
-<li>HOFFMANN, M. et al.&nbsp;SARS-CoV-2 cell entry depends on ACE2 and TMPRSS2. <em>Cell</em>, v. 181, n.&nbsp;2, p.&nbsp;271–280, 2020. DOI: 10.1016/j.cell.2020.02.052.</li>
-<li>HODGKIN, A. L.; HUXLEY, A. F. A quantitative description of membrane current and its application to conduction and excitation in nerve. <em>The Journal of Physiology</em>, v. 117, n.&nbsp;4, p.&nbsp;500–544, 1952. DOI: 10.1113/jphysiol.1952.sp004764.</li>
-<li>TURING, A. M. The chemical basis of morphogenesis. <em>Philosophical Transactions of the Royal Society B</em>, v. 237, n.&nbsp;641, p.&nbsp;37–72, 1952. DOI: 10.1098/rstb.1952.0012.</li>
-</ol>
+<section id="sec-questoes" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Questões de fixação</h1>
+<div class="quiz" data-quiz="1" data-titulo="Questões do Módulo 1">
+<div class="quiz-questao" data-multi="false" data-n="1" data-tipo="multipla" data-k="cTEtMTox">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Segundo a Biologia de Sistemas, o que caracteriza uma <strong>propriedade emergente</strong>?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+É uma propriedade de um único componente que se mantém igual quando ele é isolado do sistema.
+</div>
+<div class="quiz-opcao" data-i="1">
+É uma característica que surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+</div>
+<div class="quiz-opcao" data-i="2">
+É qualquer propriedade que pode ser medida experimentalmente em larga escala, como dados ômicos.
+</div>
+<div class="quiz-opcao" data-i="3">
+É o resultado da soma linear das atividades de cada componente do sistema.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Propriedades emergentes surgem <strong>das interações</strong> entre os componentes (Kitano, 2002). Por isso não são explicadas pela simples soma das partes, ideia central do holismo.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="2" data-tipo="vf" data-k="cTEtMjow">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>O reducionismo parte do pressuposto de que compreender cada parte de um sistema biológico, isoladamente, levará à compreensão do todo.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Essa é a definição de reducionismo usada no módulo, em contraponto ao holismo, que foca nas interações e nas propriedades emergentes.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="3" data-tipo="multipla" data-k="cTEtMzoy">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Qual sequência representa corretamente o <strong>ciclo iterativo de trabalho</strong> da Biologia de Sistemas?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Validação experimental → Teoria → Refinamento → Modelagem
+</div>
+<div class="quiz-opcao" data-i="1">
+Modelagem → Teoria → Refinamento → Validação experimental
+</div>
+<div class="quiz-opcao" data-i="2">
+Teoria → Modelagem → Validação experimental → Refinamento do modelo ou teoria
+</div>
+<div class="quiz-opcao" data-i="3">
+Teoria → Validação experimental → Modelagem → Publicação
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O ciclo começa na teoria, que é formalizada em um modelo (analítico ou computacional). O modelo gera previsões que são validadas experimentalmente, e os resultados levam ao refinamento do modelo ou da teoria, reiniciando o ciclo.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="4" data-tipo="vf" data-k="cTEtNDox">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>A principal diferença conceitual entre a Biologia de Sistemas e a Bioinformática é que apenas a Biologia de Sistemas utiliza computadores e bancos de dados.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. As duas áreas usam ferramentas computacionais. A diferença conceitual destacada no módulo é o <strong>foco na dinâmica e na interação</strong> entre os componentes do sistema estudado.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="5" data-tipo="multipla" data-k="cTEtNTox">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>No modelo de <strong>reação-difusão</strong> proposto por Alan Turing (1952), padrões espaciais estáveis surgem porque:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+o ativador se difunde mais rápido que o inibidor, espalhando o padrão por todo o tecido.
+</div>
+<div class="quiz-opcao" data-i="1">
+o ativador reforça sua própria produção, enquanto o inibidor o suprime e se difunde mais rapidamente.
+</div>
+<div class="quiz-opcao" data-i="2">
+os dois morfógenos se difundem na mesma velocidade, mantendo o sistema homogêneo.
+</div>
+<div class="quiz-opcao" data-i="3">
+o padrão é determinado diretamente pela sequência de DNA de cada célula, sem interação entre moléculas.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>A combinação de <strong>autoativação local</strong> com <strong>inibição de longo alcance</strong> (inibidor mais difusível) faz pequenas perturbações em um meio homogêneo crescerem até formar listras ou manchas estáveis.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="6" data-tipo="multipla" data-k="cTEtNjoy">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>O modelo de Hodgkin e Huxley (1952) é considerado um marco da Biologia de Sistemas porque:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+sequenciou pela primeira vez os genes dos canais iônicos de sódio e potássio.
+</div>
+<div class="quiz-opcao" data-i="1">
+descreveu qualitativamente o comportamento de redes neurais em mamíferos.
+</div>
+<div class="quiz-opcao" data-i="2">
+combinou experimentos de <em>voltage clamp</em> com equações diferenciais para descrever quantitativamente o potencial de ação.
+</div>
+<div class="quiz-opcao" data-i="3">
+propôs a Teoria Geral dos Sistemas aplicada ao sistema nervoso.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Foi um dos primeiros <strong>modelos matemáticos quantitativos</strong> de um processo biológico, integrando dados experimentais (axônio gigante da lula) e modelagem da dinâmica dos canais de Na⁺ e K⁺.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="true" data-n="7" data-tipo="multipla" data-k="cTEtNzowLDE=">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Quais das contribuições abaixo estão associadas a <strong>Hiroaki Kitano</strong>? (Marque todas as corretas.)</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+O software <em>CellDesigner</em>, para modelagem de redes biológicas.
+</div>
+<div class="quiz-opcao" data-i="1">
+O padrão <em>SBML</em> (<em>Systems Biology Markup Language</em>).
+</div>
+<div class="quiz-opcao" data-i="2">
+A Teoria Geral dos Sistemas.
+</div>
+<div class="quiz-opcao" data-i="3">
+O modelo matemático da função cardíaca (1960).
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>CellDesigner e SBML estão ligados a Kitano. A Teoria Geral dos Sistemas é de <strong>Ludwig von Bertalanffy</strong>, e o modelo da função cardíaca é de <strong>Denis Noble</strong>.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="8" data-tipo="multipla" data-k="cTEtODow">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Uma equipe parte de dados de sequenciamento de tumores e de perfis de expressão gênica para reconstruir uma rede de interações e, a partir dela, propor alvos terapêuticos. Essa estratégia corresponde à abordagem:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+<em>Top-down</em>
+</div>
+<div class="quiz-opcao" data-i="1">
+<em>Bottom-up</em>
+</div>
+<div class="quiz-opcao" data-i="2">
+<em>Middle-out</em>
+</div>
+<div class="quiz-opcao" data-i="3">
+Reducionista clássica
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>A abordagem <em>top-down</em> parte de <strong>dados ômicos em larga escala</strong> para reconstruir uma visão global do sistema e só depois investigar componentes individuais.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="9" data-tipo="vf" data-k="cTEtOTow">
+<div class="quiz-cabecalho">
+<strong>Questão 9</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Na abordagem <em>middle-out</em>, a modelagem pode começar em qualquer nível de organização (molécula, célula, órgão), sem assumir prioridade causal entre os níveis.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Esse é o conceito proposto por Denis Noble, em contraponto às abordagens <em>bottom-up</em> e <em>top-down</em>.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="discursiva" data-n="10">
+<div class="quiz-cabecalho">
+<strong>Questão 10</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Explique a diferença entre as visões <strong>holista</strong> e <strong>reducionista</strong> no estudo de sistemas biológicos e dê um exemplo, de preferência ligado à Biotecnologia, em que uma propriedade emergente só pode ser compreendida a partir das interações entre os componentes.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> o reducionismo estuda os componentes isoladamente, assumindo que entender cada parte explica o todo; o holismo considera que as interações entre as partes geram propriedades emergentes, que não existem nos componentes isolados. Um bom exemplo cita uma propriedade que depende da rede de interações, como o fluxo da glicólise (resultado da ação coordenada das 10 enzimas), a produção de um metabólito de interesse em uma linhagem industrial (que depende de toda a rede metabólica, como nos modelos <em>Yeast8</em>) ou a resistência bacteriana por alterações coordenadas na expressão gênica.</p>
+<p><strong>Critérios:</strong> (1) define corretamente reducionismo; (2) define corretamente holismo e propriedade emergente; (3) apresenta exemplo pertinente e explica por que ele depende das interações.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="referências" class="level1 unnumbered">
+<h1 class="unnumbered">Referências</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-bertalanffy1968" class="csl-entry" role="listitem">
+BERTALANFFY, Ludwig von. <strong>General System Theory: Foundations, Development, Applications</strong>. New York: George Braziller, 1968.
+</div>
+<div id="ref-blair2015" class="csl-entry" role="listitem">
+<span class="nocase">BLAIR, Jessica M. A. <em>et al.</em></span> Molecular mechanisms of antibiotic resistance. <strong>Nature Reviews Microbiology</strong>, v. 13, p. 42–51, 2015.
+</div>
+<div id="ref-bro2006" class="csl-entry" role="listitem">
+<span class="nocase">BRO, Christoffer <em>et al.</em></span> <a href="https://doi.org/10.1016/j.ymben.2005.09.007">In silico aided metabolic engineering of <span>Saccharomyces cerevisiae</span> for improved bioethanol production</a>. <strong>Metabolic Engineering</strong>, v. 8, n. 2, p. 102–111, 2006.
+</div>
+<div id="ref-bruggeman2007" class="csl-entry" role="listitem">
+BRUGGEMAN, Frank J.; WESTERHOFF, Hans V. <a href="https://doi.org/10.1016/j.tim.2006.11.003">The nature of systems biology</a>. <strong>Trends in Microbiology</strong>, v. 15, n. 1, p. 45–50, 2007.
+</div>
+<div id="ref-burgard2003" class="csl-entry" role="listitem">
+BURGARD, Anthony P.; PHARKYA, Priti; MARANAS, Costas D. <a href="https://doi.org/10.1002/bit.10803"><span>OptKnock</span>: a bilevel programming framework for identifying gene knockout strategies for microbial strain optimization</a>. <strong>Biotechnology and Bioengineering</strong>, v. 84, n. 6, p. 647–657, 2003.
+</div>
+<div id="ref-chen2004" class="csl-entry" role="listitem">
+<span class="nocase">CHEN, Katherine C. <em>et al.</em></span> Integrative analysis of cell cycle control in budding yeast. <strong>Molecular Biology of the Cell</strong>, v. 15, n. 8, p. 3841–3862, 2004.
+</div>
+<div id="ref-dayan2001" class="csl-entry" role="listitem">
+DAYAN, Peter; ABBOTT, L. F. <strong>Theoretical Neuroscience: Computational and Mathematical Modeling of Neural Systems</strong>. Cambridge, MA: MIT Press, 2001.
+</div>
+<div id="ref-drost2018" class="csl-entry" role="listitem">
+DROST, Jarno; CLEVERS, Hans. Organoids in cancer research. <strong>Nature Reviews Cancer</strong>, v. 18, p. 407–418, 2018.
+</div>
+<div id="ref-gordon2020" class="csl-entry" role="listitem">
+<span class="nocase">GORDON, David E. <em>et al.</em></span> <a href="https://doi.org/10.1038/s41586-020-2286-9">A <span>SARS-CoV-2</span> protein interaction map reveals targets for drug repurposing</a>. <strong>Nature</strong>, v. 583, p. 459–468, 2020.
+</div>
+<div id="ref-hamm2015" class="csl-entry" role="listitem">
+HAMM, L. Lee; NAKHOUL, Nazih; HERING-SMITH, Kathleen S. <a href="https://doi.org/10.2215/CJN.07400715">Acid-base homeostasis</a>. <strong>Clinical Journal of the American Society of Nephrology</strong>, v. 10, n. 12, p. 2232–2242, 2015.
+</div>
+<div id="ref-hodgkin1952" class="csl-entry" role="listitem">
+HODGKIN, Alan L.; HUXLEY, Andrew F. <a href="https://doi.org/10.1113/jphysiol.1952.sp004764">A quantitative description of membrane current and its application to conduction and excitation in nerve</a>. <strong>The Journal of Physiology</strong>, v. 117, n. 4, p. 500–544, 1952.
+</div>
+<div id="ref-hoffmann2020" class="csl-entry" role="listitem">
+<span class="nocase">HOFFMANN, Markus <em>et al.</em></span> <a href="https://doi.org/10.1016/j.cell.2020.02.052"><span>SARS-CoV-2</span> cell entry depends on <span>ACE2</span> and <span>TMPRSS2</span> and is blocked by a clinically proven protease inhibitor</a>. <strong>Cell</strong>, v. 181, n. 2, p. 271–280, 2020.
+</div>
+<div id="ref-hood2012" class="csl-entry" role="listitem">
+HOOD, Leroy; FLORES, Mauricio. A personal view on systems medicine and the emergence of proactive <span>P4</span> medicine: predictive, preventive, personalized and participatory. <strong>New Biotechnology</strong>, v. 29, n. 6, p. 613–624, 2012.
+</div>
+<div id="ref-karig2018" class="csl-entry" role="listitem">
+<span class="nocase">KARIG, David <em>et al.</em></span> <a href="https://doi.org/10.1073/pnas.1720770115">Stochastic <span>Turing</span> patterns in a synthetic bacterial population</a>. <strong>Proceedings of the National Academy of Sciences</strong>, v. 115, n. 26, p. 6572–6577, 2018.
+</div>
+<div id="ref-kitano2002" class="csl-entry" role="listitem">
+KITANO, Hiroaki. <a href="https://doi.org/10.1126/science.1069492">Systems biology: a brief overview</a>. <strong>Science</strong>, v. 295, n. 5560, p. 1662–1664, 2002.
+</div>
+<div id="ref-kitano2004" class="csl-entry" role="listitem">
+KITANO, Hiroaki. <a href="https://doi.org/10.1038/nrc1300">Cancer as a robust system: implications for anticancer therapy</a>. <strong>Nature Reviews Cancer</strong>, v. 4, p. 227–235, 2004.
+</div>
+<div id="ref-krogan2015" class="csl-entry" role="listitem">
+KROGAN, Nevan J. <em>et al.</em> <a href="https://doi.org/10.1016/j.molcel.2015.05.008">The <span>Cancer Cell Map Initiative</span>: defining the hallmark networks of cancer</a>. <strong>Molecular Cell</strong>, v. 58, n. 4, p. 690–698, 2015.
+</div>
+<div id="ref-lu2019" class="csl-entry" role="listitem">
+<span class="nocase">LU, Hongzhong <em>et al.</em></span> <a href="https://doi.org/10.1038/s41467-019-11581-3">A consensus <span>S. cerevisiae</span> metabolic model <span>Yeast8</span> and its ecosystem for comprehensively probing cellular metabolism</a>. <strong>Nature Communications</strong>, v. 10, p. 3586, 2019.
+</div>
+<div id="ref-mesarovic1968" class="csl-entry" role="listitem">
+MESAROVIĆ, Mihajlo D. (ORG.). <strong>Systems Theory and Biology</strong>. Berlin: Springer-Verlag, 1968.
+</div>
+<div id="ref-nicolelis2003" class="csl-entry" role="listitem">
+NICOLELIS, Miguel A. L. Brain-machine interfaces to restore motor function and probe neural circuits. <strong>Nature Reviews Neuroscience</strong>, v. 4, p. 417–422, 2003.
+</div>
+<div id="ref-noble2006" class="csl-entry" role="listitem">
+NOBLE, Denis. <strong>The Music of Life: Biology Beyond the Genome</strong>. Oxford: Oxford University Press, 2006.
+</div>
+<div id="ref-orth2010" class="csl-entry" role="listitem">
+ORTH, Jeffrey D.; THIELE, Ines; PALSSON, Bernhard Ø. <a href="https://doi.org/10.1038/nbt.1614">What is flux balance analysis?</a> <strong>Nature Biotechnology</strong>, v. 28, n. 3, p. 245–248, 2010.
+</div>
+<div id="ref-ro2006" class="csl-entry" role="listitem">
+<span class="nocase">RO, Dae-Kyun <em>et al.</em></span> <a href="https://doi.org/10.1038/nature04640">Production of the antimalarial drug precursor artemisinic acid in engineered yeast</a>. <strong>Nature</strong>, v. 440, p. 940–943, 2006.
+</div>
+<div id="ref-rubin2004" class="csl-entry" role="listitem">
+RUBIN, Jonathan E.; TERMAN, David. High frequency stimulation of the subthalamic nucleus eliminates pathological thalamic rhythmicity in a computational model. <strong>Journal of Computational Neuroscience</strong>, v. 16, p. 211–235, 2004.
+</div>
+<div id="ref-sage2004" class="csl-entry" role="listitem">
+SAGE, Rowan F. The evolution of <span>C4</span> photosynthesis. <strong>New Phytologist</strong>, v. 161, n. 2, p. 341–370, 2004.
+</div>
+<div id="ref-saltiel2001" class="csl-entry" role="listitem">
+SALTIEL, Alan R.; KAHN, C. Ronald. Insulin signalling and the regulation of glucose and lipid metabolism. <strong>Nature</strong>, v. 414, p. 799–806, 2001.
+</div>
+<div id="ref-schellenberger2011" class="csl-entry" role="listitem">
+<span class="nocase">SCHELLENBERGER, Jan <em>et al.</em></span> <a href="https://doi.org/10.1038/nprot.2011.308">Quantitative prediction of cellular metabolism with constraint-based models: the <span>COBRA Toolbox</span> v2.0</a>. <strong>Nature Protocols</strong>, v. 6, p. 1290–1307, 2011.
+</div>
+<div id="ref-sharon2016" class="csl-entry" role="listitem">
+<span class="nocase">SHARON, Gil <em>et al.</em></span> <a href="https://doi.org/10.1016/j.cell.2016.10.027">The central nervous system and the gut microbiome</a>. <strong>Cell</strong>, v. 167, n. 4, p. 915–932, 2016.
+</div>
+<div id="ref-sheth2012" class="csl-entry" role="listitem">
+<span class="nocase">SHETH, Rushikesh <em>et al.</em></span> <a href="https://doi.org/10.1126/science.1226804">Hox genes regulate digit patterning by controlling the wavelength of a <span>Turing</span>-type mechanism</a>. <strong>Science</strong>, v. 338, p. 1476–1480, 2012.
+</div>
+<div id="ref-smuts1926" class="csl-entry" role="listitem">
+SMUTS, Jan Christiaan. <strong>Holism and Evolution</strong>. London: Macmillan, 1926.
+</div>
+<div id="ref-starruss2014" class="csl-entry" role="listitem">
+<span class="nocase">STARRUSS, Jörn <em>et al.</em></span> <a href="https://doi.org/10.1093/bioinformatics/btt772">Morpheus: a user-friendly modeling environment for multiscale and multicellular systems biology</a>. <strong>Bioinformatics</strong>, v. 30, n. 9, p. 1331–1332, 2014.
+</div>
+<div id="ref-turing1952" class="csl-entry" role="listitem">
+TURING, Alan M. <a href="https://doi.org/10.1098/rstb.1952.0012">The chemical basis of morphogenesis</a>. <strong>Philosophical Transactions of the Royal Society of London. Series B</strong>, v. 237, n. 641, p. 37–72, 1952.
+</div>
+<div id="ref-tyson2003" class="csl-entry" role="listitem">
+TYSON, John J.; CHEN, Katherine C.; NOVÁK, Béla. <a href="https://doi.org/10.1016/S0955-0674(03)00017-6">Sniffers, buzzers, toggles and blinkers: dynamics of regulatory and signaling pathways in the cell</a>. <strong>Current Opinion in Cell Biology</strong>, v. 15, n. 2, p. 221–231, 2003.
+</div>
+<div id="ref-wicks2011" class="csl-entry" role="listitem">
+<span class="nocase">WICKS, Paul <em>et al.</em></span> Accelerated clinical discovery using self-reported patient data collected online and a patient-matching algorithm. <strong>Nature Biotechnology</strong>, v. 29, p. 411–414, 2011.
+</div>
+<div id="ref-yano2015" class="csl-entry" role="listitem">
+<span class="nocase">YANO, Jessica M. <em>et al.</em></span> Indigenous bacteria from the gut microbiota regulate host serotonin biosynthesis. <strong>Cell</strong>, v. 161, n. 2, p. 264–276, 2015.
+</div>
+<div id="ref-yim2011" class="csl-entry" role="listitem">
+<span class="nocase">YIM, Harry <em>et al.</em></span> <a href="https://doi.org/10.1038/nchembio.580">Metabolic engineering of <span>Escherichia coli</span> for direct production of 1,4-butanediol</a>. <strong>Nature Chemical Biology</strong>, v. 7, p. 445–452, 2011.
+</div>
+</div>
 
 
 </section>
@@ -920,7 +1284,8 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -929,8 +1294,69 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -944,6 +1370,7 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1106,44 +1533,54 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1242,20 +1679,30 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../modulos/modulo2.html" class="pagination-link" aria-label="02 — Grafos">
+        <span class="nav-page-text">02 — Grafos</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>CI0932 · Biologia de Sistemas · Departamento de Bioquímica e Biologia Molecular · UFC</p>
+</div>   
     <div class="nav-footer-center">
-<p class="status-badge">
-em construção · v2 · 2026
-</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Prof.&nbsp;Nicholas Barroso</p>
+</div>
   </div>
 </footer>
 

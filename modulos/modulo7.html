@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="pt-BR" xml:lang="pt-BR"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -13,10 +13,13 @@
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -59,7 +62,27 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 1em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="../site_libs/quarto-nav/quarto-nav.js"></script>
@@ -69,17 +92,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../modulos/modulo8.html" rel="next">
+<link href="../modulos/modulo6.html" rel="prev">
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-f9f455dc64e413ef7d6b4e46eacfda3e.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-06c1fa67c387e6d9c2baf2d791e95a45.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -113,32 +139,29 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <meta property="og:title" content="07 — Redes Metabólicas – CI0932 - Biologia de Sistemas">
-<meta property="og:description" content="">
+<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/07-Rede-Metabolica_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="1892">
 <meta property="og:image:width" content="2500">
 <meta name="twitter:title" content="07 — Redes Metabólicas – CI0932 - Biologia de Sistemas">
-<meta name="twitter:description" content="">
+<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/07-Rede-Metabolica_0.png">
-<meta name="twitter:image-height" content="1892">
-<meta name="twitter:image-width" content="2500">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-sidebar docked nav-fixed quarto-light">
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Pular para o conteúdo principal</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../index.html">
     <span class="navbar-title">CI0932 - Biologia de Sistemas</span>
     </a>
   </div>
-            <div id="quarto-search" class="" title="Procurar"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar de navegação" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
@@ -147,19 +170,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link" href="../index.html"> 
 <span class="menu-text">Início</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../modulos/modulos.html"> 
+<span class="menu-text">Módulos</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../slides/slides.html"> 
+<span class="menu-text">Slides</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../roteiros/roteiros.html"> 
+<span class="menu-text">Roteiros</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../listas/listas.html"> 
+<span class="menu-text">Listas</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../referencias/referencias.html"> 
+<span class="menu-text">Referências</span></a>
+  </li>  
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
+            <div id="quarto-search" class="" title="Procurar"></div>
       </div> <!-- /container-fluid -->
     </nav>
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Barra de ferramentas">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo7.html">07 — Redes Metabólicas</a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo7.html">07 — Redes Metabólicas</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
   </nav>
@@ -167,18 +211,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Seção">
     <div class="sidebar-menu-container"> 
     <ul class="list-unstyled mt-1">
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true">
- <span class="menu-text">Módulos</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Módulos</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo1.html" class="sidebar-item-text sidebar-link">
@@ -224,7 +265,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../modulos/modulo8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 — Redes de Co-Expressão</span></a>
+ <span class="menu-text">08 — Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -237,13 +278,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false">
- <span class="menu-text">Slides</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Slides</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/01-historico-e-conceitos.html" class="sidebar-item-text sidebar-link">
@@ -283,13 +321,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/07-rede-metabolica.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">07 <br> Rede Metabólicas</span></a>
+ <span class="menu-text">07 <br> Redes Metabólicas</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../slides/08-rede-de-co-expressao.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">08 <br> Rede de co-expressão</span></a>
+ <span class="menu-text">08 <br> Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -308,13 +346,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false">
- <span class="menu-text">Roteiros</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Roteiros</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/input/input.html" class="sidebar-item-text sidebar-link">
@@ -324,13 +359,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica1.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 1: Unix Básico</span></a>
+ <span class="menu-text">Aula Prática 1 – Unix Básico</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica2.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 2: Fundamentos de Lógica de Programação</span></a>
+ <span class="menu-text">Aula Prática 2 – Fundamentos de Lógica de Programação</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -366,7 +401,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Redes Metabólicas: Análise de Redes de Coexpressão com WGCNA</span></a>
+ <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -397,13 +432,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false">
- <span class="menu-text">Listas</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Listas</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../listas/ed1.html" class="sidebar-item-text sidebar-link">
@@ -432,17 +464,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false">
- <span class="menu-text">Teste</span></a>
-          <a class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="false" aria-label="Alternar seção">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="false">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Teste</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 ">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 ">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../teste/teste.html" class="sidebar-item-text sidebar-link">
  <span class="menu-text">Teste de funcionalidades - Quarto MD</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/pagina.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (página)</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/slides.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
       </ul>
@@ -453,7 +494,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
@@ -472,7 +513,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#reconstrução-metabólica-em-escala-genômica" id="toc-reconstrução-metabólica-em-escala-genômica" class="nav-link" data-scroll-target="#reconstrução-metabólica-em-escala-genômica"><span class="header-section-number">6</span> Reconstrução Metabólica em Escala Genômica</a>
   <ul class="collapse">
-  <li><a href="#estágio-1-criação-da-reconstrução-rascunho" id="toc-estágio-1-criação-da-reconstrução-rascunho" class="nav-link" data-scroll-target="#estágio-1-criação-da-reconstrução-rascunho"><span class="header-section-number">6.1</span> Estágio 1: Criação da Reconstrução Rascunho</a></li>
+  <li><a href="#estágio-1-criação-da-reconstrução-rascunho" id="toc-estágio-1-criação-da-reconstrução-rascunho" class="nav-link" data-scroll-target="#estágio-1-criação-da-reconstrução-rascunho"><span class="header-section-number">6.1</span> Estágio 1: Criação da Reconstrução Rascunho</a>
+  <ul class="collapse">
+  <li><a href="#de-onde-vem-essa-informação-bancos-de-dados" id="toc-de-onde-vem-essa-informação-bancos-de-dados" class="nav-link" data-scroll-target="#de-onde-vem-essa-informação-bancos-de-dados"><span class="header-section-number">6.1.1</span> De onde vem essa informação? Bancos de dados!</a></li>
+  </ul></li>
   <li><a href="#estágio-2-curadoria-manual" id="toc-estágio-2-curadoria-manual" class="nav-link" data-scroll-target="#estágio-2-curadoria-manual"><span class="header-section-number">6.2</span> Estágio 2: Curadoria Manual</a></li>
   <li><a href="#estágio-3-convertendo-a-rede-em-um-modelo-matemático" id="toc-estágio-3-convertendo-a-rede-em-um-modelo-matemático" class="nav-link" data-scroll-target="#estágio-3-convertendo-a-rede-em-um-modelo-matemático"><span class="header-section-number">6.3</span> Estágio 3: Convertendo a Rede em um Modelo Matemático</a></li>
   <li><a href="#após-a-transformação-matemática" id="toc-após-a-transformação-matemática" class="nav-link" data-scroll-target="#após-a-transformação-matemática"><span class="header-section-number">6.4</span> Após a Transformação Matemática</a></li>
@@ -483,13 +527,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul class="collapse">
   <li><a href="#modularidade" id="toc-modularidade" class="nav-link" data-scroll-target="#modularidade"><span class="header-section-number">7.1</span> Modularidade</a></li>
   </ul></li>
+  <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo7.html">07 — Redes Metabólicas</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../modulos/modulo1.html">Módulos</a></li><li class="breadcrumb-item"><a href="../modulos/modulo7.html">07 — Redes Metabólicas</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">07 — Redes Metabólicas</h1>
 </div>
@@ -505,13 +550,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           </div>
   </div>
     
+  
     <div>
-    <div class="quarto-title-meta-heading">Data de Publicação</div>
+    <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">11 de novembro de 2026</p>
+      <p class="date-modified">11 de dezembro de 2026</p>
     </div>
   </div>
-  
     
   </div>
   
@@ -520,8 +565,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="redes-metabólicas" class="level2" data-number="1">
-<h2 data-number="1" class="anchored" data-anchor-id="redes-metabólicas"><span class="header-section-number">1</span> Redes Metabólicas</h2>
+<div class="callout callout-style-simple callout-tip">
+<div class="callout-body d-flex">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-body-container">
+<p><strong>Material desta aula:</strong> <a href="../slides/07-rede-metabolica.html">slides da aula 07</a> · <a href="../roteiros/roteiros.html">todos os roteiros práticos</a> · <a href="../listas/listas.html">listas de exercícios</a></p>
+</div>
+</div>
+</div>
+<section id="redes-metabólicas" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Redes Metabólicas</h1>
 <p>Refere-se à rede composta de metabólitos e suas interconversões.</p>
 <ul>
 <li><strong>Interconversões</strong>: usualmente catalisadas por enzimas (proteínas).</li>
@@ -529,8 +584,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li><strong>Rede metabólica</strong>: dá uma visão mais completa do metabolismo celular.</li>
 </ul>
 </section>
-<section id="importância-das-redes-metabólicas" class="level2" data-number="2">
-<h2 data-number="2" class="anchored" data-anchor-id="importância-das-redes-metabólicas"><span class="header-section-number">2</span> Importância das Redes Metabólicas</h2>
+<section id="importância-das-redes-metabólicas" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Importância das Redes Metabólicas</h1>
 <p>Uma rede metabólica completa deve mostrar todos os possíveis modos de fluxo de material dentro da célula, indicando assim:</p>
 <ul>
 <li>A capacidade e o potencial metabólico da célula.</li>
@@ -540,10 +595,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>É de grande interesse estudar a rede metabólica por sua importância fundamental na biologia em geral, mas em particular porque várias aplicações funcionam diretamente com o uso do metabolismo celular.</p>
 </section>
-<section id="aplicações-práticas" class="level2" data-number="3">
-<h2 data-number="3" class="anchored" data-anchor-id="aplicações-práticas"><span class="header-section-number">3</span> Aplicações Práticas</h2>
-<section id="biotecnologia" class="level3" data-number="3.1">
-<h3 data-number="3.1" class="anchored" data-anchor-id="biotecnologia"><span class="header-section-number">3.1</span> Biotecnologia</h3>
+<section id="aplicações-práticas" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Aplicações Práticas</h1>
+<section id="biotecnologia" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="biotecnologia"><span class="header-section-number">3.1</span> Biotecnologia</h2>
 <p>Biotecnologistas modificam células para funcionarem como fábricas celulares, produzindo, por exemplo:</p>
 <ul>
 <li>Produtos químicos</li>
@@ -552,16 +607,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>Anticorpos</li>
 </ul>
 </section>
-<section id="biomedicina" class="level3" data-number="3.2">
-<h3 data-number="3.2" class="anchored" data-anchor-id="biomedicina"><span class="header-section-number">3.2</span> Biomedicina</h3>
+<section id="biomedicina" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="biomedicina"><span class="header-section-number">3.2</span> Biomedicina</h2>
 <ul>
 <li>Melhor entendimento dos mecanismos metabólicos de doenças metabólicas humanas.</li>
 <li>Controle de infecções bacterianas, fazendo uso das diferenças metabólicas entre humanos e patógenos.</li>
 </ul>
 </section>
 </section>
-<section id="ômicas-e-bioinformática" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="ômicas-e-bioinformática"><span class="header-section-number">4</span> Ômicas e Bioinformática</h2>
+<section id="ômicas-e-bioinformática" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Ômicas e Bioinformática</h1>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
 <div class="callout-icon-container">
@@ -573,26 +628,26 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 </div>
 </section>
-<section id="visualização-e-representação-em-grafo" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="visualização-e-representação-em-grafo"><span class="header-section-number">5</span> Visualização e Representação em Grafo</h2>
-<section id="representação-1" class="level3" data-number="5.1">
-<h3 data-number="5.1" class="anchored" data-anchor-id="representação-1"><span class="header-section-number">5.1</span> Representação 1</h3>
+<section id="visualização-e-representação-em-grafo" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Visualização e Representação em Grafo</h1>
+<section id="representação-1" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="representação-1"><span class="header-section-number">5.1</span> Representação 1</h2>
 <p>Pode ser representada como um grafo com dois tipos diferentes de vértices em ordem alternada:</p>
 <ul>
 <li>Metabólitos</li>
 <li>Enzimas</li>
 </ul>
 </section>
-<section id="representação-2-simplificada" class="level3" data-number="5.2">
-<h3 data-number="5.2" class="anchored" data-anchor-id="representação-2-simplificada"><span class="header-section-number">5.2</span> Representação 2 (simplificada)</h3>
+<section id="representação-2-simplificada" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="representação-2-simplificada"><span class="header-section-number">5.2</span> Representação 2 (simplificada)</h2>
 <p>Podem também ser representadas por grafos direcionados, com vértices representando metabólitos e arestas correspondendo a reações que convertem um metabólito em outro. Essa simplificação é útil para a análise estrutural.</p>
 <p><strong>Problema</strong>: nessa representação, metabólitos moeda (ex.: ATP, NADH, H₂O) podem oferecer pequenos caminhos espúrios, distorcendo a análise topológica se não forem tratados adequadamente (ex.: removidos ou reponderados).</p>
 <p><img src="img/07-Rede-Metabolica_0.png" class="img-fluid"> <img src="img/07-Rede-Metabolica_1.png" class="img-fluid"></p>
 <hr>
 </section>
 </section>
-<section id="reconstrução-metabólica-em-escala-genômica" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="reconstrução-metabólica-em-escala-genômica"><span class="header-section-number">6</span> Reconstrução Metabólica em Escala Genômica</h2>
+<section id="reconstrução-metabólica-em-escala-genômica" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Reconstrução Metabólica em Escala Genômica</h1>
 <p>Processo em 5 estágios:</p>
 <ol type="1">
 <li><strong>Criação de uma reconstrução rascunho</strong></li>
@@ -606,6 +661,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div>
 <p></p><figure class="figure"><p></p>
 <div>
+
 <pre class="mermaid mermaid-js">---
 config:
   look: neo
@@ -642,8 +698,8 @@ flowchart LR
 </div>
 </div>
 <p><img src="img/07-Rede-Metabolica_2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/07-Rede-Metabolica_3.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
-<section id="estágio-1-criação-da-reconstrução-rascunho" class="level3" data-number="6.1">
-<h3 data-number="6.1" class="anchored" data-anchor-id="estágio-1-criação-da-reconstrução-rascunho"><span class="header-section-number">6.1</span> Estágio 1: Criação da Reconstrução Rascunho</h3>
+<section id="estágio-1-criação-da-reconstrução-rascunho" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="estágio-1-criação-da-reconstrução-rascunho"><span class="header-section-number">6.1</span> Estágio 1: Criação da Reconstrução Rascunho</h2>
 <p><strong>O que precisamos para começar:</strong></p>
 <p><strong>Genoma anotado:</strong> - Coordenadas genômicas. - Funções conhecidas de produtos gênicos. - Isoformas de <em>splicing</em>.</p>
 <p><strong>Identificação de genes metabólicos</strong> — genes com função metabólica precisam ser identificados através de: - EC number. - Termos metabólicos (ex.: desidrogenase, quinase). - Termos do Gene Ontology relacionados ao metabolismo.</p>
@@ -653,8 +709,8 @@ flowchart LR
 <p><img src="img/07-Rede-Metabolica_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
 </figure>
 </div>
-<section id="de-onde-vem-essa-informação-bancos-de-dados" class="level4" data-number="6.1.1">
-<h4 data-number="6.1.1" class="anchored" data-anchor-id="de-onde-vem-essa-informação-bancos-de-dados"><span class="header-section-number">6.1.1</span> De onde vem essa informação? Bancos de dados!</h4>
+<section id="de-onde-vem-essa-informação-bancos-de-dados" class="level3" data-number="6.1.1">
+<h3 data-number="6.1.1" class="anchored" data-anchor-id="de-onde-vem-essa-informação-bancos-de-dados"><span class="header-section-number">6.1.1</span> De onde vem essa informação? Bancos de dados!</h3>
 <p><img src="img/07-Rede-Metabolica_5.png" class="img-fluid"></p>
 <ul>
 <li>KEGG</li>
@@ -670,8 +726,8 @@ flowchart LR
 </ul>
 </section>
 </section>
-<section id="estágio-2-curadoria-manual" class="level3" data-number="6.2">
-<h3 data-number="6.2" class="anchored" data-anchor-id="estágio-2-curadoria-manual"><span class="header-section-number">6.2</span> Estágio 2: Curadoria Manual</h3>
+<section id="estágio-2-curadoria-manual" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="estágio-2-curadoria-manual"><span class="header-section-number">6.2</span> Estágio 2: Curadoria Manual</h2>
 <p>O processo de curadoria manual é feito na rede metabólica rascunho.</p>
 <p><strong>Necessidade:</strong> para a maioria dos organismos, a anotação é feita com base em <strong>homologia</strong> — por isso, reconstruções baseadas somente na anotação do genoma podem conter vários erros propagados. Um grande esforço precisa ser feito para verificar que todas as reações e genes estejam corretamente incluídos na reconstrução.</p>
 <p><strong>Informações adicionais e verificação:</strong></p>
@@ -705,8 +761,8 @@ flowchart LR
 <p><strong>2. Moléculas complexas e cofatores</strong> - <strong>Cofatores enzimáticos e vitaminas</strong> — indispensáveis para a atividade enzimática, como NAD, NADP, FAD, coenzima A, fosfato de piridoxal, hemo e tetrahidrofolato. - <strong>Pigmentos e quinonas</strong> — atuam em processos energéticos, como a respiração (ex.: ubiquinona e menaquinona). - <strong>Íons inorgânicos</strong> — essenciais como cofatores e para o equilíbrio iônico (K⁺, Mg²⁺, Ca²⁺, Fe²⁺/³⁺, Zn²⁺, entre outros).</p>
 <p><strong>3. Metabólitos de reserva e pequenas moléculas</strong> - <strong>Compostos de armazenamento</strong> — como glicogênio ou grânulos lipídicos, variando conforme o organismo. - <strong>Moléculas sinalizadoras e intermediárias</strong> — integrantes do <em>pool</em> metabólico celular.</p>
 </section>
-<section id="estágio-3-convertendo-a-rede-em-um-modelo-matemático" class="level3" data-number="6.3">
-<h3 data-number="6.3" class="anchored" data-anchor-id="estágio-3-convertendo-a-rede-em-um-modelo-matemático"><span class="header-section-number">6.3</span> Estágio 3: Convertendo a Rede em um Modelo Matemático</h3>
+<section id="estágio-3-convertendo-a-rede-em-um-modelo-matemático" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="estágio-3-convertendo-a-rede-em-um-modelo-matemático"><span class="header-section-number">6.3</span> Estágio 3: Convertendo a Rede em um Modelo Matemático</h2>
 <p>Para ser usada como ferramenta preditiva, a reconstrução deve ser convertida em um modelo matemático. Um modelo metabólico é a forma computável da reconstrução da rede metabólica. Para ser um modelo matemático, a rede deve:</p>
 <ul>
 <li>Ser descrita matematicamente.</li>
@@ -725,7 +781,7 @@ flowchart LR
 <li>Metabólitos obtidos do meio ou secretados para ele são descritos em <strong>reações de troca</strong>, que permitem que o sistema receba e exporte metabólitos; valores máximos e mínimos podem ser definidos para essas reações.</li>
 </ul>
 <p><img src="img/07-Rede-Metabolica_8.png" class="img-fluid"></p>
-<p><em>(Hefzi, H. et al., 2013. Reconstruction of Genome Scale Metabolic Network. In: Handbook of System Biology: Concept and Insight. 1ª ed.&nbsp;Elsevier.)</em></p>
+<p><em>Fonte: <span class="citation" data-cites="hefzi2013"><span class="nocase">Hefzi et al.</span> (<a href="#ref-hefzi2013" role="doc-biblioref">2013</a>)</span>.</em></p>
 <p><strong>Pseudo-reações:</strong> podem ser adicionadas quando sabemos que existem metabólitos gerados ou consumidos além do escopo do nosso modelo:</p>
 <ul>
 <li>Reações de demanda</li>
@@ -733,8 +789,8 @@ flowchart LR
 </ul>
 <p><img src="img/07-Rede-Metabolica_9.png" class="img-fluid"></p>
 </section>
-<section id="após-a-transformação-matemática" class="level3" data-number="6.4">
-<h3 data-number="6.4" class="anchored" data-anchor-id="após-a-transformação-matemática"><span class="header-section-number">6.4</span> Após a Transformação Matemática</h3>
+<section id="após-a-transformação-matemática" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="após-a-transformação-matemática"><span class="header-section-number">6.4</span> Após a Transformação Matemática</h2>
 <p>O modelo pode ser usado para simular como as vias são usadas.</p>
 <p><img src="img/07-Rede-Metabolica_10.png" class="img-fluid"></p>
 <p><strong>Flux Balance Analysis (FBA):</strong></p>
@@ -744,8 +800,8 @@ flowchart LR
 <li>Onde <strong>v</strong> é o vetor de fluxo.</li>
 </ul>
 </section>
-<section id="estágio-4-avaliação-da-rede" class="level3" data-number="6.5">
-<h3 data-number="6.5" class="anchored" data-anchor-id="estágio-4-avaliação-da-rede"><span class="header-section-number">6.5</span> Estágio 4: Avaliação da Rede</h3>
+<section id="estágio-4-avaliação-da-rede" class="level2" data-number="6.5">
+<h2 data-number="6.5" class="anchored" data-anchor-id="estágio-4-avaliação-da-rede"><span class="header-section-number">6.5</span> Estágio 4: Avaliação da Rede</h2>
 <p><strong>Testes realizados:</strong></p>
 <ul>
 <li><strong>Teste Topológico</strong>: verificação de reações a mais ou faltando, revisão do balanço de massas e carga, e verificação da localização dos metabólitos.</li>
@@ -756,8 +812,8 @@ flowchart LR
 <p><strong>Resolução de problemas — <em>Gap Filling</em>:</strong> nessa etapa, informações novas são usadas para preencher lacunas nos modelos.</p>
 <p><img src="img/07-Rede-Metabolica_11.png" class="img-fluid"></p>
 </section>
-<section id="estágio-5-concatenação-disseminação-e-uso" class="level3" data-number="6.6">
-<h3 data-number="6.6" class="anchored" data-anchor-id="estágio-5-concatenação-disseminação-e-uso"><span class="header-section-number">6.6</span> Estágio 5: Concatenação, Disseminação e Uso</h3>
+<section id="estágio-5-concatenação-disseminação-e-uso" class="level2" data-number="6.6">
+<h2 data-number="6.6" class="anchored" data-anchor-id="estágio-5-concatenação-disseminação-e-uso"><span class="header-section-number">6.6</span> Estágio 5: Concatenação, Disseminação e Uso</h2>
 <p>Uma vez que a reconstrução termina, é importante que ela seja disponibilizada. Geralmente se usa o formato <strong>SBML</strong> (<em>Systems Biology Markup Language</em>), mas também existem outros padrões e recursos:</p>
 <ul>
 <li>BioModels Database</li>
@@ -807,15 +863,15 @@ flowchart LR
 <hr>
 </section>
 </section>
-<section id="tópicos-adicionais" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="tópicos-adicionais"><span class="header-section-number">7</span> Tópicos Adicionais</h2>
+<section id="tópicos-adicionais" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Tópicos Adicionais</h1>
 <ul>
 <li>Aplicações de Reconstruções Metabólicas</li>
 <li><em>Elementary Flux Modes</em> e <em>Extreme Pathways</em></li>
 <li>Modularidade</li>
 </ul>
-<section id="modularidade" class="level3" data-number="7.1">
-<h3 data-number="7.1" class="anchored" data-anchor-id="modularidade"><span class="header-section-number">7.1</span> Modularidade</h3>
+<section id="modularidade" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="modularidade"><span class="header-section-number">7.1</span> Modularidade</h2>
 <ul>
 <li>A modularidade em redes metabólicas é um princípio organizacional fundamental que explica como a complexidade celular é gerenciada.</li>
 <li>A modularidade das redes metabólicas está associada à robustez, adaptabilidade e eficiência dos sistemas vivos.</li>
@@ -824,9 +880,29 @@ flowchart LR
 <p><strong>Exemplo:</strong></p>
 <p><strong>Condição 1 — Oxigênio pleno (Aerobiose):</strong> - Módulo Ativo 1: Glicólise (quebra a glicose até piruvato). - Módulo Ativo 2: Ciclo de Krebs (oxida o piruvato). - Módulo Ativo 3: Cadeia Transportadora de Elétrons (produz ATP). - <strong>Acoplamento</strong>: o módulo 1 alimenta o módulo 2 com piruvato, e o módulo 2 alimenta o módulo 3 com NADH. O resultado é uma produção eficiente de ATP.</p>
 <p><strong>Condição 2 — Sem oxigênio (Anaerobiose):</strong> - Módulo Ativo 1: Glicólise (continua funcionando). - Módulos Inativos 2 e 3: Ciclo de Krebs e Cadeia Transportadora de Elétrons são drasticamente reduzidos. - Módulo Ativo Alternativo: Fermentação (um módulo menor que recicla o NAD⁺ necessário para a glicólise continuar). - <strong>Mudança modular</strong>: a célula desliga módulos inteiros que dependem de oxigênio e ativa um módulo alternativo para manter a produção de energia, mesmo que de forma menos eficiente.</p>
-
-
 </section>
+</section>
+<section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
+<h1 class="unnumbered">Referências e leituras recomendadas</h1>
+<div id="refs" class="references csl-bib-body" data-entry-spacing="1" role="list">
+<div id="ref-hefzi2013" class="csl-entry" role="listitem">
+<span class="nocase">HEFZI, Hooman <em>et al.</em></span> Reconstruction of genome-scale metabolic networks. <em>In</em>: <strong>Handbook of Systems Biology: Concepts and Insights</strong>. Amsterdam: Elsevier, 2013.
+</div>
+<div id="ref-hucka2003" class="csl-entry" role="listitem">
+<span class="nocase">HUCKA, Michael <em>et al.</em></span> <a href="https://doi.org/10.1093/bioinformatics/btg015">The systems biology markup language (<span>SBML</span>): a medium for representation and exchange of biochemical network models</a>. <strong>Bioinformatics</strong>, v. 19, n. 4, p. 524–531, 2003.
+</div>
+<div id="ref-kanehisa2000" class="csl-entry" role="listitem">
+KANEHISA, Minoru; GOTO, Susumu. <a href="https://doi.org/10.1093/nar/28.1.27"><span>KEGG</span>: Kyoto Encyclopedia of Genes and Genomes</a>. <strong>Nucleic Acids Research</strong>, v. 28, n. 1, p. 27–30, 2000.
+</div>
+<div id="ref-orth2010" class="csl-entry" role="listitem">
+ORTH, Jeffrey D.; THIELE, Ines; PALSSON, Bernhard Ø. <a href="https://doi.org/10.1038/nbt.1614">What is flux balance analysis?</a> <strong>Nature Biotechnology</strong>, v. 28, n. 3, p. 245–248, 2010.
+</div>
+<div id="ref-thiele2010" class="csl-entry" role="listitem">
+THIELE, Ines; PALSSON, Bernhard Ø. <a href="https://doi.org/10.1038/nprot.2009.203">A protocol for generating a high-quality genome-scale metabolic reconstruction</a>. <strong>Nature Protocols</strong>, v. 5, p. 93–121, 2010.
+</div>
+</div>
+
+
 </section>
 
 </main> <!-- /main -->
@@ -908,7 +984,8 @@ flowchart LR
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -917,8 +994,69 @@ flowchart LR
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -932,6 +1070,7 @@ flowchart LR
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1094,44 +1233,54 @@ flowchart LR
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1230,20 +1379,33 @@ flowchart LR
     }
   });
   </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Código deslocável","output":"Saída deslocável"};
+  </script>
+<nav class="page-navigation" aria-label="Página">
+  <div class="nav-page nav-page-previous">
+      <a href="../modulos/modulo6.html" class="pagination-link" aria-label="06 — Integração de Dados">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">06 — Integração de Dados</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../modulos/modulo8.html" class="pagination-link" aria-label="08 — Redes de Coexpressão">
+        <span class="nav-page-text">08 — Redes de Coexpressão</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-      &nbsp;
-    </div>   
+<p>CI0932 · Biologia de Sistemas · Departamento de Bioquímica e Biologia Molecular · UFC</p>
+</div>   
     <div class="nav-footer-center">
-<p class="status-badge">
-em construção · v2 · 2026
-</p>
-</div>
-    <div class="nav-footer-right">
       &nbsp;
     </div>
+    <div class="nav-footer-right">
+<p>Prof.&nbsp;Nicholas Barroso</p>
+</div>
   </div>
 </footer>
 
