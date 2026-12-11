@@ -1,5 +1,5 @@
 ---
-title: "Aula Prática 2: Fundamentos de Lógica de Programação"
+title: "Aula Prática 2 – Fundamentos de Lógica de Programação"
 author: "Nicholas Barroso"
 date: today
 lang: pt-BR

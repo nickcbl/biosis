@@ -1,11 +1,10 @@
 ---
 title: "Estudo Dirigido 1"
-format: html
-html:
+format:
+  html:
     toc: true
     toc-depth: 3
     number-sections: true
-    theme: minty
     code-copy: true
 ---
 

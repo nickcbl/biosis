@@ -79,7 +79,7 @@ O fluxo típico de obtenção de genes a partir do DNA passa por quatro etapas:
 
 # Microarranjos (Microarray)
 
-![https://microbenotes.com/dna-microarray/](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_0.png){fig-align="center"}
+![https://microbenotes.com/dna-microarray/](img/05-Obtencao-de-dados-e-banco-de-dados_0.png){fig-align="center"}
 
 O microarranjo de DNA é uma técnica que permite medir simultaneamente os níveis de expressão de milhares de transcritos, por hibridização com sondas conhecidas.
 
@@ -91,11 +91,11 @@ O microarranjo de DNA é uma técnica que permite medir simultaneamente os níve
 5. Ligação de fluoróforo
 6. Hibridização
 
-![Imagem: Wikipedia](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_1.png){fig-align="center"}
+![Imagem: Wikipedia](img/05-Obtencao-de-dados-e-banco-de-dados_1.png){fig-align="center"}
 
 # RNA-Seq
 
-![Imagem: Wikipedia](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_4.png)
+![Imagem: Wikipedia](img/05-Obtencao-de-dados-e-banco-de-dados_4.png)
 
 O RNA-Seq utiliza sequenciamento de nova geração (NGS) para medir diretamente a abundância de transcritos, sem depender de sondas pré-definidas.
 
@@ -125,7 +125,7 @@ O RNA-Seq utiliza sequenciamento de nova geração (NGS) para medir diretamente 
 
 ## Co-Imunoprecipitação (Co-IP)
 
-![https://www.assaygenie.com/co-immunoprecipitation-co-ip-protocol](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_5.png)
+![https://www.assaygenie.com/co-immunoprecipitation-co-ip-protocol](img/05-Obtencao-de-dados-e-banco-de-dados_5.png)
 
 **Princípio básico:** técnica clássica para isolar complexos proteicos nativos de uma amostra biológica. Funciona como um *pull-down*: usa um anticorpo específico para "pescar" uma proteína-alvo (isca) e todas as proteínas que estão firmemente ligadas a ela.
 
@@ -155,9 +155,9 @@ A base para a imunoprecipitação da cromatina é fixar o DNA às proteínas da 
 - Corte em fragmentos viáveis.
 - Enriquecimento para fragmentos de cromatina de interesse por imunoprecipitação, com anticorpos específicos para proteínas da cromatina ou para modificações nessas proteínas.
 
-![https://www.cellsignal.com/applications/chip-and-chip-seq/regulation-expression-in-cell-and-tissue](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_7.png)
+![https://www.cellsignal.com/applications/chip-and-chip-seq/regulation-expression-in-cell-and-tissue](img/05-Obtencao-de-dados-e-banco-de-dados_7.png)
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_8.png){fig-align="center"}
+![](img/05-Obtencao-de-dados-e-banco-de-dados_8.png){fig-align="center"}
 
 **Variantes:**
 
@@ -166,7 +166,7 @@ A base para a imunoprecipitação da cromatina é fixar o DNA às proteínas da 
 3. **ChIP-chip** (*Chromatin Immunoprecipitation on Chip*): o DNA purificado do ChIP é hibridizado em um microarranjo (chip) com sondas representando milhares de regiões genômicas conhecidas. Foi a primeira tecnologia a permitir perfis *genome-wide*, mas só detecta ligações em regiões com sonda no chip, tem resolução espacial limitada e faixa dinâmica menor comparada ao sequenciamento — quase totalmente substituída pelo ChIP-seq.
 4. **ChIP-seq** (*Chromatin Immunoprecipitation followed by Sequencing* — padrão-ouro atual): o DNA purificado do ChIP é sequenciado de forma massiva (NGS); todos os fragmentos são lidos e mapeados computacionalmente ao genoma. Vantagens: é *genome-wide* e imparcial (não precisa de conhecimento prévio, descobre novos locais de ligação), tem alta resolução (mapeamento com precisão de base única) e ampla faixa dinâmica.
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_9.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_9.png)
 
 ## Purificação por Afinidade
 
@@ -177,7 +177,7 @@ Técnica de captura de material biológico via enriquecimento específico com um
 - Lipídios
 - Peptídeos ou proteínas (incluindo anticorpos)
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_10.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_10.png)
 
 ## Espectrometria de Massa
 
@@ -187,12 +187,12 @@ Técnica analítica poderosa, utilizada para identificar e quantificar compostos
 - **Separação**: os íons são separados no espaço ou no tempo com base em sua relação massa-carga (m/z) dentro de um analisador de massas.
 - **Detecção**: os íons separados são detectados, gerando um espectro que representa a abundância de cada íon em função de sua relação m/z.
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_11.png)
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_12.png){fig-align="center"}
+![](img/05-Obtencao-de-dados-e-banco-de-dados_11.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_12.png){fig-align="center"}
 
 **AP-MS** (Purificação por Afinidade acoplada a Espectrometria de Massa): combina a captura seletiva de um complexo proteico via purificação por afinidade com a identificação de todos os seus componentes por espectrometria de massa.
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_14.png){width="49%"} ![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_13.png){width="49%"}
+![](img/05-Obtencao-de-dados-e-banco-de-dados_14.png){width="49%"} ![](img/05-Obtencao-de-dados-e-banco-de-dados_13.png){width="49%"}
 
 ## Duplo-Híbrido em Levedura (Y2H)
 
@@ -215,7 +215,7 @@ Essas duas partes são fusionadas a proteínas de interesse: a proteína X é fu
 
 Se não houver interação, o gene repórter não é ativado e nenhum sinal é produzido.
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_15.png){width="49%"} ![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_16.png){width="49%"}
+![](img/05-Obtencao-de-dados-e-banco-de-dados_15.png){width="49%"} ![](img/05-Obtencao-de-dados-e-banco-de-dados_16.png){width="49%"}
 
 **Aplicações**: a principal aplicação do Y2H é a descoberta em larga escala de interações proteína-proteína, sendo uma ferramenta fundamental para mapear redes de interação em biologia celular e sistemas.
 
@@ -225,7 +225,7 @@ Se não houver interação, o gene repórter não é ativado e nenhum sinal é p
 
 ## Interólogos
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_17.png){fig-align="center"}
+![](img/05-Obtencao-de-dados-e-banco-de-dados_17.png){fig-align="center"}
 
 Um interólogo é uma interação conservada entre um par de proteínas que possuem homólogos interativos em outro organismo. Se duas proteínas (A e B) interagem em um organismo, e seus homólogos (A' e B') também interagem em outro organismo, então a interação A-B é um interólogo da interação A'-B'.
 
@@ -254,7 +254,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## Pathguide
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_19.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_19.png)
 
 - Contém informação sobre **702 recursos** sobre vias biológicas e interações moleculares.
 - Os bancos de dados listados são de acesso livre.
@@ -263,7 +263,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## KEGG
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_20.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_20.png)
 
 - Banco de dados de recursos biológicos.
 - Interpreta funções e processos complexos (de alto nível) em sistemas biológicos, como células, organismos e ecossistemas.
@@ -273,7 +273,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## Gene Ontology (GO)
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_21.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_21.png)
 
 - **Objetivo principal**: desenvolver um modelo computacional abrangente de sistemas biológicos, cobrindo todos os níveis (molecular, celular, de organismo) e abrangendo múltiplas espécies.
 - É a maior e mais importante fonte de informações sobre as funções de genes.
@@ -282,7 +282,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## MetaCyc
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_22.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_22.png)
 
 - Banco de dados curado de vias metabólicas experimentalmente elucidadas de todos os domínios da vida.
 - Contém **2.666 vias** de **2.960 organismos diferentes**, cobrindo metabolismo primário e secundário, metabólitos, reações, enzimas e genes associados.
@@ -291,7 +291,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## TRANSFAC
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_23.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_23.png)
 
 - Contém informação sobre fatores de transcrição, seus sítios de ligação no genoma e seus perfis de ligação.
 - Banco de dados **curado**.
@@ -300,7 +300,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## STRING
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_24.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_24.png)
 
 - Banco de dados de interações proteína-proteína conhecidas ou preditas.
 - Interações diretas (físicas) e indiretas (funcionais).
@@ -309,7 +309,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## Reactome
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_25.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_25.png)
 
 - **Acesso**: aberto (*open-source*).
 - Curado manualmente e revisado por pares.
@@ -318,7 +318,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## IntAct
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_26.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_26.png)
 
 - **Acesso**: aberto.
 - Banco de dados e ferramentas de análise.
@@ -328,7 +328,7 @@ Os números EC são um esquema de classificação numérica para as enzimas, bas
 
 ## BioGRID
 
-![](img/05-Obten%C3%A7%C3%A3o-de-dados-e-banco-de-dados_27.png)
+![](img/05-Obtencao-de-dados-e-banco-de-dados_27.png)
 
 - Dados de interação, curados.
 - **Estatísticas**: 69.031 publicações; 1.676.780 interações proteicas e genéticas; 28.093 associações químicas; 726.378 modificações pós-traducionais.

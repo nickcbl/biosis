@@ -391,7 +391,7 @@ Basicamente duas coisas podem influenciar o comportamento de um modelo
 
 # Classificação de modelos (cont.)
 
-![](img/04-0Modelos_14.png)
+![](img/04-Modelos_14.png)
 
 Modelo estrutural ou qualitativo
 

@@ -51,13 +51,13 @@ page-layout: full
 
 <div class="mod-card">
 <div class="mod-node n-purple">08</div>
-<a class="stretched-link" href="08-rede-de-co-expressao.qmd"><strong>Redes de co-expressão</strong></a>
-<p>Co-expressão gênica e suas redes associadas.</p>
+<a class="stretched-link" href="08-rede-de-co-expressao.qmd"><strong>Redes de coexpressão</strong></a>
+<p>Coexpressão gênica e suas redes associadas.</p>
 </div>
 
 <div class="mod-card">
 <div class="mod-node n-purple">09</div>
-<a class="stretched-link" href="09-rede-de-interacao-proteina-proteina.qmd"><strong>Integração proteína-proteína</strong></a>
+<a class="stretched-link" href="09-rede-de-interacao-proteina-proteina.qmd"><strong>Interação proteína-proteína</strong></a>
 <p>Redes PPI e sua análise topológica.</p>
 </div>
 

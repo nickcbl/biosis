@@ -15,7 +15,7 @@ format:
 editor: source
 ---
 
-## Redes Metabólicas
+# Redes Metabólicas
 
 Refere-se à rede composta de metabólitos e suas interconversões.
 
@@ -23,7 +23,7 @@ Refere-se à rede composta de metabólitos e suas interconversões.
 - **Via metabólica**: série de reações bioquímicas sucessivas, ou intimamente relacionadas, ligadas a um propósito metabólico comum — pode ser considerada uma porção menor da rede metabólica.
 - **Rede metabólica**: dá uma visão mais completa do metabolismo celular.
 
-## Importância das Redes Metabólicas
+# Importância das Redes Metabólicas
 
 Uma rede metabólica completa deve mostrar todos os possíveis modos de fluxo de material dentro da célula, indicando assim:
 
@@ -34,9 +34,9 @@ Uma rede metabólica completa deve mostrar todos os possíveis modos de fluxo de
 
 É de grande interesse estudar a rede metabólica por sua importância fundamental na biologia em geral, mas em particular porque várias aplicações funcionam diretamente com o uso do metabolismo celular.
 
-## Aplicações Práticas
+# Aplicações Práticas
 
-### Biotecnologia
+## Biotecnologia
 Biotecnologistas modificam células para funcionarem como fábricas celulares, produzindo, por exemplo:
 
 - Produtos químicos
@@ -44,25 +44,25 @@ Biotecnologistas modificam células para funcionarem como fábricas celulares, p
 - Enzimas industriais
 - Anticorpos
 
-### Biomedicina
+## Biomedicina
 - Melhor entendimento dos mecanismos metabólicos de doenças metabólicas humanas.
 - Controle de infecções bacterianas, fazendo uso das diferenças metabólicas entre humanos e patógenos.
 
-## Ômicas e Bioinformática
+# Ômicas e Bioinformática
 
 ::: {.callout}
 Tornaram possível a reconstrução de redes metabólicas de um organismo específico em nível de genoma.
 :::
 
-## Visualização e Representação em Grafo
+# Visualização e Representação em Grafo
 
-### Representação 1
+## Representação 1
 Pode ser representada como um grafo com dois tipos diferentes de vértices em ordem alternada:
 
 - Metabólitos
 - Enzimas
 
-### Representação 2 (simplificada)
+## Representação 2 (simplificada)
 Podem também ser representadas por grafos direcionados, com vértices representando metabólitos e arestas correspondendo a reações que convertem um metabólito em outro. Essa simplificação é útil para a análise estrutural.
 
 **Problema**: nessa representação, metabólitos moeda (ex.: ATP, NADH, H₂O) podem oferecer pequenos caminhos espúrios, distorcendo a análise topológica se não forem tratados adequadamente (ex.: removidos ou reponderados).
@@ -72,7 +72,7 @@ Podem também ser representadas por grafos direcionados, com vértices represent
 
 ---
 
-## Reconstrução Metabólica em Escala Genômica
+# Reconstrução Metabólica em Escala Genômica
 
 Processo em 5 estágios:
 
@@ -117,7 +117,7 @@ flowchart LR
 ![](img/07-Rede-Metabolica_2.png){.r-stretch fig-align="center"}
 ![](img/07-Rede-Metabolica_3.png){.r-stretch fig-align="center"}
 
-### Estágio 1: Criação da Reconstrução Rascunho
+## Estágio 1: Criação da Reconstrução Rascunho
 
 **O que precisamos para começar:**
 
@@ -135,7 +135,7 @@ flowchart LR
 
 ![](img/07-Rede-Metabolica_4.png){.r-stretch fig-align="center"}
 
-#### De onde vem essa informação? Bancos de dados!
+### De onde vem essa informação? Bancos de dados!
 
 ![](img/07-Rede-Metabolica_5.png)
 
@@ -150,7 +150,7 @@ flowchart LR
 - AGORA
 - metaSHARK
 
-### Estágio 2: Curadoria Manual
+## Estágio 2: Curadoria Manual
 
 O processo de curadoria manual é feito na rede metabólica rascunho.
 
@@ -199,7 +199,7 @@ Na prática, a produção de 1 unidade do metabólito BIOMASSA no modelo equival
 - **Compostos de armazenamento** — como glicogênio ou grânulos lipídicos, variando conforme o organismo.
 - **Moléculas sinalizadoras e intermediárias** — integrantes do *pool* metabólico celular.
 
-### Estágio 3: Convertendo a Rede em um Modelo Matemático
+## Estágio 3: Convertendo a Rede em um Modelo Matemático
 
 Para ser usada como ferramenta preditiva, a reconstrução deve ser convertida em um modelo matemático. Um modelo metabólico é a forma computável da reconstrução da rede metabólica. Para ser um modelo matemático, a rede deve:
 
@@ -229,7 +229,7 @@ A conversão da rede para sua forma matemática é feita na construção de uma 
 
 ![](img/07-Rede-Metabolica_9.png)
 
-### Após a Transformação Matemática
+## Após a Transformação Matemática
 
 O modelo pode ser usado para simular como as vias são usadas.
 
@@ -241,7 +241,7 @@ O modelo pode ser usado para simular como as vias são usadas.
 - Equação: **S · v = 0**
 - Onde **v** é o vetor de fluxo.
 
-### Estágio 4: Avaliação da Rede
+## Estágio 4: Avaliação da Rede
 
 **Testes realizados:**
 
@@ -254,7 +254,7 @@ O modelo pode ser usado para simular como as vias são usadas.
 
 ![](img/07-Rede-Metabolica_11.png)
 
-### Estágio 5: Concatenação, Disseminação e Uso
+## Estágio 5: Concatenação, Disseminação e Uso
 
 Uma vez que a reconstrução termina, é importante que ela seja disponibilizada. Geralmente se usa o formato **SBML** (*Systems Biology Markup Language*), mas também existem outros padrões e recursos:
 
@@ -309,13 +309,13 @@ Uma vez que a reconstrução termina, é importante que ela seja disponibilizada
 
 ---
 
-## Tópicos Adicionais
+# Tópicos Adicionais
 
 - Aplicações de Reconstruções Metabólicas
 - *Elementary Flux Modes* e *Extreme Pathways*
 - Modularidade
 
-### Modularidade
+## Modularidade
 
 - A modularidade em redes metabólicas é um princípio organizacional fundamental que explica como a complexidade celular é gerenciada.
 - A modularidade das redes metabólicas está associada à robustez, adaptabilidade e eficiência dos sistemas vivos.

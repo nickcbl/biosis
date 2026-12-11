@@ -100,7 +100,7 @@ Dependendo do tipo de dado e das relações podemos ter diferentes tipos de rede
 
 :::
 
-# Redes de co-expressão
+# Redes de coexpressão
 
 * Relação entre transcritos que são expressos ou reprimidos concomitantemente.
 
@@ -109,7 +109,7 @@ Dependendo do tipo de dado e das relações podemos ter diferentes tipos de rede
 
 ::: {.column}
 ::: {.callout-note}
-# Genes co-expressos podem:
+# Genes coexpressos podem:
   * Ser regulados pelo mesmo fator de transcrição;
   * Estarem funcionalmente relacionados;
   * Serem membros da mesma via;

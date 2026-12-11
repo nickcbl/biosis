@@ -52,7 +52,7 @@ page-layout: full
 <div class="mod-card">
 <div class="mod-node n-purple">08</div>
 <a class="stretched-link" href="pratica8.qmd"><strong>Aula Prática 8</strong></a>
-<p>Redes Metabólicas: Análise de Redes de Coexpressão com WGCNA.</p>
+<p>Introdução ao WGCNA: construção de redes de coexpressão.</p>
 </div>
 
 <div class="mod-card">

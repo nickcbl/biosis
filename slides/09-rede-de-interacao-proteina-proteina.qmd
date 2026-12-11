@@ -159,7 +159,7 @@ Cromossomo_Filho: [<span style="color: red;">0.85, 0.72, 0.91</span>,<span style
 :::
 ::: {.column width="40%"}
 - Gene₁: Similaridade de Domínios
-- Gene₂: Co-expressão Gênica
+- Gene₂: Coexpressão Gênica
 - Gene₃: Conservação de Resíduos na Interface
 - Gene₄: Complementaridade Eletrostática
 - Gene₅: Co-ocorrência Filogenética

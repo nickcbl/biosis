@@ -10,13 +10,10 @@ filters:
 # quiz:
 #   ia-endpoint: https://corretor-biosis.SEU-USUARIO.workers.dev
 
-publish:
-  gh-pages:
-    branch: biosite
-
 website:
   title: "CI0932 - Biologia de Sistemas"
   site-url: https://nickcbl.github.io/biosis/
+  description: "Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios."
   favicon: imagens/favicon-32.png
   image: imagens/social-preview.jpg
   open-graph: true
@@ -83,6 +80,8 @@ website:
   page-footer:
     <p class="status-badge">em construção · v2 · 2026</p>
 
+lang: pt-BR
+
 format:
   html:
     theme:
@@ -94,6 +93,5 @@ format:
       body-width: 1400px
       margin-width: 200px
       gutter-width: 1.5rem
-    language: pt-Br
     bibliography: referencias/ref.bib
     csl: referencias/abnt.csl

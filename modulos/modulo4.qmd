@@ -242,7 +242,7 @@ Basicamente, duas coisas podem influenciar o comportamento de um modelo:
 
 ### Quanto à Natureza
 
-![](img/04-0Modelos_14.png)
+![](img/04-Modelos_14.png)
 
 **Modelo estrutural ou qualitativo**: representação que descreve os componentes de um sistema biológico (genes, proteínas, metabólitos) e suas interações ou relações, sem quantificar dinâmicas temporais ou valores numéricos. Seu foco está na topologia da rede (quem interage com quem) e na lógica das interações (ativação, inibição, regulação), permitindo explorar propriedades emergentes como modularidade, robustez e fluxo de informação.
 

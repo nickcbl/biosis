@@ -662,7 +662,7 @@ modules <- modules[modules != "grey"]
 module_genes <- list()
 for (mod in modules) {
   genes <- colnames(expr_data)[mergedColors == mod]
-  module_genes[mod](mod) <- genes
+  module_genes[[mod]] <- genes
 }
 ```
 

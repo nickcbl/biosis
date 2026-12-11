@@ -1,5 +1,5 @@
 ---
-title: "Aula Prática 8 – Redes Metabólicas: Análise de Redes de Coexpressão com WGCNA"
+title: "Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão"
 author: "Nicholas Barroso"
 date: today
 lang: pt-BR
@@ -572,14 +572,14 @@ module_colors <- module_colors[module_colors != "grey"]  # Remover não atribuí
 module_genes <- list()
 for (color in module_colors) {
     genes_in_module <- colnames(datExpr)[mergedColors == color]
-    module_genes[color](color) <- genes_in_module
+    module_genes[[color]] <- genes_in_module
     cat("Módulo", color, ":", length(genes_in_module), "genes\n")
 }
 
 
 # 3. Salvar listas de genes em arquivos
 for (color in names(module_genes)) {
-    write.table(module_genes[color](color), 
+    write.table(module_genes[[color]], 
                 file = paste0("module_", color, ".txt"),
                 row.names = FALSE, 
                 col.names = FALSE, 
@@ -651,16 +651,16 @@ for (color in module_colors) {
     hub_df <- hub_df[order(hub_df$kWithin, decreasing = TRUE), ]
     
     # Selecionar top 10
-    hub_genes[color](color) <- head(hub_df, 10)
+    hub_genes[[color]] <- head(hub_df, 10)
     
     cat("\n<mark>= Módulo", color, " - Top 10 Hub Genes </mark>=\n")
-    print(hub_genes[color](color))
+    print(hub_genes[[color]])
 }
 
 
 # 5. Salvar lista de hub genes
 for (color in names(hub_genes)) {
-    write.csv(hub_genes[color](color), 
+    write.csv(hub_genes[[color]], 
               file = paste0("hub_genes_", color, ".csv"),
               row.names = FALSE)
 }
@@ -689,7 +689,7 @@ cat("\nMódulo alvo (maior):", target_module, "\n")
 
 
 # 4. Extrair genes candidatos do módulo alvo
-candidate_genes <- hub_genes[target_module](target_module)
+candidate_genes <- hub_genes[[target_module]]
 
 
 # 5. Critérios adicionais: genes com kTotal > mediana + 2*SD
@@ -762,7 +762,7 @@ plot(graph,
 # 2. Visualizar hub genes destacados
 
 # Identificar hub genes no grafo
-hub_gene_names <- hub_genes[selected_module](selected_module)$Gene[1:5]
+hub_gene_names <- hub_genes[[selected_module]]$Gene[1:5]
 
 
 # Destacar hub genes
@@ -831,7 +831,7 @@ dev.off()
 
 # 1. Exportar genes dos módulos para análise de enriquecimento
 for (color in names(module_genes)) {
-    writeLines(module_genes[color](color), 
+    writeLines(module_genes[[color]], 
                paste0("module_genes_", color, ".txt"))
 }
 
@@ -847,7 +847,7 @@ library(org.Hs.eg.db)  # Para humanos; use org.Mm.eg.db para camundongo
 
 
 # Exemplo para o módulo alvo
-genes_for_enrich <- module_genes[target_module](target_module)
+genes_for_enrich <- module_genes[[target_module]]
 
 
 # Converter para IDs Entrez (se necessário)

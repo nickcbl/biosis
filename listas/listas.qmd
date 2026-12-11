@@ -21,14 +21,14 @@ page-layout: full
 
 <div class="mod-card">
 <div class="mod-node n-purple">03</div>
-<a class="stretched-link" href="exercicios_fundamentos_logica.qmd"><strong>Lógico</strong></a>
-<p>Exercícios de Fundamentos de Lógica.</p>
+<a class="stretched-link" href="exercicios_fundamentos_logica.qmd"><strong>Lógica de programação</strong></a>
+<p>Exercícios clássicos de lógica de programação.</p>
 </div>
 
 <div class="mod-card">
 <div class="mod-node n-red">04</div>
-<a class="stretched-link" href="exercicios_biotecnologia.qmd"><strong>Biotecnologia</strong></a>
-<p>Exercícios de Biotecnologia.</p>
+<a class="stretched-link" href="exercicios_biotecnologia.qmd"><strong>Lógica para Biotecnologia</strong></a>
+<p>Exercícios de lógica de programação aplicados à biotecnologia.</p>
 </div>
 
 :::

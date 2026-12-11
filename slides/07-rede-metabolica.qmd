@@ -1,5 +1,5 @@
 ---
-title: "07 <br> Rede Metabólicas"
+title: "07 <br> Redes Metabólicas"
 author: "Nicholas Barroso"
 format: 
   revealjs:

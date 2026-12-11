@@ -51,7 +51,7 @@ page-layout: full
 
 <div class="mod-card">
 <div class="mod-node n-purple">08</div>
-<a class="stretched-link" href="modulo8.qmd"><strong>Redes de co-expressão</strong></a>
+<a class="stretched-link" href="modulo8.qmd"><strong>Redes de coexpressão</strong></a>
 <p>Coexpressão gênica e suas redes associadas.</p>
 </div>
 

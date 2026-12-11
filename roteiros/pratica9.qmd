@@ -742,14 +742,14 @@ cat("\nCores finais dos módulos:", paste(module_colors, collapse = ", "), "\n")
 module_genes <- list()
 for (color in module_colors) {
     genes_in_module <- colnames(datExpr)[mergedColors == color]
-    module_genes[color](color) <- genes_in_module
+    module_genes[[color]] <- genes_in_module
     cat("Módulo", color, ":", length(genes_in_module), "genes\n")
 }
 
 
 # 2. Salvar listas de genes em arquivos
 for (color in names(module_genes)) {
-    write.table(module_genes[color](color), 
+    write.table(module_genes[[color]], 
                 file = paste0("module_genes_", color, ".txt"),
                 row.names = FALSE, 
                 col.names = FALSE, 
@@ -850,16 +850,16 @@ for (color in module_colors) {
     hub_df <- hub_df[order(hub_df$kWithin, decreasing = TRUE), ]
     
     # Selecionar top 10
-    hub_genes[color](color) <- head(hub_df, 10)
+    hub_genes[[color]] <- head(hub_df, 10)
     
     cat("\n<mark>= Módulo", color, "- Top 10 Hub Genes </mark>=\n")
-    print(hub_genes[color](color))
+    print(hub_genes[[color]])
 }
 
 
 # 5. Salvar lista de hub genes
 for (color in names(hub_genes)) {
-    write.csv(hub_genes[color](color), 
+    write.csv(hub_genes[[color]], 
               file = paste0("hub_genes_", color, ".csv"),
               row.names = FALSE)
 }
@@ -871,7 +871,7 @@ cat("Listas de hub genes salvas em arquivos CSV\n")
 # Criar uma matriz com os top genes de cada módulo
 top_genes_all <- data.frame()
 for (color in names(hub_genes)) {
-    temp <- hub_genes[color](color)[1:3, ]  # Top 3 de cada módulo
+    temp <- hub_genes[[color]][1:3, ]  # Top 3 de cada módulo
     temp$Module <- color
     top_genes_all <- rbind(top_genes_all, temp)
 }
@@ -895,10 +895,10 @@ module_stats <- data.frame(
     Module = module_colors,
     Size = sapply(module_genes, length),
     Avg_kWithin = sapply(module_colors, function(c) {
-        mean(kWithin[module_genes[c](c), "kWithin"])
+        mean(kWithin[module_genes[[c]], "kWithin"])
     }),
     Avg_MM = sapply(module_colors, function(c) {
-        mean(MM[module_genes[c](c), paste0("MM.", c)])
+        mean(MM[module_genes[[c]], paste0("MM.", c)])
     })
 )
 
@@ -915,7 +915,7 @@ cat("\nMódulo alvo selecionado:", target_module,
 
 
 # 2. Extrair genes candidatos do módulo alvo
-candidate_genes <- hub_genes[target_module](target_module)
+candidate_genes <- hub_genes[[target_module]]
 
 
 # 3. Critérios adicionais para genes candidatos
@@ -972,7 +972,7 @@ cat("Genes candidatos salvos em 'candidate_genes_", target_module, ".csv'\n")
 
 
 # 5. Salvar todos os genes do módulo alvo para análise funcional
-writeLines(module_genes[target_module](target_module), 
+writeLines(module_genes[[target_module]], 
            paste0("module_genes_target_", target_module, ".txt"))
 ```
 
@@ -983,7 +983,7 @@ writeLines(module_genes[target_module](target_module),
 
 # 1. Selecionar módulo para visualização
 selected_module <- target_module
-genes_selected <- module_genes[selected_module](selected_module)
+genes_selected <- module_genes[[selected_module]]
 cat("\nVisualizando módulo", selected_module, 
     "com", length(genes_selected), "genes\n")
 
@@ -1026,7 +1026,7 @@ V(graph)$color <- selected_module
 
 
 # Destacar hub genes
-hub_gene_names <- hub_genes[selected_module](selected_module)$Gene[1:5]
+hub_gene_names <- hub_genes[[selected_module]]$Gene[1:5]
 V(graph)$hub <- ifelse(V(graph)$name %in% hub_gene_names, "Hub", "Other")
 
 
@@ -1109,7 +1109,7 @@ if (FALSE) {  # Desativado por padrão - requer pacotes adicionais
     library(org.Hs.eg.db)  # Para humanos
     
     # Exemplo: analisar o módulo alvo
-    genes_for_enrich <- module_genes[target_module](target_module)
+    genes_for_enrich <- module_genes[[target_module]]
     
     # Converter para Entrez IDs
     gene_ids <- bitr(genes_for_enrich, 
@@ -1172,14 +1172,14 @@ cat("Número de amostras:", nrow(datExpr), "\n\n")
 cat("<mark>= MÓDULOS </mark>=\n")
 cat("Número total de módulos:", length(module_colors), "\n")
 for (color in module_colors) {
-    cat("Módulo", color, ":", length(module_genes[color](color)), "genes\n")
+    cat("Módulo", color, ":", length(module_genes[[color]]), "genes\n")
 }
 cat("\n")
 
 cat("<mark>= HUB GENES </mark>=\n")
 for (color in names(hub_genes)) {
     cat("\nMódulo", color, "- Top 3 Hub Genes:\n")
-    print(hub_genes[color](color)[1:3, c("Gene", "kWithin", "MM")])
+    print(hub_genes[[color]][1:3, c("Gene", "kWithin", "MM")])
 }
 cat("\n")
 

@@ -1,5 +1,5 @@
 ---
-title: "Aula Prática 1: Unix Básico"
+title: "Aula Prática 1 – Unix Básico"
 author: "Nicholas Barroso"
 date: today
 lang: pt-BR

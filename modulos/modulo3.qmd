@@ -68,8 +68,8 @@ Dependendo do tipo de dado e das relações, podemos ter diferentes tipos de red
 
 *(Zhang, Cheng & Hua, Qiang, 2015. Applications of Genome-Scale Metabolic Models in Biotechnology and Systems Medicine. Frontiers in Physiology, 6.)*
 
-### Redes de Co-expressão
-Relação entre transcritos expressos ou reprimidos concomitantemente. Genes co-expressos podem:
+### Redes de Coexpressão
+Relação entre transcritos expressos ou reprimidos concomitantemente. Genes coexpressos podem:
 
 - Ser regulados pelo mesmo fator de transcrição;
 - Estar funcionalmente relacionados;
