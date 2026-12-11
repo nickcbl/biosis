@@ -47,11 +47,10 @@ page-layout: full
 <p>Estudos dirigidos, lógica e biotecnologia.</p>
 </div>
 
-<div class="res-card res-card-soon">
+<div class="res-card">
 <div class="mod-node-long n-red">Referências</div>
-<strong>Leituras e vídeos</strong>
-<p>Material complementar organizado por módulo.</p>
-<span class="soon-badge">em breve</span>
+<a class="stretched-link" href="referencias/referencias.qmd"><strong>Bibliografia</strong></a>
+<p>Leituras principais, livros-texto e todas as referências citadas nos módulos.</p>
 </div>
 
 :::

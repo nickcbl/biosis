@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @metzker2010, @wang2009, @fields1989, @walhout2000
 ---
 
 # Antes de gerar as redes
@@ -347,3 +349,8 @@ Técnica computacional que extrai automaticamente informações e descobre padr�
 - **Vias metabólicas**: descobrir em quais vias uma enzima ou metabólito está envolvido.
 - **Interações**: revelar interações entre proteínas (PPIs), genes ou outras biomoléculas descritas no texto.
 - **Regulação**: identificar quem regula quem (ex.: qual fator de transcrição regula qual gene).
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

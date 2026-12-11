@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @langfelder2008, @stuart2003
 ---
 
 # Rede de Coexpressão
@@ -126,7 +128,7 @@ Numa rede de coexpressão baseada em correlação, as medidas de correlação t�
 
 ![](img/08-Rede-de-Co-expressao_4.png){.r-stretch fig-align="center"}
 
-*(van Dam, S.; Võsa, U.; van der Graaf, A.; Franke, L.; de Magalhães, J. P. (2017). Gene co-expression analysis for functional classification and gene-disease predictions. Briefings in Bioinformatics.)*
+*Fonte: @vandam2018.*
 
 # Passo 3: Definição de Módulos
 
@@ -153,7 +155,7 @@ O pacote de *clustering* mais usado para a análise de redes de coexpressão é 
 ![](img/08-Rede-de-Co-expressao_5.png){.r-stretch fig-align="center"}
 ![](img/08-Rede-de-Co-expressao_6.png){.r-stretch fig-align="center"}
 
-*(El-Sharkawy, I.; Liang, D.; Xu, K. (2015). Transcriptome analysis of an apple (Malus × domestica) yellow fruit somatic mutation identifies a gene network module highly associated with anthocyanin and epigenetic regulation. Journal of Experimental Botany, 66.)*
+*Fonte: @elsharkawy2015.*
 
 ---
 
@@ -214,3 +216,8 @@ Para todos os passos descritos, existem ferramentas prontas disponíveis:
 - **Análise de hubs**: CytoHubba ou igraph.
 - **Enriquecimento funcional**: clusterProfiler ou g:Profiler.
 - **Visualização final**: Cytoscape ou ggplot2/ggraph.
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

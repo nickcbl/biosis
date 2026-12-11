@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @euler1741, @newman2010, @barabasi2016
 ---
 
 # Teoria de Grafos
@@ -518,4 +520,9 @@ Lista de adjacência:
 ::: {.callout}
 - Quando o grafo é **não-direcionado**: a lista repete as arestas para cada vértice.
 - Quando o grafo é **direcionado**: a lista, para cada vértice, indica para onde a ligação vai a partir dele.
+:::
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
 :::

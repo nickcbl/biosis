@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @barabasi2004, @watts1998, @milo2002, @klamt2009, @alon2019
 ---
 
 # O que são redes?
@@ -51,7 +53,7 @@ Onde:
 
 Dependendo do tipo de dado e das relações, podemos ter diferentes tipos de redes biológicas.
 
-![Exemplos de redes de interação proteína-proteína: à esquerda, a rede de levedura (Jeong et al., *Nature*, 2001); à direita, um mapa em larga escala das interações humanas (Rual et al., *Nature*, 2005).](img/03-Redes-Biologicas_2.png){.r-stretch fig-align="center"}
+![Exemplos de redes de interação proteína-proteína: à esquerda, a rede de levedura [@jeong2001]; à direita, um mapa em larga escala das interações humanas [@rual2005].](img/03-Redes-Biologicas_2.png){.r-stretch fig-align="center"}
 
 ## Exemplos de redes biológicas
 
@@ -64,7 +66,7 @@ Dependendo do tipo de dado e das relações, podemos ter diferentes tipos de red
 
 ![](img/03-Redes-Biologicas_3.png){.r-stretch fig-align="center"}
 
-*(Zhang, Cheng & Hua, Qiang, 2015. Applications of Genome-Scale Metabolic Models in Biotechnology and Systems Medicine. Frontiers in Physiology, 6.)*
+*Fonte: @zhang2016.*
 
 ### Redes de Coexpressão
 Relação entre transcritos expressos ou reprimidos concomitantemente. Genes coexpressos podem:
@@ -76,7 +78,7 @@ Relação entre transcritos expressos ou reprimidos concomitantemente. Genes coe
 
 ![](img/03-Redes-Biologicas_4.png){style="width: 100%; height: auto; object-fit: contain;"}
 
-*(Prieto, C.; Risueño, A.; Fontanillo, C.; De Las Rivas, J. Human gene co-expression landscape: confident network derived from tissue transcriptomic profiles.)*
+*Fonte: @prieto2008.*
 
 ### Redes de Interação Proteína-Proteína
 - Proteínas interagem entre si para desempenhar suas funções celulares.
@@ -309,3 +311,8 @@ digraph G {
 ---
 
 *Baseado em slides de aula de Biologia de Sistemas.*
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

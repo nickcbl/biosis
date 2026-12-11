@@ -1,13 +1,27 @@
 ---
-title: ""
-bibliography: ref.bib
-reference-location: document
-lang: pt-Br
+title: "Referências"
+lang: pt-BR
 nocite: |
-    @*
+  @*
 ---
 
-# Referências
+As referências citadas em cada módulo aparecem também ao final da página do módulo. Esta página reúne toda a bibliografia da disciplina.
+
+## Leituras principais
+
+| Referência | PDF |
+|------------|-----|
+| @kitano2002 | [Baixar](pdfs/kitano2002.pdf) |
+| @bruggeman2007 | [Baixar](pdfs/bruggeman2007.pdf) |
+
+## Livros-texto
+
+- @alon2019
+- @klipp2016
+- @nielsen2017
+- @barabasi2016
+
+## Bibliografia completa
 
 ::: {#refs}
 :::

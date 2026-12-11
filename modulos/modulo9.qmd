@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @delasrivas2010, @pellegrini1999, @szklarczyk2023, @shannon2003
 ---
 
 # Redes de Interação Proteína-Proteína (PPI)
@@ -175,9 +177,9 @@ Interações inferidas computacionalmente.
 - Análise da relação entre as proteínas com foco evolutivo nos interólogos associados às suas funções.
 
 ## Análise de Hubs
-- **Regra da centralidade-letalidade**.
+- **Regra da centralidade-letalidade**: proteínas muito conectadas tendem a ser essenciais [@jeong2001].
 - **Hubs *party***: interagem com todos os seus parceiros ao mesmo tempo; funcionam dentro de módulos na formação de complexos.
-- **Hubs *date***: interagem com seus parceiros em diferentes tempos e localizações; funcionam para conectar módulos e funções uns aos outros.
+- **Hubs *date***: interagem com seus parceiros em diferentes tempos e localizações; funcionam para conectar módulos e funções uns aos outros [@han2004].
 
 # Aplicação em Doenças
 
@@ -185,3 +187,8 @@ Interações inferidas computacionalmente.
 - Identificação de proteínas envolvidas em múltiplas doenças.
 - Potencial para co-tratamento de doenças.
 - Redes PPI podem ser usadas integradas com dados de doenças, para descobrir proteínas envolvidas em mais de uma patologia — servindo de foco para alvos terapêuticos e estratégias de co-tratamento.
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @thiele2010, @orth2010, @kanehisa2000, @hucka2003
 ---
 
 # Redes Metabólicas
@@ -220,7 +222,7 @@ A conversão da rede para sua forma matemática é feita na construção de uma 
 
 ![](img/07-Rede-Metabolica_8.png)
 
-*(Hefzi, H. et al., 2013. Reconstruction of Genome Scale Metabolic Network. In: Handbook of System Biology: Concept and Insight. 1ª ed. Elsevier.)*
+*Fonte: @hefzi2013.*
 
 **Pseudo-reações:** podem ser adicionadas quando sabemos que existem metabólitos gerados ou consumidos além do escopo do nosso modelo:
 
@@ -334,3 +336,8 @@ Uma vez que a reconstrução termina, é importante que ela seja disponibilizada
 - Módulos Inativos 2 e 3: Ciclo de Krebs e Cadeia Transportadora de Elétrons são drasticamente reduzidos.
 - Módulo Ativo Alternativo: Fermentação (um módulo menor que recicla o NAD⁺ necessário para a glicólise continuar).
 - **Mudança modular**: a célula desliga módulos inteiros que dependem de oxigênio e ativa um módulo alternativo para manter a produção de energia, mesmo que de forma menos eficiente.
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

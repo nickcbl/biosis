@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @klipp2016, @alon2019, @barabasi1999
 ---
 
 # Biologia: Níveis Organizacionais e Escalas de Tempo
@@ -398,3 +400,8 @@ O modelo é baseado em dois princípios simples que imitam o crescimento de rede
 - A maioria dos nós tem poucas conexões.
 - Uns poucos nós (os hubs) têm um número extraordinariamente alto de conexões.
 - Não há um número *típico* de conexões — a rede é **livre de escala**.
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
+:::

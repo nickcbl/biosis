@@ -13,6 +13,8 @@ format:
     fig-height: 7
     number-sections: true
 editor: source
+nocite: |
+  @nielsen2017, @gligorijevic2015, @cowen2017
 ---
 
 # Geração e análise de dados
@@ -295,7 +297,12 @@ Método usado para interpretar resultados de experimentos de larga escala, focad
 ::: {.callout-note}
 **Referências e leituras complementares:**
 
-- Nielsen, J., Hohmann, S., & A, R. (2017). *Systems Biology*. Capítulo 1.
-- *Methods for biological data integration: perspectives and challenges*.
-- *Network propagation: a universal amplifier of genetic associations* — https://towardsdatascience.com/network-learning-from-network-propagation-to-graph-convolution-eb3c62d09de8
+- @nielsen2017, capítulo 1.
+- @gligorijevic2015.
+- @cowen2017.
+:::
+
+# Referências e leituras recomendadas {.unnumbered}
+
+::: {#refs}
 :::
