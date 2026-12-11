@@ -3,3 +3,17 @@
 **/*.quarto_ipynb
 roteiros/input/*.fastq.gz
 bfg-1.14.0.jar
+
+# Saídas e arquivos temporários (adicionado na revisão de 12/2026)
+/_site/
+.RData
+.Rhistory
+.Rproj.user/
+*.aux
+*.log
+*.toc
+*.bkp
+*.bkp[0-9]
+*sync-conflict*
+**/*.quarto_ipynb_*
+**/*_files/

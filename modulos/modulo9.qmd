@@ -17,6 +17,10 @@ nocite: |
   @delasrivas2010, @pellegrini1999, @szklarczyk2023, @shannon2003
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 09](../slides/09-rede-de-interacao-proteina-proteina.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Redes de Interação Proteína-Proteína (PPI)
 
 São redes em que temos proteínas como vértices, com uma aresta sempre que duas proteínas apresentarem interação entre si.

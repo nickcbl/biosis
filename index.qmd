@@ -1,6 +1,7 @@
 ---
 title: ""
 page-layout: full
+description: "Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios."
 ---
 
 ::: {.hero-section}

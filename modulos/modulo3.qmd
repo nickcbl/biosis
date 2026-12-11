@@ -17,6 +17,10 @@ nocite: |
   @barabasi2004, @watts1998, @milo2002, @klamt2009, @alon2019
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 03](../slides/03-redes-biologicas.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # O que são redes?
 
 Redes são estruturas ou entidades que conotam a relação entre:

@@ -17,6 +17,10 @@ nocite: |
   @euler1741, @newman2010, @barabasi2016
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 02](../slides/02-grafos.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Teoria de Grafos
 
 ## Grafo versus Gráfico

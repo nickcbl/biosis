@@ -18,10 +18,21 @@ website:
   image: imagens/social-preview.jpg
   open-graph: true
   twitter-card: true
+  page-navigation: true
   navbar:
     left:
       - href: index.qmd
         text: Início
+      - href: modulos/modulos.qmd
+        text: Módulos
+      - href: slides/slides.qmd
+        text: Slides
+      - href: roteiros/roteiros.qmd
+        text: Roteiros
+      - href: listas/listas.qmd
+        text: Listas
+      - href: referencias/referencias.qmd
+        text: Referências
 
   sidebar:
     - title: "Conteúdo"
@@ -78,7 +89,9 @@ website:
             - comparacao-quiz/pagina.qmd
             - comparacao-quiz/slides.qmd
   page-footer:
-    <p class="status-badge">em construção · v2 · 2026</p>
+    left: "CI0932 · Biologia de Sistemas · Departamento de Bioquímica e Biologia Molecular · UFC"
+    right: "Prof. Nicholas Barroso"
+
 
 lang: pt-BR
 

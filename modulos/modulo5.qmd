@@ -17,6 +17,10 @@ nocite: |
   @metzker2010, @wang2009, @fields1989, @walhout2000
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 05](../slides/05-obtencao-de-dados-e-banco-de-dados.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Antes de gerar as redes
 
 Precisamos obter os dados porque precisamos saber **quais**, **quantos** e **qual a relação** entre os elementos biológicos.

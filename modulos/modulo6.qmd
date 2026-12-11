@@ -17,6 +17,10 @@ nocite: |
   @nielsen2017, @gligorijevic2015, @cowen2017
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 06](../slides/06-integracao-e-dados.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Geração e análise de dados
 
 - A geração e análise de dados são partes essenciais da biologia de sistemas.

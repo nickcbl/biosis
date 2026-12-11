@@ -6,9 +6,8 @@ format:
     toc: true
     toc-depth: 3
     number-sections: true
-    theme: minty
     code-copy: true
-    lang: pt-Br
+    lang: pt-BR
 ---
 
 # As Cunhãs - Episódio 261

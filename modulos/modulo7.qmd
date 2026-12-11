@@ -17,6 +17,10 @@ nocite: |
   @thiele2010, @orth2010, @kanehisa2000, @hucka2003
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 07](../slides/07-rede-metabolica.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Redes Metabólicas
 
 Refere-se à rede composta de metabólitos e suas interconversões.

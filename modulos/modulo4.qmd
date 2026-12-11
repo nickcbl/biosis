@@ -17,6 +17,10 @@ nocite: |
   @klipp2016, @alon2019, @barabasi1999
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 04](../slides/04-modelos.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Biologia: Níveis Organizacionais e Escalas de Tempo
 
 As entidades biológicas e suas propriedades possuem diferentes **níveis organizacionais** e diferentes **escalas de tempo**.

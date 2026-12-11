@@ -10,6 +10,7 @@ $slate:       #536b7d;   // Módulos / Azul Slate
 $slate-dark:  #354957;   // Títulos e texto forte
 $sage-dark:   #718b73;   // Roteiros Práticos / Verde Sálvia
 $terra:       #bd7243;   // Apresentações e Destaques / Terracota
+$rose:        #9e5454;   // Quinto grupo (práticas 10–12, biologia sintética, referências)
 $ink:         #20201e;   // Texto principal (quase preto, alta legibilidade)
 $muted:       #5f676b;   // Texto secundário e legendas
 
@@ -127,6 +128,7 @@ body::before {
 .n-green, .cat-pratica { color: $sage-dark;   border-color: $sage-dark;   background: rgba(113, 139, 115, 0.12); }
 .n-blue, .cat-slides   { color: $terra;       border-color: $terra;       background: rgba(189, 114, 67, 0.08); }
 .n-purple, .cat-estudos{ color: $slate-dark;  border-color: $slate-dark;  background: rgba(53, 73, 87, 0.08); }
+.n-red, .cat-extra     { color: $rose;        border-color: $rose;        background: rgba(158, 84, 84, 0.08); }
 
 // ---- Hero da Home ----
 .hero-hl {
@@ -214,12 +216,20 @@ footer.footer { border-top: 1.5px solid $border-soft; background: $navy-1; }
   grid-template-columns: repeat(3, 1fr);
   margin: 1.5rem 0 3rem;
 }
-.res-grid { grid-template-columns: repeat(4, 1fr); }
+.res-grid { grid-template-columns: repeat(5, 1fr); }
+
+@media (max-width: 1100px) {
+  .res-grid { grid-template-columns: repeat(3, 1fr); }
+}
 
 @media (max-width: 860px) {
-  .hero-section { grid-template-columns: 1fr; }
+  .hero-section { grid-template-columns: 1fr; padding: 1.5rem 0; }
+  .hero-art, .hero-art img { height: auto; }
+  .hero-art img { width: 100%; }
   .modules-grid, .res-grid { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 560px) {
   .modules-grid, .res-grid { grid-template-columns: 1fr; }
+  .stats-bar { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+  .stats-bar div:nth-child(3) { border-left: none; }
 }

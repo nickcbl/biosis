@@ -17,6 +17,10 @@ nocite: |
   @bruggeman2007, @mesarovic1968, @bertalanffy1968, @noble2006, @orth2010, @bro2006, @hodgkin1952
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 01](../slides/01-historico-e-conceitos.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Definição de Biologia de Sistemas
 
 A **Biologia de Sistemas** é uma abordagem **holista** para o estudo de sistemas biológicos. Holismo é a ideia de que as propriedades de um sistema — sejam seres humanos ou outros organismos — não podem ser explicadas apenas pela soma dos seus componentes: o sistema como um todo determina como se comportam as partes.

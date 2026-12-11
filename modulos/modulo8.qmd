@@ -17,6 +17,10 @@ nocite: |
   @langfelder2008, @stuart2003
 ---
 
+::: {.callout-tip appearance="simple"}
+**Material desta aula:** [slides da aula 08](../slides/08-rede-de-co-expressao.qmd) · [todos os roteiros práticos](../roteiros/roteiros.qmd) · [listas de exercícios](../listas/listas.qmd)
+:::
+
 # Rede de Coexpressão
 
 É uma rede de genes que possuem a tendência de serem coexpressos (**ativados** ou **reprimidos**) através de um grupo de amostras.
