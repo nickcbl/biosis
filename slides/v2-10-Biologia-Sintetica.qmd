@@ -21,7 +21,7 @@ A engenharia da biologia: projetar e construir novos dispositivos e sistemas bio
 - As ferramentas-chave são circuitos genéticos artificiais, chassis bacterianos e padronização biológica (biobricks).
 
 ::: {.callout-tip}
-**Exemplo Histórico:** A produção de insulina humana utilizando bactérias engenheiradas (E. coli) foi um dos primeiros e mais emblemáticos sucessos da área.
+**Exemplo Histórico:** A produção de insulina humana em *E. coli* (anos 1970–80) foi um marco precursor, da engenharia genética com DNA recombinante. Os marcos fundadores da Biologia Sintética são de 2000: o *toggle switch* (Gardner; Cantor; Collins, 2000) e o repressilador (Elowitz; Leibler, 2000).
 :::
 
 # O Ciclo DBTL na Engenharia Biológica

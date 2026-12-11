@@ -1,7 +1,7 @@
 ---
 title: "01 — Histórico e Conceitos"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:
@@ -23,11 +23,8 @@ O conceito de **holismo** foi proposto por **Jan Christiaan Smuts** (1926), que 
 
 Por consequência, a Biologia de Sistemas permite modelar e descobrir **propriedades emergentes**: características que **surgem das interações** entre os componentes de um sistema biológico e **não podem ser atribuídas a nenhuma parte isolada** (Kitano, 2002).
 
-> “A biologia de sistemas não é apenas uma disciplina, mas uma revolução na forma como estudamos a vida.”  
-> — *Hiroaki Kitano, 2002*
-
 **Exemplo:**  
-A rede metabólica da **glicólise** envolve 10 enzimas que convertem glicose em piruvato. O fluxo energético emerge **somente** da interação coordenada entre elas (Almaas et al., 2004, *Nature*).
+A **glicólise** envolve 10 reações enzimáticas que convertem glicose em piruvato. O fluxo pela via e a produção de ATP não são propriedades de nenhuma enzima isolada: emergem da interação coordenada entre elas, incluindo a regulação alostérica (por exemplo, da fosfofrutocinase) e a disponibilidade de cofatores.
 
 ---
 
@@ -41,8 +38,7 @@ A Biologia de Sistemas é uma **área multidisciplinar**, que combina **Biologia
 
 Esse paradigma é usualmente empregado como contraponto ao chamado **reducionismo**.
 
-> *“O reducionismo é a abordagem que busca compreender sistemas biológicos complexos dissecando-os em suas partes componentes, partindo do pressuposto de que entender cada parte levará à compreensão do todo.”*  
-> — Kitano, H. (2002). Systems Biology: A Brief Overview. *Science*, 295(5560), 1662–1664. https://doi.org/10.1126/science.1069492
+O reducionismo busca compreender sistemas biológicos complexos dissecando-os em suas partes componentes, partindo do pressuposto de que entender cada parte levará à compreensão do todo. Kitano (2002) argumenta que conhecer genes e proteínas isoladamente é necessário, mas não suficiente: é preciso entender a estrutura e a dinâmica do sistema.
 
 O **reducionismo** dissecta sistemas em partes para compreendê-los, assumindo que o entendimento de cada elemento levará à compreensão do todo. Já o **holismo** foca na rede de interações e nas propriedades emergentes.
 
@@ -63,7 +59,7 @@ A Biologia de Sistemas segue, frequentemente, um **ciclo iterativo** de modelage
 4. **Refinamento do modelo ou teoria**
 
 **Exemplo:**  
-O ciclo teoria–modelagem–validação foi usado para desenvolver linhagens de *Saccharomyces cerevisiae* produtoras do precursor da artemisinina, integrando **dados transcriptômicos** e **modelagem de fluxo metabólico** (Ro et al., 2006, *Nature*).
+Ciclos sucessivos de projeto, construção e teste foram usados para desenvolver linhagens de *Saccharomyces cerevisiae* produtoras de ácido artemisínico, precursor do antimalárico artemisinina, combinando a introdução de genes vegetais com o ajuste de vias do metabolismo da levedura (Ro et al., 2006, *Nature*).
 
 ---
 
@@ -72,7 +68,7 @@ O ciclo teoria–modelagem–validação foi usado para desenvolver linhagens de
 O foco na **dinâmica e na interação** dos indivíduos nos sistemas estudados é a principal diferença conceitual entre a Biologia de Sistemas e a Bioinformática.
 
 **Exemplo:**  
-Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, *Current Biology*) explicam como falhas em pontos de checagem levam ao câncer, orientando o desenho de terapias-alvo.
+Modelos dinâmicos do ciclo celular de levedura, baseados em equações diferenciais, reproduzem o comportamento de mais de cem linhagens mutantes e mostram como a arquitetura da rede (retroalimentações, biestabilidade) garante a ordem correta das fases do ciclo (Tyson; Chen; Novák, 2003; Chen et al., 2004).
 
 ---
 
@@ -102,11 +98,11 @@ A Biologia de Sistemas também pode ser entendida como um **fenômeno sócio-cie
 |----------|-----------|---------|
 | **Sistema** | Entidade organizada composta de partes inter-relacionadas e interdependentes; alternativamente, um conjunto de componentes interconectados (genes, proteínas, células etc.) que atuam como uma unidade funcional, exibindo propriedades que não existem nos elementos isolados | Rede metabólica |
 | **Fronteiras** | Limites que definem o sistema e o diferenciam de outros sistemas e do ambiente; limites físicos ou funcionais que regulam trocas com o ambiente | Membrana celular; organoides tumorais mantêm fronteiras que simulam microambientes tumorais, permitindo estudos de invasão (Drost & Clevers, 2018, *Nature Reviews Cancer*) |
-| **Homeostase** | Tendência de um sistema a ser resiliente frente a fatores externos, mantendo suas características por meio de mecanismos de feedback | Regulação do pH sanguíneo: sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm o pH em ~7,4 mesmo sob variação metabólica (Hamm et al., 2015, *Physiological Reviews*) |
+| **Homeostase** | Tendência de um sistema a ser resiliente frente a fatores externos, mantendo suas características por meio de mecanismos de feedback | Regulação do pH sanguíneo: sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm o pH em ~7,4 mesmo sob variação metabólica (Hamm; Nakhoul; Hering-Smith, 2015, *Clinical Journal of the American Society of Nephrology*) |
 | **Adaptação** | Tendência de um sistema auto-adaptativo de se ajustar internamente para se proteger e manter seu propósito; ajuste estrutural ou funcional em resposta a mudanças ambientais | Bactérias resistentes a antibióticos: alterações no transcritoma (ex.: *upregulation* de bombas de efluxo) surgem como adaptação a drogas (Blair et al., 2015, *Nature Reviews Microbiology*) |
-| **Transações Recíprocas** | Interações circulares ou cíclicas em que sistemas se envolvem de tal forma que influenciam uns aos outros; interações bidirecionais que criam ciclos de dependência | Eixo intestino-cérebro: metabólitos bacterianos (ex.: butirato) modulam a síntese de serotonina no hospedeiro, influenciando o comportamento (Sharon et al., 2016, *Cell*) |
+| **Transações Recíprocas** | Interações circulares ou cíclicas em que sistemas se envolvem de tal forma que influenciam uns aos outros; interações bidirecionais que criam ciclos de dependência | Eixo intestino-cérebro: metabólitos produzidos por bactérias intestinais estimulam a síntese de serotonina pelas células enterocromafins do hospedeiro, e a serotonina, por sua vez, afeta a fisiologia intestinal (Yano et al., 2015, *Cell*; Sharon et al., 2016, *Cell*) |
 | **Retroalimentação** | Sinal pelo qual os sistemas se autocorrigem com base em reações de outros sistemas do ambiente; mecanismo de autorregulação em que a saída do sistema controla sua própria atividade (positiva: amplifica; negativa: atenua) | Feedback negativo na insulina: glicose alta → secreção de insulina → captação de glicose → redução da secreção (Saltiel & Kahn, 2001, *Nature*) |
-| **Taxa de Transferência** | Taxa de transferência de energia ou matéria entre o sistema e o ambiente durante o funcionamento do sistema; velocidade de fluxo de matéria/energia/informação, crítica para a função do sistema | Fotossíntese: a taxa de fixação de CO₂ em plantas C4 é maior que em C3, devido a diferenças na anatomia foliar (Wang et al., 2016, *Plant Cell*) |
+| **Taxa de Transferência** | Taxa de transferência de energia ou matéria entre o sistema e o ambiente durante o funcionamento do sistema; velocidade de fluxo de matéria/energia/informação, crítica para a função do sistema | Fotossíntese: em condições de alta luz e temperatura, a taxa de fixação de CO₂ em plantas C4 é maior que em C3, graças a um mecanismo de concentração de CO₂ que combina a anatomia foliar Kranz e a enzima PEP carboxilase (Sage, 2004, *New Phytologist*) |
 
 ---
 
@@ -117,7 +113,7 @@ A Biologia de Sistemas também pode ser entendida como um **fenômeno sócio-cie
 ![**Alan Hodgkin**](img/01-Historico-e-Conceitos-1.png){.r-stretch fig-align="center"}
 ![**Andrew Huxley**](img/01-Historico-e-Conceitos-2.png){.r-stretch fig-align="center"}
 
-Em 1952, Hodgkin e Huxley publicaram um marco da Biologia de Sistemas: um **modelo matemático quantitativo** que descreve a geração e propagação do **potencial de ação** em neurônios do axônio gigante da lula (*Loligo pealei*).
+Em 1952, Hodgkin e Huxley publicaram um marco da Biologia de Sistemas: um **modelo matemático quantitativo** que descreve a geração e propagação do **potencial de ação** em no axônio gigante da lula (gênero *Loligo*).
 
 - **Metodologia**: combinaram experimentos eletrofisiológicos (técnica de *voltage clamp*) com **equações diferenciais**, modelando a dinâmica dos canais iônicos de sódio (Na⁺) e potássio (K⁺) e prevendo como variações de voltagem controlam o fluxo de íons.
 
@@ -127,7 +123,7 @@ Em 1952, Hodgkin e Huxley publicaram um marco da Biologia de Sistemas: um **mode
   - Fundamentaram a **neurociência computacional** — as equações de Hodgkin-Huxley são a base para simulações de redes neuronais modernas, incluindo estudos sobre epilepsia e Parkinson (Dayan & Abbott, 2001).
   - Inspiraram o desenvolvimento de interfaces cérebro-máquina e próteses neurais (Nicolelis, 2003).
   - Receberam o **Prêmio Nobel de Fisiologia/Medicina em 1963** por revelar os mecanismos iônicos envolvidos na excitação e inibição de neurônios.
-  - Modelos derivados são usados hoje para otimizar a estimulação cerebral profunda em pacientes com Parkinson (Mainen & Sejnowski, 1996).
+  - Modelos derivados são usados para estudar a estimulação cerebral profunda no tratamento da doença de Parkinson (Rubin & Terman, 2004).
 
 ## Alan Turing (1952)
 
@@ -144,9 +140,8 @@ Seu modelo matemático descreve como pequenas perturbações em um sistema homog
 
 - Padrões em desenvolvimento embrionário, como a formação de dígitos em membros de vertebrados (Sheth et al., 2012, *Science*).
 - Engenharia de tecidos para regeneração de estruturas padronizadas (cartilagem, folículos capilares).
-- Síntese de padrões em biologia sintética: células geneticamente modificadas produzindo padrões de Turing *in vitro* (Sick et al., 2020, *Nature Chemical Biology*).
-- Aplicações em agricultura, como a manipulação de padrões florais para aumentar a atratividade a polinizadores (Reichelt & Burdet, 2023, *Plant Biotechnology Journal*).
-- Ferramentas computacionais derivadas, como o *Morpheus* (Starruß et al., 2014), que usam as equações de Turing para prever padrões em tecidos.
+- Síntese de padrões em biologia sintética: populações de bactérias geneticamente modificadas que formam padrões do tipo Turing (Karig et al., 2018, *PNAS*).
+- Ferramentas computacionais, como o *Morpheus* (Starruß et al., 2014), que permitem simular modelos de reação-difusão e prever padrões em tecidos.
 
 Aplicado hoje em **engenharia de tecidos** e **biologia sintética**.
 
@@ -179,7 +174,7 @@ A disciplina passou por dois momentos distintos, impulsionados por avanços tecn
 1. **Fase de "desuso" (décadas de 1970–1990)**
    - Dominância do reducionismo, com o foco da comunidade científica voltado à Biologia Molecular (ex.: sequenciamento de DNA individual, PCR).
    - Limitações tecnológicas: dificuldade em gerar e processar dados complexos, sem técnicas ômicas ou computação poderosa.
-   - Entre 1975 e 1995, o termo "Biologia de Sistemas" teve poucas citações (Kitano, 2002).
+   - Entre 1975 e 1995, o termo "Biologia de Sistemas" foi pouco usado na literatura.
 
 2. **Fase de "reuso" e expansão (a partir dos anos 2000)**
    - Revolução das ômicas: sequenciamento de genomas completos (ex.: Projeto Genoma Humano, 2003) e técnicas de alto rendimento (microarrays, espectrometria de massas).
@@ -200,7 +195,7 @@ O número de artigos com "Biologia de Sistemas" no título aumentou **20 vezes e
 - **SBML** (*Systems Biology Markup Language*): padrão computacional para representar modelos biológicos, adotado globalmente.
 - **Prêmios**: recebeu o *Nature Award for Mentoring in Science* (2015) por promover colaborações entre biólogos e engenheiros.
 
-**Aplicação prática:** Kitano desenvolveu modelos de redes de sinalização em tumores, mostrando como falhas em vias como PI3K-AKT geram resistência a terapias (Kitano, 2004, *Cancer Research*).
+**Aplicação prática:** Kitano propôs entender o câncer como um **sistema robusto**: redundâncias e retroalimentações nas redes de sinalização permitem que o tumor compense a inibição de uma única via, o que ajuda a explicar a resistência a terapias de alvo único (Kitano, 2004, *Nature Reviews Cancer*).
 
 ---
 
@@ -220,7 +215,7 @@ Fluxo típico: dados ômicos → rede de interações → modelo matemático →
 - **Complexidade computacional**: modelos de genoma completo exigem supercomputadores (ex.: modelo *Recon3D* humano).
 
 **Exemplo — modelagem do câncer de mama:**  
-Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: via PI3K-AKT). Entrada: dados de sequenciamento de tumor (genômica) e perfis de expressão gênica (transcriptômica). Saída: identificação de alvos terapêuticos, como inibidores de AKT (Thiele et al., 2013, *Nature Biotechnology*).
+Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: via PI3K-AKT). Entrada: dados de sequenciamento de tumor (genômica) e perfis de expressão gênica (transcriptômica). Saída: identificação de candidatos a alvo terapêutico, como componentes da própria via PI3K-AKT. (Exemplo ilustrativo.)
 
 ## Middle-out
 
@@ -236,8 +231,8 @@ Destina-se a elaborar modelos detalhados que podem ser simulados sob diferentes 
 
 ## Criação de modelos metabólicos
 
-- Projeto ***Yeast8***: modelo do metabolismo de *Saccharomyces cerevisiae* que prevê como deleções genéticas afetam a produção de etanol; usado pela Novozymes para otimização de cepas industriais destinadas a biocombustíveis (Lu et al., 2019, *Nature Communications*). Ferramenta associada: *COBRA Toolbox*, para simulações (Schellenberger et al., 2011).
-- Modelos metabólicos reduziram em **70%** o tempo para desenvolver linhagens produtoras de insulina humana em *E. coli* (Burgard et al., 2003).
+- Projeto ***Yeast8***: modelo do metabolismo de *Saccharomyces cerevisiae* que prevê como deleções genéticas afetam a produção de etanol; usado para orientar a engenharia de cepas industriais (Lu et al., 2019, *Nature Communications*). Ferramenta associada: *COBRA Toolbox*, para simulações (Schellenberger et al., 2011).
+- Algoritmos baseados em modelos metabólicos, como o *OptKnock* (Burgard; Pharkya; Maranas, 2003), indicam quais genes deletar para acoplar a produção de um composto ao crescimento celular. Essa estratégia ajudou a criar linhagens de *E. coli* que produzem 1,4-butanodiol, um composto que a bactéria não produz naturalmente (Yim et al., 2011, *Nature Chemical Biology*).
 
 ## Medicina P4
 
@@ -246,17 +241,17 @@ Personalizada, Preditiva, Preventiva e Participativa. Exemplo — câncer de mam
 - **Personalizada**: sequenciamento do tumor para identificar mutações em *BRCA1*.
 - **Preditiva**: modelos de risco baseados em transcriptômica (ex.: assinatura de 70 genes, *MammaPrint*).
 - **Preventiva**: uso de inibidores de PARP em pacientes com predisposição genética.
-- **Participativa**: plataformas como *PatientsLikeMe*, que integram dados de pacientes para refinamento de terapias (Chen et al., 2021, *Nature Reviews Drug Discovery*).
+- **Participativa**: plataformas como *PatientsLikeMe*, em que pacientes compartilham dados sobre sua condição; esses dados já foram usados para avaliar, por exemplo, o efeito do lítio na esclerose lateral amiotrófica (Wicks et al., 2011, *Nature Biotechnology*).
 
-A medicina P4 já reduz custos hospitalares em até **30%** ao evitar terapias inefficazes (Hood & Flores, 2012).
+O conceito de medicina P4 foi proposto por Leroy Hood como aplicação direta da Biologia de Sistemas à saúde (Hood & Flores, 2012).
 
 ## Estudo do câncer
 
-Projeto ***Cancer Cell Map Initiative* (CCMI)**: mapeou redes de interação proteica em tumores para identificar "nós críticos" (ex.: proteína *MYC*), levando a inibidores de MYC em testes clínicos para leucemia (Krogan et al., 2020, *Science*). Ferramenta associada: *Cytoscape*, para visualização de redes. Modelos de câncer de pâncreas preveem resistência à gemcitabina com **92% de acurácia** (Rahman et al., 2022).
+Projeto ***Cancer Cell Map Initiative* (CCMI)**: iniciativa para mapear as redes de interação gênica e proteica alteradas em tumores, com o objetivo de identificar módulos e "nós críticos" que expliquem como mutações diferentes levam ao mesmo fenótipo e que possam servir de alvo terapêutico (Krogan et al., 2015, *Molecular Cell*). Ferramenta associada: *Cytoscape*, para visualização de redes.
 
 ## Interações hospedeiro-patógeno
 
-COVID-19 e ACE2: a modelagem sistêmica revelou que a proteína **TMPRSS2** facilita a entrada do SARS-CoV-2 nas células. Inibidores de TMPRSS2 (ex.: camostat) reduziram infecções *in vitro* (Hoffmann et al., 2020, *Cell*). Ferramenta associada: *PerturbNet*, para simular interações vírus-célula (Bojkova et al., 2021). Em 2009, modelos da gripe H1N1 levaram 6 meses para identificar alvos terapêuticos; em 2020, o SARS-CoV-2 foi mapeado em apenas 3 semanas.
+COVID-19: experimentos mostraram que o SARS-CoV-2 usa o receptor **ACE2** e a protease **TMPRSS2** para entrar nas células, e que um inibidor de TMPRSS2 (camostat) bloqueia a infecção *in vitro* (Hoffmann et al., 2020, *Cell*). Poucos meses após o início da pandemia, um mapa de interações entre proteínas virais e humanas identificou cerca de 330 interações e dezenas de fármacos candidatos a reposicionamento (Gordon et al., 2020, *Nature*).
 
 ---
 

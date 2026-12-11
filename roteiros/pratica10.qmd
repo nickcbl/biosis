@@ -1,7 +1,7 @@
 ---
 title: "Aula Prática 10 – Identificação de Genes de Virulência em Bactérias"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

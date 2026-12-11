@@ -1,7 +1,7 @@
 ---
 title: "Aula Prática 11 – Redes PPI com STRING e Cytoscape"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

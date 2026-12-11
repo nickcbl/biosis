@@ -1,7 +1,7 @@
 ---
 title: "Aula Prática 4 – Predição de Genes"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

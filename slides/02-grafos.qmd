@@ -31,7 +31,7 @@ format:
 
 <center>**É possível andar pela cidade atravessando cada ponte _exatamente uma vez_?**</center>
 
-# Pontes de Kaliningrado
+# Pontes de Königsberg
 
 
 ::: {.columns}
@@ -46,7 +46,7 @@ format:
 **Leonhard Euler**
 
 - Matemático e físico Suíço
-- Tentou responder a questão sobre as pontes de Kaliningrado.
+- Tentou responder a questão sobre as pontes de Königsberg (atual Kaliningrado).
 - Para tanto desenvolveu a **Teoria dos Grafos**.
 :::
 

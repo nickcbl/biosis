@@ -111,7 +111,7 @@ Ro, DK., Paradise, E., Ouellet, M. et al. Production of the antimalarial drug pr
 ::: {.column}
 
 ::: {.callout}
-Modelos dinâmicos do ciclo celular em leveduras (Tyson et al., 2002, Current Biology) explicam como falhas em pontos de checagem levam a câncer, guiando terapias-alvo.
+Modelos dinâmicos do ciclo celular de levedura reproduzem o comportamento de mais de cem linhagens mutantes e mostram como retroalimentações garantem a ordem das fases do ciclo (Tyson; Chen; Novák, 2003; Chen et al., 2004).
 :::
 :::
 :::
@@ -200,7 +200,7 @@ Taxa de transferência
 
 
 ::: {.callout}
-<span style="color:#4169E1; font-weight:bold;">Rede metabólica da glicólise:</span> as 10 enzimas envolvidas convertem glicose em piruvato, mas o fluxo energético só emerge da interação entre elas (Almaas et al., 2004, Nature).
+<span style="color:#4169E1; font-weight:bold;">Rede metabólica da glicólise:</span> 10 reações enzimáticas convertem glicose em piruvato; o fluxo pela via e a produção de ATP emergem da interação e da regulação coordenada entre elas, não de uma enzima isolada.
 :::
 
 # CONCEITOS CHAVE EM TEORIA DE SISTEMAS
@@ -247,7 +247,7 @@ Taxa de transferência
 :::
 
 ::: {.callout}
-<span style="color:#4169E1; font-weight:bold;">Regulação do pH sanguíneo</span>: Sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm pH ~7,4 mesmo sob variações metabólica (Hamm et al., 2015, Physiological Reviews).
+<span style="color:#4169E1; font-weight:bold;">Regulação do pH sanguíneo</span>: Sistemas tampão (ex.: bicarbonato) e trocas gasosas nos pulmões mantêm pH ~7,4 mesmo sob variações metabólica (Hamm; Nakhoul; Hering-Smith, 2015, Clin. J. Am. Soc. Nephrol.).
 :::
 
 # CONCEITOS CHAVE EM TEORIA DE SISTEMAS
@@ -343,7 +343,7 @@ Taxa de transferência
 
 
 ::: {.callout}
-<span style="color:#4169E1; font-weight:bold;">Fotossíntese</span>: A taxa de fixação de CO₂ em plantas C4 é maior que em C3 devido a diferenças na anatomia foliar (Wang et al., 2016, Plant Cell).
+<span style="color:#4169E1; font-weight:bold;">Fotossíntese</span>: Em alta luz e temperatura, a taxa de fixação de CO₂ em plantas C4 é maior que em C3, graças a um mecanismo de concentração de CO₂ (anatomia Kranz + PEP carboxilase) (Sage, 2004, New Phytologist).
 :::
 
 
@@ -362,7 +362,7 @@ Taxa de transferência
 
 **Contexto**:
 
-Em 1952, **Hodgkin** e **Huxley** publicaram um marco da biologia de sistemas: um modelo matemático quantitativo que descreve a geração e propagação do potencial de ação em neurônios do axônio gigante da lula (*Loligo pealei*).
+Em 1952, **Hodgkin** e **Huxley** publicaram um marco da biologia de sistemas: um modelo matemático quantitativo que descreve a geração e propagação do potencial de ação em no axônio gigante da lula (gênero *Loligo*).
 
 **Metodologia**:
 
@@ -389,7 +389,7 @@ Inspirou o desenvolvimento de interfaces cérebro-máquina e próteses neurais (
 Receberam o Nobel de Fisiologia/Medicina por revelar os "mecanismos iônicos envolvidos na excitação e inibição de neurônios".
 
 - **Exemplo Atual**:
-Modelos derivados são usados para otimizar estimulação cerebral profunda em pacientes com Parkinson (Mainen & Sejnowski, 1996).
+Modelos derivados são usados para estudar a estimulação cerebral profunda no tratamento da doença de Parkinson (Rubin & Terman, 2004).
 :::
 :::
 
@@ -420,7 +420,7 @@ Modelos derivados são usados para otimizar estimulação cerebral profunda em p
   * Padrões em Desenvolvimento Embrionário: Ex.: Formação de dígitos em membros de vertebrados (Sheth et al., 2012, Science).
 * Engenharia de tecidos para regeneração de estruturas padronizadas (cartilagem, folículos capilares).
 * Síntese de Padrões em Biologia Sintética:
-  * Células geneticamente modificadas para produzir padrões Turing  *in vitro* (Sick et al., 2020, Nature Chemical Biology).
+  * Populações de bactérias geneticamente modificadas que formam padrões do tipo Turing (Karig et al., 2018, PNAS).
 :::
 :::
 
@@ -430,8 +430,7 @@ Modelos derivados são usados para otimizar estimulação cerebral profunda em p
 ![](img/01-Historico-e-Conceitos-4.png){fig-align="center"}
 :::
 :::{.column}
-* **Agricultura**: Manipulação de padrões florais para aumentar atratividade a polinizadores (Reichelt & Burdet, 2023, Plant Biotechnology Journal).
-* **Ferramentas Computacionais Derivadas**:  Softwares como Morpheus (Starruß et al., 2014) usam as equações de Turing para prever padrões em tecidos.
+* **Ferramentas Computacionais**: softwares como Morpheus (Starruß et al., 2014) permitem simular modelos de reação-difusão e prever padrões em tecidos.
 :::
 :::
 
@@ -487,7 +486,7 @@ Modelos derivados são usados para otimizar estimulação cerebral profunda em p
 Rede de interações proteicas + vias metabólicas desreguladas (ex.: via PI3K-AKT).
   * **Entrada → Dados ômicos**: Sequenciamento de tumor (genômica) + perfis de expressão gênica (transcriptômica).
   * **Saída**:
-    * Identificação de alvos terapêuticos (ex.: inibidores de AKT). Fonte: Thiele et al., 2013 (Nature Biotechnology).
+    * Identificação de candidatos a alvo terapêutico, como componentes da própria via PI3K-AKT (exemplo ilustrativo).
 
 # Middle-out
 
@@ -542,7 +541,7 @@ A disciplina passou por dois momentos distintos, impulsionados por avanços tecn
   * Causas:
     * Dominância do reducionismo: Foco da comunidade científica na Biologia Molecular (ex.: sequenciamento de DNA individual, PCR).
     * Limitações tecnológicas: Dificuldade em gerar/processar dados complexos (sem técnicas ômicas ou computação poderosa).
-    * Exemplo: Entre 1975 e 1995, o termo "Biologia de Sistemas" teve poucas citações (Kitano, 2002).
+    * Exemplo: Entre 1975 e 1995, o termo "Biologia de Sistemas" foi pouco usado na literatura.
 :::
 
 ::: {.column}
@@ -578,7 +577,7 @@ O número de artigos com "Biologia de Sistemas" no título aumentou 20× entre 2
 # Hiroaki Kitano: Pioneiro na Popularização da Biologia de Sistemas{.smaller}
 
 1. **Contexto da Popularização (2002)**
-  * Publicação Seminal: Kitano foi autor do artigo "Systems Biology: A Brief Overview" (_Science_, 2002), que definiu os pilares da disciplina: "A biologia de sistemas busca entender os sistemas vivos como redes dinâmicas de interações, integrando modelagem computacional e experimentos."
+  * Publicação Seminal: Kitano foi autor do artigo "Systems Biology: A Brief Overview" (_Science_, 2002), que apresentou os pilares da disciplina: entender os sistemas vivos como redes dinâmicas de interações, integrando modelagem computacional e experimentos.
   * **DOI**: [10.1126/science.1069492](https://doi.org/10.1126/science.1069492).
 * **Criação do Systems Biology Institute (SBI)**:
   * Instituto líder em pesquisas interdisciplinares (Tóquio, Japão), focado em modelagem de redes biológicas e inteligência artificial aplicada à biologia.
@@ -594,15 +593,15 @@ O número de artigos com "Biologia de Sistemas" no título aumentou 20× entre 2
   * **Nature Award for Mentoring in Science**  (2015) por promover colaborações entre biólogos e engenheiros.
 
 3. **Aplicação Prática**
-* Modelagem do Câncer: Kitano desenvolveu modelos de redes de sinalização em tumores, mostrando como falhas em vias como PI3K-AKT geram resistência a terapias (_Kitano, 2004, Cancer Research_).
+* Câncer como sistema robusto: redundâncias e retroalimentações nas redes de sinalização permitem ao tumor compensar a inibição de uma única via, ajudando a explicar a resistência a terapias de alvo único (_Kitano, 2004, Nature Reviews Cancer_).
 
 # Aplicações
 
 1. **Criação de Modelos Metabólicos**
 * Projeto _Yeast 8_: Modelo do metabolismo de _Saccharomyces cerevisiae_ que prevê como deleções genéticas afetam a produção de etanol.
-  * Aplicação: Otimização de cepas para biocombustíveis pela empresa Novozymes (Lu et al., 2019, _Nature Communications_).
+  * Aplicação: orientar a engenharia de cepas industriais (Lu et al., 2019, _Nature Communications_).
   * Ferramenta: _COBRA Toolbox_ para simulações (_Schellenberger et al., 2011_).
-* Modelos metabólicos reduziram em 70% o tempo para desenvolver linhagens produtoras de insulina humana em _E. coli_ (Burgard et al., 2003).
+* Algoritmos como o _OptKnock_ (Burgard; Pharkya; Maranas, 2003) indicam deleções gênicas que acoplam a produção de um composto ao crescimento; a estratégia ajudou a criar _E. coli_ produtora de 1,4-butanodiol (Yim et al., 2011, _Nature Chemical Biology_).
 
 # Aplicações
 
@@ -611,27 +610,23 @@ O número de artigos com "Biologia de Sistemas" no título aumentou 20× entre 2
   * Personalizada: Sequenciamento do tumor para identificar mutações em _BRCA1_.
   * Preditiva: Modelos de risco baseados em transcriptômica (ex.: assinatura de 70 genes,  _MammaPrint_).
   * Preventiva: Uso de inibidores de PARP em pacientes com predisposição genética.
-  * Participativa: Plataformas como **PatientsLikeMe** integram dados de pacientes para refinamento de terapias.
-  * Fonte: _Chen et al., 2021, Nature Reviews Drug Discovery_.
-* "A medicina P4 já reduz custos hospitalares em até 30% ao evitar terapias inefficazes (Hood & Flores, 2012)."
+  * Participativa: plataformas como **PatientsLikeMe**, em que pacientes compartilham dados; já usados para avaliar o lítio na ELA (_Wicks et al., 2011, Nature Biotechnology_).
+* O conceito de medicina P4 foi proposto por Leroy Hood como aplicação da Biologia de Sistemas à saúde (Hood & Flores, 2012).
 
 # Aplicações
 
 3. **Estudo do Câncer**
 * Projeto Cancer Cell Map Initiative (CCMI):
-  * Mapeou redes de interação proteica em tumores para identificar "nós críticos" (ex.: proteína _MYC_).
-  * Resultado: Inibidores de _MYC_ em testes clínicos para leucemia (Krogan et al., 2020, _Science_).
+  * Mapear as redes de interação gênica e proteica alteradas em tumores, para identificar módulos e "nós críticos" que expliquem como mutações diferentes levam ao mesmo fenótipo (Krogan et al., 2015, _Molecular Cell_).
 * Ferramenta: _Cytoscape_ para visualização de redes.
-* "Modelos de câncer de pâncreas preveem resistência a gemcitabina com 92% de acurácia (Rahman et al., 2022)."
 
 # Aplicações
 
 4. **Interações Hospedeiro-Patógeno**
 * COVID-19 e ACE2:
-  * Modelagem sistêmica revelou que a proteína TMPRSS2 facilita a entrada do SARS-CoV-2.
-  * Terapia: Inibidores de TMPRSS2 (ex.: camostat) reduziram infecções _in vitro_ (Hoffmann et al., 2020, _Cell_).
-* Ferramenta: _PerturbNet_ para simular interações vírus-célula (_Bojkova et al., 2021_).
-* "Em 2009, modelos de gripe H1N1 levaram 6 meses para identificar alvos; em 2020, o SARS-CoV-2 foi mapeado em 3 semanas."
+  * Experimentos mostraram que o SARS-CoV-2 usa ACE2 e a protease TMPRSS2 para entrar na célula.
+  * Terapia: o inibidor de TMPRSS2 camostat bloqueou a infecção _in vitro_ (Hoffmann et al., 2020, _Cell_).
+* Mapa de interações vírus-hospedeiro: cerca de 330 interações entre proteínas virais e humanas e dezenas de fármacos candidatos a reposicionamento (_Gordon et al., 2020, Nature_).
 
 
 
@@ -655,13 +650,27 @@ O número de artigos com "Biologia de Sistemas" no título aumentou 20× entre 2
 
 9. HOOD, L.; FLORES, M. A personal view on systems medicine. Nature Reviews Genetics, v. 13, n. 9, p. 647-650, 2012. DOI:10.1038/nrg3368. (Conceito de Medicina P4)
 
-10. KROGAN, N. J. et al. The Cancer Cell Map Initiative. Science, v. 369, n. 6509, eaba4902, 2020. DOI:10.1126/science.aba4902.
+10. KROGAN, N. J. et al. The Cancer Cell Map Initiative: defining the hallmark networks of cancer. Molecular Cell, v. 58, n. 4, p. 690-698, 2015. DOI:10.1016/j.molcel.2015.05.008.
 
 11. HOFFMANN, M. et al. SARS-CoV-2 cell entry depends on ACE2 and TMPRSS2. Cell, v. 181, n. 2, p. 271-280, 2020. DOI:10.1016/j.cell.2020.02.052.
 
 12. HODGKIN, A. L.; HUXLEY, A. F. A quantitative description of membrane current and its application to conduction and excitation in nerve. The Journal of Physiology, v. 117, n. 4, p. 500-544, 1952. DOI:10.1113/jphysiol.1952.sp004764. (Modelo pioneiro)
 
 13. TURING, A. M. The chemical basis of morphogenesis. Philosophical Transactions of the Royal Society B, v. 237, n. 641, p. 37-72, 1952. DOI:10.1098/rstb.1952.0012. (Padrões de Turing)
+
+14. GORDON, D. E. et al. A SARS-CoV-2 protein interaction map reveals targets for drug repurposing. Nature, v. 583, p. 459-468, 2020. DOI:10.1038/s41586-020-2286-9.
+
+15. KITANO, H. Cancer as a robust system: implications for anticancer therapy. Nature Reviews Cancer, v. 4, p. 227-235, 2004. DOI:10.1038/nrc1300.
+
+16. TYSON, J. J.; CHEN, K. C.; NOVÁK, B. Sniffers, buzzers, toggles and blinkers: dynamics of regulatory and signaling pathways in the cell. Current Opinion in Cell Biology, v. 15, n. 2, p. 221-231, 2003. DOI:10.1016/S0955-0674(03)00017-6.
+
+17. HAMM, L. L.; NAKHOUL, N.; HERING-SMITH, K. S. Acid-base homeostasis. Clinical Journal of the American Society of Nephrology, v. 10, n. 12, p. 2232-2242, 2015. DOI:10.2215/CJN.07400715.
+
+18. KARIG, D. et al. Stochastic Turing patterns in a synthetic bacterial population. PNAS, v. 115, n. 26, p. 6572-6577, 2018. DOI:10.1073/pnas.1720770115.
+
+19. YIM, H. et al. Metabolic engineering of Escherichia coli for direct production of 1,4-butanediol. Nature Chemical Biology, v. 7, p. 445-452, 2011. DOI:10.1038/nchembio.580.
+
+20. WICKS, P. et al. Accelerated clinical discovery using self-reported patient data collected online and a patient-matching algorithm. Nature Biotechnology, v. 29, p. 411-414, 2011.
 
 <!-- Isso deu certo. -->
 <!-- 

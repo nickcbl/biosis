@@ -1,7 +1,7 @@
 ---
 title: "Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

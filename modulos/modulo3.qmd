@@ -1,7 +1,7 @@
 ---
 title: "03 — Redes Biológicas"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:
@@ -41,9 +41,9 @@ Onde:
 
 # O que são redes biológicas?
 
-**Exemplo introdutório — rede de predação:** carnaúba por inseto, ilustrando como até uma relação ecológica simples (predador–presa) pode ser representada como uma rede.
+**Exemplo introdutório — rede de herbivoria:** insetos que se alimentam da carnaúba (*Copernicia prunifera*). Até uma relação ecológica simples (consumidor–recurso) pode ser representada como uma rede: cada espécie é um nó, e cada aresta direcionada indica "é consumida por".
 
-![Rede de predação: carnaúba por inseto](img/03-Redes-Biologicas_1.png){.r-stretch fig-align="center"}
+![Rede de herbivoria: a carnaúba (*Copernicia prunifera*, centro) e cinco espécies de insetos que se alimentam dela](img/03-Redes-Biologicas_1.png){.r-stretch fig-align="center"}
 
 **Formalmente**, redes biológicas são redes em que os elementos são **dados biológicos**. São abstrações computacionais/matemáticas baseadas em dados experimentais.
 
@@ -51,9 +51,7 @@ Onde:
 
 Dependendo do tipo de dado e das relações, podemos ter diferentes tipos de redes biológicas.
 
-![](img/03-Redes-Biologicas_2.png){.r-stretch fig-align="center"}
-
-(Jeong et al., *Nature*, 2001; Rual et al., *Nature*, 2005).
+![Exemplos de redes de interação proteína-proteína: à esquerda, a rede de levedura (Jeong et al., *Nature*, 2001); à direita, um mapa em larga escala das interações humanas (Rual et al., *Nature*, 2005).](img/03-Redes-Biologicas_2.png){.r-stretch fig-align="center"}
 
 ## Exemplos de redes biológicas
 

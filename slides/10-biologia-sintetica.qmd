@@ -30,7 +30,7 @@ Isso torna a biologia  projetável . Tornaria o processo de engenharia de um sis
 
 ::: {.callout}
 # Exemplo
-A produção de insulina humana em bactérias E. coli foi um dos primeiros e mais bem-sucedidos exemplos de Biologia Sintética.
+Precursora: a produção de insulina humana em *E. coli* (anos 1970–80) foi um marco da engenharia genética com DNA recombinante. Os marcos fundadores da Biologia Sintética vieram em 2000, com os primeiros circuitos gênicos projetados: o interruptor biestável (*toggle switch*; Gardner; Cantor; Collins, 2000) e o oscilador repressilador (Elowitz; Leibler, 2000).
 :::
 
 # A biologia é difícil de engenheirar

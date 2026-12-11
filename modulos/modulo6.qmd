@@ -1,7 +1,7 @@
 ---
 title: "06 — Integração de Dados"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

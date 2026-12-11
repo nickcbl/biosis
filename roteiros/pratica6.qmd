@@ -1,7 +1,7 @@
 ---
 title: "Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:

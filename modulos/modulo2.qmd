@@ -1,7 +1,7 @@
 ---
 title: "02 — Grafos"
 author: "Nicholas Barroso"
-date: today
+date-modified: last-modified
 lang: pt-BR
 format:
   html:
@@ -28,7 +28,7 @@ editor: source
 
 <center>**Primeiramente, não confundir GRAFO com GRÁFICO.**</center>
 
-## Pontes de Kaliningrado
+## Pontes de Königsberg
 
 **É possível andar pela cidade atravessando cada ponte exatamente uma vez?**
 
@@ -38,7 +38,7 @@ O problema das Sete Pontes de Königsberg (atual Kaliningrado) é o quebra-cabe�
 
 ## Leonhard Euler
 
-Matemático e físico suíço. Tentou responder à questão sobre as pontes de Kaliningrado e, para tanto, desenvolveu a **Teoria dos Grafos**.
+Matemático e físico suíço. Tentou responder à questão sobre as pontes de Königsberg (atual Kaliningrado) e, para tanto, desenvolveu a **Teoria dos Grafos**.
 
 ![Leonhard Euler](img/02-img4.png){style="display:block; margin-left:auto; margin-right:auto; border-radius:2px; padding:15px; background:white; box-shadow:0 4px 8px rgba(0,0,0,0.2); border:1px solid #ddd; width:250px;"}
 
@@ -66,7 +66,7 @@ graph G {
 }
 ```
 
-## Pontes de Kaliningrado: Resolução
+## Pontes de Königsberg: Resolução
 
 ![](img/02-img5.png){width=90% style="border: 3px solid black; border-radius: 8px;"}
 
