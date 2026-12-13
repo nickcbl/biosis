@@ -405,6 +405,113 @@ O modelo é baseado em dois princípios simples que imitam o crescimento de rede
 - Uns poucos nós (os hubs) têm um número extraordinariamente alto de conexões.
 - Não há um número *típico* de conexões — a rede é **livre de escala**.
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 4"}
+
+::: {.questao tipo="vf" resposta="V"}
+Segundo George Box, "essencialmente, todos os modelos estão errados, mas alguns podem ser úteis": um modelo é sempre uma aproximação, e sua utilidade depende da pergunta que ele foi construído para responder.
+
+::: {.explicacao}
+Verdadeiro. A modelagem é subjetiva e seletiva; um modelo representa só os aspectos relevantes para o seu propósito.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Classifique cada quantidade de um modelo de cinética enzimática:
+
+- A constante de Avogadro: [ ]{.menu opcoes="*constante|parâmetro|variável"}
+- O V~max~ de uma enzima purificada sob condições definidas: [ ]{.menu opcoes="constante|*parâmetro|variável"}
+- A concentração de glicose na célula ao longo do tempo: [ ]{.menu opcoes="constante|parâmetro|*variável"}
+
+::: {.explicacao}
+Constantes são universais; parâmetros são fixos dentro de um modelo/contexto, mas mudam entre situações; variáveis mudam ao longo do tempo dentro do modelo.
+:::
+:::
+
+::: {.questao}
+Um modelo representa genes como "LIGADO" (1) ou "DESLIGADO" (0) e atualiza seus estados em passos de tempo. Esse modelo é:
+
+- [x] discreto.
+- [ ] contínuo, baseado em EDOs.
+- [ ] contínuo, baseado em EDPs.
+- [ ] estrutural, sem nenhuma dinâmica.
+
+::: {.explicacao}
+Redes booleanas são modelos **discretos**: tempo e estados assumem valores em conjuntos enumeráveis.
+:::
+:::
+
+::: {.questao}
+No **estado estacionário** de uma via metabólica:
+
+- [ ] todas as reações param de ocorrer.
+- [x] as concentrações ficam constantes porque as taxas de produção e consumo se igualam.
+- [ ] o sistema atinge o equilíbrio termodinâmico.
+- [ ] as concentrações oscilam com período regular.
+
+::: {.dica}
+Lembre que o estado estacionário é um **equilíbrio dinâmico**.
+:::
+
+::: {.explicacao}
+No estado estacionário, d[X]/dt = 0, mas os fluxos continuam ocorrendo. Isso é diferente do equilíbrio termodinâmico.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Uma rede Erdös-Rényi não-direcionada, sem laços e sem arestas múltiplas, com **10 vértices** pode ter no máximo [ ]{.lacuna resposta="45" tamanho="5"} arestas.
+
+::: {.dica}
+E~max~ = N~v~ × (N~v~ − 1) / 2.
+:::
+
+::: {.explicacao}
+10 × 9 / 2 = 45.
+:::
+:::
+
+::: {.questao}
+Quais propriedades as redes **Erdös-Rényi** e as redes biológicas reais **compartilham**? (Marque todas as corretas.)
+
+- [x] Efeito de mundo pequeno.
+- [ ] Distribuição de graus heterogênea, com *hubs*.
+- [ ] Alta modularidade.
+- [ ] Propriedade livre de escala.
+
+::: {.explicacao}
+A única propriedade em comum é o mundo pequeno. Redes ER têm distribuição de graus homogênea (Poisson), sem modularidade e sem a propriedade livre de escala.
+:::
+:::
+
+::: {.questao tipo="ordenar"}
+Ordene os modelos de rede na **ordem histórica** em que foram propostos, do mais antigo ao mais recente:
+
+1. Erdös-Rényi (rede aleatória)
+2. Watts-Strogatz (mundo pequeno com agrupamento)
+3. Barabási-Albert (crescimento e ligação preferencial)
+
+::: {.explicacao}
+ER (1959–1960), WS (1998) e BA (1999). Cada modelo resolveu uma limitação do anterior: WS adicionou o agrupamento local, e BA explicou os *hubs*.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Explique os dois princípios do modelo **Barabási-Albert** e por que eles geram redes livres de escala. Dê um exemplo de como esses princípios se aplicam à evolução de uma rede de interação proteína-proteína.
+
+::: {.gabarito}
+**Resposta esperada:** (1) **crescimento**: a rede começa pequena e novos nós são adicionados ao longo do tempo; (2) **ligação preferencial**: novos nós se ligam preferencialmente a nós que já têm grau alto ("os ricos ficam mais ricos"). Juntos, esses princípios produzem uma distribuição de graus em lei de potência: muitos nós com poucas conexões e poucos *hubs* muito conectados, sem um grau típico. Exemplo: novas proteínas surgem ao longo da evolução (por exemplo, por duplicação gênica), e proteínas que já são *hubs* têm mais chance de ser recrutadas para novas interações.
+
+**Critérios:** (1) explica o crescimento; (2) explica a ligação preferencial; (3) relaciona os dois princípios à lei de potência e aos *hubs*; (4) dá um exemplo biológico pertinente.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

@@ -32,6 +32,9 @@ $headings-font-family:   "Source Serif 4", Georgia, "Times New Roman", serif;
 $font-family-monospace:  "JetBrains Mono", "SFMono-Regular", monospace;
 
 $h1-font-size: 2.4rem;
+$h2-font-size: 1.7rem;
+$h3-font-size: 1.3rem;
+$h4-font-size: 1.1rem;
 $headings-font-weight: 700;
 $border-radius: 10px;
 $headings-color: $ink;
@@ -167,7 +170,7 @@ footer.footer { border-top: 1.5px solid $border-soft; background: $navy-1; }
   color: $slate;
 }
 .hero-lede { color: $ink; font-size: 1.1rem; max-width: 46ch; margin: 1rem 0 1.5rem; }
-.hero-meta { color: $muted; font-size: .85rem; margin-bottom: 1.5rem; }
+.hero-meta { color: $muted; font-size: .85rem; margin: 1.5rem 0 0; }
 
 .hero-art {
     border-radius: 16px;
@@ -232,4 +235,374 @@ footer.footer { border-top: 1.5px solid $border-soft; background: $navy-1; }
   .modules-grid, .res-grid { grid-template-columns: 1fr; }
   .stats-bar { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
   .stats-bar div:nth-child(3) { border-left: none; }
+}
+
+/* =====================================================================
+   LAYOUT DAS PÁGINAS DE CONTEÚDO (revisão 12/2026)
+   - largura de leitura confortável (~80 caracteres por linha)
+   - menu lateral recolhível (botão + atalho "[" — ver _includes/layout.html)
+   - menu, sumário "Nesta página", títulos, tabelas e navegação mais legíveis
+   ===================================================================== */
+
+// Largura do menu lateral: registrada como <length> para a transição ser suave
+@property --biosis-menu {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 272px;
+}
+
+$menu-largura: 272px;
+$texto-largura: 50rem;   // ~ 800px de texto: linhas de 75–90 caracteres
+$toc-largura: 230px;
+
+@media (min-width: 992px) {
+  body.docked { --biosis-menu: #{$menu-largura}; }
+  html.sb-recolhido body.docked { --biosis-menu: 0px; }
+  html.sb-animado body.docked { transition: --biosis-menu .25s ease; }
+
+  // Grade própria: [menu] [respiro] [texto] [respiro] [sumário] [respiro]
+  body.docked #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] var(--biosis-menu)
+      [screen-start-inset page-start] minmax(1.5rem, 1fr)
+      [page-start-inset body-start-outset body-start body-content-start] minmax(0, $texto-largura)
+      [body-content-end body-end] 3rem
+      [body-end-outset page-end-inset] $toc-largura
+      [page-end] minmax(1.5rem, 1fr)
+      [screen-end-inset] 0
+      [screen-end];
+  }
+  // Páginas sem sumário lateral: o texto ocupa o espaço do sumário
+  body.docked.fullcontent #quarto-content.page-columns {
+    grid-template-columns:
+      [screen-start] var(--biosis-menu)
+      [screen-start-inset page-start] minmax(1.5rem, 1fr)
+      [page-start-inset body-start-outset body-start body-content-start] minmax(0, calc(#{$texto-largura} + 8rem))
+      [body-content-end body-end body-end-outset page-end-inset page-end] minmax(1.5rem, 1fr)
+      [screen-end-inset] 0
+      [screen-end];
+  }
+
+  body.docked #quarto-sidebar {
+    grid-column: screen-start / screen-start-inset;
+    min-width: 0;
+    overflow-x: hidden;
+  }
+  html.sb-recolhido body.docked #quarto-sidebar {
+    visibility: hidden;
+    border-right-color: transparent;
+  }
+  html.sb-animado body.docked #quarto-sidebar { transition: visibility .25s; }
+}
+
+// ---- Botões de recolher / mostrar o menu ----
+.sb-toggle {
+  display: none;
+  align-items: center;
+  gap: .5rem;
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: $muted;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color .15s, background .15s, border-color .15s;
+  &:hover, &:focus-visible { color: $terra; background: $paper; border-color: $border-soft; }
+  &:focus-visible { outline: 2px solid $terra; outline-offset: 2px; }
+}
+@media (min-width: 992px) {
+  .sb-toggle-fechar {
+    display: flex;
+    margin: .9rem .75rem .25rem auto;
+    padding: .35rem .6rem;
+  }
+  .sb-toggle-abrir {
+    position: fixed;
+    left: .75rem;
+    top: 5.25rem;
+    z-index: 1030;
+    padding: .5rem .7rem;
+    background: $navy-1;
+    border-color: $border-soft;
+    box-shadow: 0 4px 14px rgba(32, 32, 30, .08);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-8px);
+    transition: opacity .2s, transform .2s, color .15s, border-color .15s;
+  }
+  html.sb-recolhido .sb-toggle-abrir {
+    display: flex;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+  html.sb-recolhido.sb-animado .sb-toggle-abrir { transition-delay: .1s; }
+}
+
+// ---- Menu lateral ----
+.sidebar.sidebar-navigation {
+  background: $navy-1;
+  border-right: 1.5px solid $border-soft;
+  scrollbar-width: thin;
+  scrollbar-color: $border-soft transparent;
+}
+#quarto-sidebar .sidebar-menu-container { padding: 0 .75rem 2rem; }
+
+// Títulos das seções (Módulos, Slides, Roteiros...)
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container .sidebar-item-toggle,
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container > a {
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: $slate-dark;
+  padding: .55rem .5rem;
+  border-radius: 6px;
+}
+#quarto-sidebar .sidebar-item-section > .sidebar-item-container:hover .sidebar-item-toggle { background: $paper; }
+#quarto-sidebar .sidebar-item-section + .sidebar-item-section {
+  border-top: 1px solid $navy-2;
+  margin-top: .35rem;
+  padding-top: .35rem;
+}
+
+// Itens
+#quarto-sidebar .sidebar-section .sidebar-link {
+  display: block;
+  font-size: .87rem;
+  line-height: 1.35;
+  color: $muted;
+  padding: .32rem .6rem;
+  margin: 1px 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: background .12s, color .12s, border-color .12s;
+}
+#quarto-sidebar .sidebar-section .sidebar-link:hover {
+  color: $ink;
+  background: $paper;
+}
+#quarto-sidebar .sidebar-section .sidebar-link.active {
+  color: $terra;
+  font-weight: 600;
+  background: rgba(189, 114, 67, 0.08);
+  border-left-color: $terra;
+}
+
+// ---- Sumário "Nesta página" ----
+#quarto-margin-sidebar {
+  background: transparent;
+  border: 0;
+  padding-top: 1.5rem;
+  scrollbar-width: thin;
+}
+#TOC #toc-title, #quarto-margin-sidebar #toc-title {
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: $muted;
+  margin-bottom: .6rem;
+}
+#TOC .nav-link {
+  font-size: .8rem;
+  line-height: 1.35;
+  color: $muted;
+  padding-top: .22rem;
+  padding-bottom: .22rem;
+}
+#TOC .nav-link:hover { color: $ink; }
+#TOC .nav-link.active { color: $terra; font-weight: 600; }
+#TOC .toc-section-number { color: $border-soft; font-family: $font-family-monospace; font-size: .72rem; margin-right: .2rem; }
+#TOC .nav-link.active .toc-section-number { color: $terra; }
+
+// ---- Cabeçalho da página ----
+.quarto-title-breadcrumbs .breadcrumb {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  margin-bottom: .75rem;
+  font-family: $font-family-monospace;
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.quarto-title-breadcrumbs .breadcrumb-item a { color: $slate; text-decoration: none; }
+.quarto-title-breadcrumbs .breadcrumb-item a:hover { color: $terra; }
+
+body.docked #title-block-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 2rem;
+  border-bottom: 1.5px solid $border-soft;
+}
+#title-block-header h1.title {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: -.01em;
+  color: $slate-dark;
+}
+.quarto-title-meta-heading {
+  font-family: $font-family-monospace;
+  font-size: .65rem !important;
+  letter-spacing: .1em;
+  color: $muted;
+}
+.quarto-title-meta { margin-top: 1rem; }
+
+// ---- Tipografia do corpo ----
+main.content {
+  font-size: 1.04rem;
+
+  h2 {
+    margin-top: 3rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid $border-soft;
+    color: $slate-dark;
+  }
+  h3 { margin-top: 2rem; color: $slate-dark; }
+  h4 { margin-top: 1.5rem; color: $slate; }
+  .header-section-number {
+    color: $terra;
+    font-family: $font-family-monospace;
+    font-size: .7em;
+    font-weight: 600;
+    margin-right: .35rem;
+    vertical-align: .12em;
+  }
+  li + li { margin-top: .25rem; }
+  a:not(.btn):not(.nav-link):not(.stretched-link) {
+    text-decoration-thickness: 1px;
+    text-underline-offset: .18em;
+  }
+  img { border-radius: 6px; }
+  figure figcaption, .figure-caption {
+    color: $muted;
+    font-size: .88rem;
+    text-align: center;
+    margin-top: .5rem;
+  }
+  blockquote {
+    border-left: 3px solid $slate;
+    background: rgba(83, 107, 125, 0.06);
+    padding: .75rem 1.1rem;
+    border-radius: 0 8px 8px 0;
+    color: $slate-dark;
+    font-size: 1rem;
+  }
+  hr { border-color: $border-soft; opacity: 1; margin: 2.5rem 0; }
+}
+
+// Tabelas
+main.content table {
+  font-size: .92rem;
+  background: $navy-1;
+  border: 1px solid $border-soft;
+  border-radius: 8px;
+  overflow: hidden;
+  thead th {
+    background: $navy-2;
+    color: $slate-dark;
+    font-weight: 600;
+    border-bottom: 1.5px solid $border-soft;
+  }
+  td, th { padding: .55rem .8rem; }
+  tbody tr:nth-child(even) { background: rgba(234, 232, 222, .35); }
+}
+
+// Blocos de código
+div.sourceCode, pre.sourceCode {
+  border: 1px solid $border-soft;
+  border-radius: 8px;
+}
+
+// Callouts
+.callout {
+  border-radius: 10px;
+  box-shadow: none;
+  background: $navy-1;
+}
+
+// ---- Navegação anterior / próximo ----
+.page-navigation {
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid $border-soft;
+}
+.page-navigation .nav-page {
+  flex: 1 1 0;
+  max-width: 50%;
+}
+.page-navigation .nav-page a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .85rem 1rem;
+  background: $navy-1;
+  border: 1.5px solid $border-soft;
+  border-radius: 10px;
+  color: $ink;
+  text-decoration: none;
+  transition: border-color .15s, transform .15s;
+  &:hover { border-color: $terra; color: $terra; transform: translateY(-1px); }
+}
+.page-navigation .nav-page-next a { justify-content: flex-end; text-align: right; }
+
+// ---- Navbar ----
+.navbar .nav-link {
+  font-size: .82rem;
+  font-weight: 500;
+  letter-spacing: .04em;
+  position: relative;
+}
+@media (min-width: 992px) {
+  .navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: .5rem; right: .5rem; bottom: .1rem;
+    height: 2px;
+    border-radius: 2px;
+    background: $terra;
+  }
+}
+
+// ---- Barra de progresso de leitura ----
+.leitura-progresso {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background: $terra;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  z-index: 1040;
+  pointer-events: none;
+}
+
+// ---- Voltar ao topo ----
+#quarto-back-to-top {
+  background: $navy-1;
+  border: 1px solid $border-soft;
+  color: $slate-dark;
+  box-shadow: 0 4px 14px rgba(32, 32, 30, .08);
+}
+
+// ---- Telas pequenas ----
+@media (max-width: 991.98px) {
+  main.content { font-size: 1rem; }
+  main.content h2 { margin-top: 2.25rem; }
+  .page-navigation .nav-page { max-width: none; }
+  .quarto-secondary-nav .quarto-page-breadcrumbs .breadcrumb { font-size: .72rem; }
+}
+
+// ---- Impressão ----
+@media print {
+  .sb-toggle, .leitura-progresso, #quarto-sidebar, #quarto-margin-sidebar, .page-navigation, #quarto-back-to-top { display: none !important; }
+  body::before { display: none; }
 }

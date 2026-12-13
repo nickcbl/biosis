@@ -7,10 +7,14 @@ description: "Material da disciplina CI0932 – Biologia de Sistemas (UFC): mód
 ::: {.hero-section}
 <!-- Coluna 1: Texto -->
 <div>
-  <p class="hero-eyebrow">CI0932 <br> Departamento de Bioquímica e Biologia Molecular · Centro de Ciências · UFC</p>
+  <p class="hero-eyebrow">CI0932 · UFC</p>
   <h1> [Biologia de Sistemas]{.hero-hl} </h1>
-  <!-- <p class="hero-lede">Histórico, grafos, redes e modelos.</p> -->
-  <p class="hero-meta">Prof. Nicholas Barroso</p>
+  <p class="hero-lede">Do histórico e dos conceitos aos grafos, redes biológicas e modelos: módulos de leitura, slides, roteiros práticos e listas de exercícios em um só lugar.</p>
+  <div class="cta-row">
+  <a class="btn btn-teal" href="modulos/modulo1.qmd">Começar pelo Módulo 1</a>
+  <a class="btn btn-outline" href="modulos/modulos.qmd">Ver todos os módulos</a>
+  </div>
+  <p class="hero-meta">Prof. Nicholas Barroso · Departamento de Bioquímica e Biologia Molecular · Centro de Ciências</p>
 </div>
 
 <!-- Coluna 2: Imagem -->

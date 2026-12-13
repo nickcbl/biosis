@@ -354,6 +354,98 @@ Técnica computacional que extrai automaticamente informações e descobre padr�
 - **Interações**: revelar interações entre proteínas (PPIs), genes ou outras biomoléculas descritas no texto.
 - **Regulação**: identificar quem regula quem (ex.: qual fator de transcrição regula qual gene).
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 5"}
+
+::: {.questao tipo="ordenar"}
+Coloque na ordem correta as etapas para obter genes a partir do DNA:
+
+1. Sequenciamento
+2. Montagem
+3. Predição gênica
+4. Anotação funcional
+
+::: {.explicacao}
+Primeiro se obtém a sequência, depois ela é montada, as regiões codificantes são previstas e, por fim, as funções dos genes são designadas.
+:::
+:::
+
+::: {.questao}
+Qual vantagem do **RNA-Seq** sobre o microarranjo é mais importante para descobrir **novos componentes** de uma rede?
+
+- [ ] Maior reprodutibilidade técnica entre plataformas.
+- [x] Não depende de sondas nem de conhecimento prévio do genoma, detectando transcritos e isoformas novos.
+- [ ] Bioinformática mais simples.
+- [ ] Custo menor por amostra.
+
+::: {.explicacao}
+O microarranjo só mede o que foi projetado nas sondas. O RNA-Seq sequencia diretamente e pode revelar transcritos desconhecidos.
+:::
+:::
+
+::: {.questao tipo="completar"}
+No duplo-híbrido de levedura (Y2H), a proteína X é fundida ao domínio de [ ]{.menu opcoes="*ligação ao DNA (BD)|ativação (AD)"} e funciona como **isca**; a proteína Y é fundida ao domínio de [ ]{.menu opcoes="ligação ao DNA (BD)|*ativação (AD)"} e funciona como **presa**. Se X e Y interagem, um gene [ ]{.lacuna resposta="repórter|reporter"} é transcrito.
+
+::: {.explicacao}
+A interação aproxima BD e AD, reconstituindo um fator de transcrição funcional que ativa o gene repórter (por exemplo, crescimento sem histidina ou colônia azul por β-galactosidase).
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+Na co-imunoprecipitação, se ao usar a proteína B como isca você captura a proteína A, e vice-versa, a interação entre A e B fica mais bem sustentada.
+
+::: {.explicacao}
+Verdadeiro. Essa é a validação por "rodada reversa", que reduz o risco de falsos positivos.
+:::
+:::
+
+::: {.questao}
+Para que dois pares de proteínas (A–B em uma espécie e A'–B' em outra) sejam considerados **interólogos**, é preciso que: (Marque todas as corretas.)
+
+- [x] A seja homóloga a A'.
+- [x] B seja homóloga a B'.
+- [x] A interação física seja conservada nas duas espécies.
+- [ ] As quatro proteínas tenham exatamente a mesma sequência.
+
+::: {.explicacao}
+Basta homologia par a par e conservação da interação; não é preciso identidade de sequência.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Associe cada necessidade ao banco de dados mais adequado:
+
+- Interações proteína-proteína conhecidas **e preditas**, físicas e funcionais: [ ]{.menu opcoes="TRANSFAC|*STRING|MetaCyc|Gene Ontology"}
+- Fatores de transcrição e seus sítios de ligação: [ ]{.menu opcoes="*TRANSFAC|STRING|Reactome|BioGRID"}
+- Vias metabólicas elucidadas experimentalmente, de vários organismos: [ ]{.menu opcoes="IntAct|STRING|*MetaCyc|TRANSFAC"}
+- Vocabulário padronizado sobre funções de genes: [ ]{.menu opcoes="KEGG|BioGRID|*Gene Ontology|Pathguide"}
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+O KEGG e o TRANSFAC são bancos de dados de acesso totalmente livre.
+
+::: {.explicacao}
+Falso. Segundo o material do módulo, ambos têm acesso pago. Reactome, IntAct e BioGRID são de acesso aberto.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Você quer montar a rede de interação proteína-proteína de uma bactéria pouco estudada, de interesse biotecnológico. Descreva uma estratégia que combine **dados experimentais**, **bancos de dados** e **predição computacional**, e cite uma limitação de cada fonte.
+
+::: {.gabarito}
+**Resposta esperada:** (1) dados experimentais, como Y2H (interações binárias) ou AP-MS/Co-IP (complexos); limitações: falsos positivos/negativos, epítopo oculto, visão parcial dos complexos e custo. (2) bancos de dados como STRING, IntAct ou BioGRID; limitação: pouca informação para organismos pouco estudados e mistura de interações físicas e funcionais. (3) predição por **interólogos** a partir de espécies próximas e bem estudadas (ou por coevolução/mineração de texto); limitação: depende da homologia e pode transferir interações que não ocorrem no novo organismo, exigindo validação.
+
+**Critérios:** cita as três fontes de forma coerente e uma limitação pertinente para cada.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

@@ -1,0 +1,323 @@
+---
+title: "Quiz: exemplo de todas as possibilidades"
+lang: pt-BR
+format:
+  html:
+    toc: true
+---
+
+Esta página mostra **tudo o que a extensão `quiz` do site faz**. Cada exemplo aparece funcionando e, logo abaixo, o código que o gerou. As questões usam conteúdo da disciplina, mas servem só de demonstração.
+
+O placar no topo do bloco acompanha a página inteira: ele mostra o **total** de questões, quantas foram **respondidas**, quantas estão **certas** e quantas estão **erradas**. O progresso fica salvo no navegador. **Refazer questões** zera tudo, e **Tentar de novo** zera só uma questão.
+
+::: {.quiz titulo="Demonstração do quiz"}
+
+# Múltipla escolha
+
+## Uma alternativa correta
+
+Marque a correta com `[x]` e as erradas com `[ ]`. As letras a), b), c)… são colocadas automaticamente.
+
+::: {.questao}
+O que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente isolado.
+- [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É a soma linear das atividades de cada componente.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::
+
+```` markdown
+::: {.questao}
+O que caracteriza uma **propriedade emergente**?
+
+- [ ] É uma propriedade de um único componente isolado.
+- [x] Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.
+- [ ] É a soma linear das atividades de cada componente.
+
+::: {.explicacao}
+Propriedades emergentes surgem **das interações** entre os componentes (Kitano, 2002).
+:::
+:::
+````
+
+## Várias alternativas corretas
+
+Com mais de um `[x]`, a questão vira "marque todas as corretas" e só conta como certa se o aluno marcar exatamente as corretas.
+
+::: {.questao}
+Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] *CellDesigner*
+- [x] *SBML*
+- [ ] Teoria Geral dos Sistemas
+- [ ] Modelo de reação-difusão
+
+::: {.explicacao}
+A Teoria Geral dos Sistemas é de Bertalanffy; a reação-difusão, de Turing.
+:::
+:::
+
+```` markdown
+::: {.questao}
+Quais contribuições estão associadas a Hiroaki Kitano?
+
+- [x] *CellDesigner*
+- [x] *SBML*
+- [ ] Teoria Geral dos Sistemas
+- [ ] Modelo de reação-difusão
+:::
+````
+
+As alternativas podem ser embaralhadas a cada visita com `embaralhar="true"` no bloco: `::: {.quiz embaralhar="true"}`.
+
+# Verdadeiro ou falso
+
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+
+::: {.explicacao}
+Falso. A diferença está no foco na **dinâmica e na interação** entre os componentes.
+:::
+:::
+
+```` markdown
+::: {.questao tipo="vf" resposta="F"}
+A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores.
+:::
+````
+
+# Completar
+
+## Lacunas de texto e número
+
+Cada `[ ]{.lacuna resposta="..."}` vira um campo de texto. A correção ignora maiúsculas, acentos e espaços extras. Respostas alternativas são separadas por `|`. Números aceitam vírgula ou ponto e podem ter `tolerancia`. Aperte **Enter** para responder.
+
+::: {.questao tipo="completar"}
+A glicólise tem [ ]{.lacuna resposta="10|dez" tamanho="5"} reações e converte glicose em [ ]{.lacuna resposta="piruvato|ácido pirúvico"}. O pH do citosol é cerca de [ ]{.lacuna resposta="7,2" tolerancia="0,2" tamanho="5"}.
+
+::: {.explicacao}
+São 10 reações, que levam a glicose até piruvato. Qualquer pH entre 7,0 e 7,4 foi aceito por causa da tolerância.
+:::
+:::
+
+```` markdown
+::: {.questao tipo="completar"}
+A glicólise tem [ ]{.lacuna resposta="10|dez" tamanho="5"} reações e converte
+glicose em [ ]{.lacuna resposta="piruvato|ácido pirúvico"}. O pH do citosol é
+cerca de [ ]{.lacuna resposta="7,2" tolerancia="0,2" tamanho="5"}.
+:::
+````
+
+Para exigir a grafia exata (maiúsculas e acentos), use `exato="true"` na lacuna.
+
+## Menu suspenso no meio do texto
+
+Em `[ ]{.menu opcoes="..."}`, as opções são separadas por `|`, e a correta leva `*` na frente. Lacunas e menus podem ser misturados na mesma questão.
+
+::: {.questao tipo="completar"}
+A glicólise ocorre no [ ]{.menu opcoes="núcleo|*citosol|mitocôndria"}, e o ciclo de Krebs, na [ ]{.menu opcoes="membrana plasmática|*matriz mitocondrial|lúmen do retículo"} de eucariotos.
+:::
+
+```` markdown
+::: {.questao tipo="completar"}
+A glicólise ocorre no [ ]{.menu opcoes="núcleo|*citosol|mitocôndria"}, e o ciclo
+de Krebs, na [ ]{.menu opcoes="membrana plasmática|*matriz mitocondrial|lúmen do retículo"}
+de eucariotos.
+:::
+````
+
+## Forma curta: um campo abaixo do enunciado
+
+::: {.questao tipo="lacuna" resposta="Euler|Leonhard Euler"}
+Quem resolveu o problema das pontes de Königsberg, dando origem à Teoria dos Grafos?
+:::
+
+```` markdown
+::: {.questao tipo="lacuna" resposta="Euler|Leonhard Euler"}
+Quem resolveu o problema das pontes de Königsberg?
+:::
+````
+
+# Ordenar
+
+Escreva os itens **na ordem correta**. O site embaralha para o aluno, que reordena arrastando com o mouse ou com as setas ▲▼ (funciona no celular e pelo teclado). Depois de responder, cada item fora do lugar mostra sua posição correta.
+
+::: {.questao tipo="ordenar"}
+Coloque as etapas do ciclo de trabalho da Biologia de Sistemas na ordem correta.
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo ou teoria
+
+::: {.explicacao}
+A teoria é formalizada em um modelo, as previsões são testadas e os resultados refinam o modelo, reiniciando o ciclo.
+:::
+:::
+
+```` markdown
+::: {.questao tipo="ordenar"}
+Coloque as etapas do ciclo de trabalho da Biologia de Sistemas na ordem correta.
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo ou teoria
+:::
+````
+
+# Dicas e explicação
+
+Qualquer questão pode ter um ou mais blocos `.dica`. Com várias dicas, o botão mostra uma de cada vez ("Ver dica (1 de 2)"). O bloco `.explicacao` aparece depois que o aluno responde.
+
+::: {.questao}
+Em uma rede livre de escala, a remoção de qual tipo de nó compromete mais a conectividade?
+
+- [ ] Um nó escolhido ao acaso.
+- [x] Um *hub*.
+- [ ] Um nó de grau 1.
+
+::: {.dica}
+Pense na distribuição de graus: poucos nós concentram muitas ligações.
+:::
+
+::: {.dica}
+Esses nós raros e muito conectados têm um nome especial.
+:::
+
+::: {.explicacao}
+Redes livres de escala resistem a falhas aleatórias, mas são vulneráveis a ataques direcionados aos *hubs*.
+:::
+:::
+
+```` markdown
+::: {.questao}
+Em uma rede livre de escala, a remoção de qual tipo de nó compromete mais a conectividade?
+
+- [ ] Um nó escolhido ao acaso.
+- [x] Um *hub*.
+- [ ] Um nó de grau 1.
+
+::: {.dica}
+Pense na distribuição de graus: poucos nós concentram muitas ligações.
+:::
+
+::: {.dica}
+Esses nós raros e muito conectados têm um nome especial.
+:::
+
+::: {.explicacao}
+Redes livres de escala resistem a falhas aleatórias, mas são vulneráveis a ataques direcionados aos *hubs*.
+:::
+:::
+````
+
+# Discursiva com correção por IA
+
+O aluno escreve a resposta e clica em **Corrigir com IA**. O corretor (Cloudflare Worker) compara a resposta com o `.gabarito` e devolve uma nota de 0 a 10 com um comentário. Com nota maior ou igual a `nota-minima` (padrão 6), a questão conta como **certa** no placar; abaixo disso, como **errada**. O aluno pode reescrever e corrigir de novo. O botão **Ver resposta esperada** mostra o gabarito.
+
+::: {.questao tipo="discursiva"}
+Explique a diferença entre as visões **holista** e **reducionista** no estudo de sistemas biológicos e dê um exemplo de propriedade emergente.
+
+::: {.dica}
+Pense no que acontece quando os componentes de um sistema interagem.
+:::
+
+::: {.gabarito}
+**Resposta esperada:** o reducionismo estuda os componentes isoladamente, assumindo que entender cada parte explica o todo; o holismo considera que as interações entre as partes geram propriedades emergentes, que não existem nos componentes isolados. Exemplo pertinente: o fluxo da glicólise, a produção de um metabólito em uma linhagem industrial ou a resistência bacteriana por mudanças coordenadas na expressão gênica.
+
+**Critérios:** (1) define reducionismo; (2) define holismo e propriedade emergente; (3) dá um exemplo pertinente.
+:::
+:::
+
+```` markdown
+::: {.questao tipo="discursiva"}
+Explique a diferença entre as visões **holista** e **reducionista** ...
+
+::: {.gabarito}
+**Resposta esperada:** ...
+
+**Critérios:** (1) ...; (2) ...; (3) ...
+:::
+:::
+````
+
+A nota mínima pode ser definida para o site todo no `_quarto.yml`, para um bloco ou para uma questão:
+
+```` yaml
+quiz:
+  ia-endpoint: https://corretor-biosis.nicholas-237.workers.dev
+  nota-minima: 6
+````
+
+```` markdown
+::: {.quiz nota-minima="7"}
+...
+:::
+
+::: {.questao tipo="discursiva" nota-minima="8"}
+...
+:::
+````
+
+Escreva o `.gabarito` com a resposta esperada **e os critérios** de correção: a IA usa esse texto para dar a nota. Sem a IA configurada, o aluno escreve e compara com o gabarito, e a discursiva fica fora do placar.
+
+:::
+
+# Estrutura do bloco e placar geral
+
+Todas as questões ficam dentro de um bloco `.quiz`, que gera o placar. O `titulo` é opcional.
+
+```` markdown
+::: {.quiz titulo="Questões do Módulo 2"}
+
+::: {.questao}
+...
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+...
+:::
+
+:::
+````
+
+Em **slides RevealJS**, use um bloco por slide com `placar="false"` e, no último slide, um placar geral que soma todos os blocos da página:
+
+```` markdown
+## Questão 1
+
+::: {.quiz placar="false"}
+::: {.questao}
+...
+:::
+:::
+
+## Resultado
+
+::: {.placar-geral titulo="Seu resultado"}
+:::
+````
+
+# Resumo da sintaxe
+
+| Recurso | Como escrever |
+|---|---|
+| Múltipla escolha | `::: {.questao}` com `- [x]` (correta) e `- [ ]` (errada) |
+| Várias corretas | mais de um `- [x]` |
+| Verdadeiro ou falso | `::: {.questao tipo="vf" resposta="V"}` ou `"F"` |
+| Lacuna no texto | `[ ]{.lacuna resposta="..."}` em `tipo="completar"` (opcionais: `tolerancia`, `tamanho`, `exato`) |
+| Menu no texto | `[ ]{.menu opcoes="..."}` em `tipo="completar"`, correta com `*` |
+| Lacuna única | `::: {.questao tipo="lacuna" resposta="..."}` |
+| Ordenar | `::: {.questao tipo="ordenar"}` com a lista na ordem correta |
+| Discursiva | `::: {.questao tipo="discursiva"}` com `::: {.gabarito}` |
+| Dica | `::: {.dica}` (uma ou várias) |
+| Explicação | `::: {.explicacao}` |
+| Embaralhar alternativas | `::: {.quiz embaralhar="true"}` |
+| Sem placar no bloco | `::: {.quiz placar="false"}` |
+| Placar geral | `::: {.placar-geral titulo="..."}` |
+| Nota mínima da IA | `nota-minima` no `_quarto.yml`, no `.quiz` ou na `.questao` |

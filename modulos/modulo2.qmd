@@ -526,6 +526,119 @@ Lista de adjacência:
 - Quando o grafo é **direcionado**: a lista, para cada vértice, indica para onde a ligação vai a partir dele.
 :::
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 2"}
+
+::: {.questao}
+Por que Euler concluiu que **não** é possível atravessar as sete pontes de Königsberg passando por cada uma exatamente uma vez?
+
+- [ ] Porque o grafo das pontes é desconectado.
+- [x] Porque todos os quatro vértices do grafo têm grau ímpar.
+- [ ] Porque o grafo possui laços.
+- [ ] Porque o número de pontes é ímpar.
+
+::: {.dica}
+Pense no **grau** de cada região (quantas pontes chegam a ela).
+:::
+
+::: {.explicacao}
+Um caminho que percorre cada aresta uma única vez (caminho euleriano) exige no máximo dois vértices de grau ímpar. Em Königsberg, os quatro vértices têm grau ímpar.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Na notação **G = (V, E)**, V é o conjunto de [ ]{.menu opcoes="arestas|*vértices|pesos"} e E é o conjunto de [ ]{.menu opcoes="*arestas|vértices|caminhos"}. Em uma rede de regulação gênica, os genes seriam representados como [ ]{.lacuna resposta="vértices|vertices|nós|nos|vértice|nó"}.
+
+::: {.explicacao}
+Vértices (nós) representam os elementos (genes, proteínas, metabólitos) e arestas representam as relações entre eles (interações, reações).
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+A relação "o GeneX ativa a expressão do GeneY" é melhor representada por uma aresta **não-direcionada**.
+
+::: {.explicacao}
+Falso. Ativação indica causa e efeito (precedência), por isso a aresta é **direcionada**: GeneX → GeneY.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Use a lista de adjacência abaixo, de um grafo não-direcionado:
+
+- 2 = {1, 3, 5}
+- 3 = {2, 4}
+- 6 = {4}
+
+O grau do vértice 2 é [ ]{.lacuna resposta="3" tamanho="4"} e o grau do vértice 6 é [ ]{.lacuna resposta="1" tamanho="4"}.
+
+::: {.explicacao}
+O grau é o número de arestas que incidem no vértice: o vértice 2 tem três vizinhos e o vértice 6 tem apenas um (é uma "folha").
+:::
+:::
+
+::: {.questao}
+Quais das afirmações sobre **tipos de passeio** estão corretas? (Marque todas as corretas.)
+
+- [x] Em um passeio (*walk*), vértices e arestas podem se repetir.
+- [x] Em uma trilha (*trail*), as arestas são todas distintas, mas os vértices podem se repetir.
+- [ ] Em um caminho hamiltoniano, cada **aresta** é visitada exatamente uma vez.
+- [x] Um ciclo é um passeio fechado, sem repetir arestas, em que o vértice inicial e o final são o mesmo.
+
+::: {.explicacao}
+O caminho hamiltoniano passa por cada **vértice** uma única vez. Quem passa por cada **aresta** uma única vez é o caminho euleriano.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+A matriz de adjacência de um grafo não-direcionado é sempre simétrica.
+
+::: {.explicacao}
+Verdadeiro. Se A está ligado a B, B também está ligado a A, então a posição (A, B) é igual à posição (B, A).
+:::
+:::
+
+::: {.questao}
+Uma rede liga **fármacos** às **proteínas-alvo** sobre as quais atuam, e não há arestas entre dois fármacos nem entre duas proteínas. Esse grafo é:
+
+- [ ] um multigrafo.
+- [x] bipartido.
+- [ ] uma árvore.
+- [ ] um hipergrafo.
+
+::: {.explicacao}
+Os vértices se dividem em dois conjuntos disjuntos (fármacos e proteínas), e as arestas só ligam vértices de conjuntos diferentes: é um grafo bipartido.
+:::
+:::
+
+::: {.questao tipo="ordenar"}
+Ordene os conceitos do **mais geral** (menos restrições) para o **mais restrito**:
+
+1. Passeio (vértices e arestas podem se repetir)
+2. Trilha (arestas não se repetem)
+3. Caminho (vértices não se repetem)
+
+::: {.explicacao}
+Todo caminho é uma trilha (sem vértices repetidos, não há como repetir arestas), e toda trilha é um passeio.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Você recebeu uma rede de coexpressão gênica em que cada aresta tem um valor de correlação entre dois genes. Que tipo de grafo é esse quanto à direção e ao peso das arestas? Explique por que essa representação é adequada e qual layout você usaria para visualizar módulos funcionais.
+
+::: {.gabarito}
+**Resposta esperada:** é um grafo **não-direcionado** (a coexpressão é uma relação simétrica, sem precedência) e **ponderado/valorado** (o peso de cada aresta é a correlação). Para visualizar módulos, o layout mais indicado é o **force-directed** (dirigido por forças), que aproxima vértices muito conectados e separa grupos.
+
+**Critérios:** (1) identifica não-direcionado e justifica pela simetria; (2) identifica ponderado e o significado do peso; (3) indica o layout force-directed (ou equivalente) e justifica.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

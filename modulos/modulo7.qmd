@@ -341,6 +341,103 @@ Uma vez que a reconstrução termina, é importante que ela seja disponibilizada
 - Módulo Ativo Alternativo: Fermentação (um módulo menor que recicla o NAD⁺ necessário para a glicólise continuar).
 - **Mudança modular**: a célula desliga módulos inteiros que dependem de oxigênio e ativa um módulo alternativo para manter a produção de energia, mesmo que de forma menos eficiente.
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 7"}
+
+::: {.questao tipo="ordenar"}
+Coloque na ordem correta os estágios da **reconstrução metabólica em escala genômica**:
+
+1. Criação da reconstrução rascunho
+2. Curadoria manual
+3. Conversão da rede em modelo matemático
+4. Avaliação da rede
+5. Concatenação, disseminação e uso
+
+::: {.explicacao}
+O rascunho nasce da anotação do genoma, é corrigido na curadoria, vira matriz estequiométrica, é testado (topológico, termodinâmico, fenotípico, quantitativo) e depois é disponibilizado, geralmente em SBML.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Na matriz estequiométrica, cada [ ]{.menu opcoes="*metabólito|reação|gene"} ocupa uma linha e cada [ ]{.menu opcoes="metabólito|*reação|enzima"} ocupa uma coluna. Metabólitos **consumidos** recebem coeficiente [ ]{.menu opcoes="positivo|*negativo|zero"}.
+
+::: {.explicacao}
+Consumidos têm coeficiente negativo e produzidos, positivo. Trocas com o meio são descritas por reações de troca.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Na Análise de Balanço de Fluxo (FBA), assume-se o estado estacionário, descrito pela equação **S · v =** [ ]{.lacuna resposta="0|zero" tamanho="4"}, em que **v** é o vetor de [ ]{.lacuna resposta="fluxo|fluxos"}.
+
+::: {.explicacao}
+S · v = 0: a soma dos fluxos que produzem e consomem cada metabólito é zero, ou seja, não há acúmulo.
+:::
+:::
+
+::: {.questao}
+A regra Gene-Proteína-Reação "*pykA* **OU** *pykF*" significa que:
+
+- [ ] os dois genes são necessários para formar a enzima.
+- [x] qualquer uma das duas proteínas (isoenzimas) pode catalisar a reação.
+- [ ] a reação ocorre só quando os dois genes estão desligados.
+- [ ] a reação é espontânea, sem enzima.
+
+::: {.explicacao}
+"OU" indica isoenzimas. "E" (como em *sdhA* E *sdhB* E *sdhC* E *sdhD*) indica subunidades que precisam estar todas presentes.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+Se não for possível determinar a localização de uma reação na curadoria manual, ela deve ser colocada no citosol.
+
+::: {.explicacao}
+Verdadeiro. É a convenção usada quando a localização é indeterminada.
+:::
+:::
+
+::: {.questao}
+Na representação simplificada de redes metabólicas (vértices = metabólitos), qual é o problema causado por **metabólitos moeda** como ATP, NADH e H~2~O?
+
+- [ ] Eles tornam a rede desconectada.
+- [x] Criam atalhos espúrios que distorcem a análise topológica.
+- [ ] Impedem o cálculo da matriz estequiométrica.
+- [ ] Eliminam todos os ciclos da rede.
+
+::: {.explicacao}
+Por participarem de muitas reações, os metabólitos moeda ligam vias sem relação real entre si, encurtando artificialmente os caminhos.
+:::
+:::
+
+::: {.questao}
+Quais afirmações sobre a **reação de biomassa** estão corretas? (Marque todas as corretas.)
+
+- [x] É uma reação artificial, não enzimática, incluída no modelo.
+- [x] Representa em proporções molares os componentes necessários para formar a célula.
+- [x] É usada como função objetivo para simular crescimento.
+- [ ] É catalisada pela enzima mais abundante da célula.
+
+::: {.explicacao}
+A reação de biomassa resume a composição celular (proteínas, RNA, DNA, lipídios, cofatores…) e é a função objetivo típica da FBA.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Usando o exemplo da passagem de **aerobiose** para **anaerobiose**, explique o que é modularidade em redes metabólicas e por que ela contribui para a robustez da célula.
+
+::: {.gabarito}
+**Resposta esperada:** modularidade é a organização da rede em módulos funcionais relativamente independentes que se acoplam (glicólise, ciclo de Krebs, cadeia transportadora de elétrons, fermentação). Em aerobiose, a glicólise alimenta o ciclo de Krebs com piruvato, e o ciclo alimenta a cadeia respiratória com NADH, produzindo ATP de forma eficiente. Sem oxigênio, a célula desliga os módulos que dependem de O~2~ (Krebs e cadeia) e ativa a fermentação, que regenera NAD⁺ para a glicólise continuar. Trocar módulos inteiros permite manter a produção de energia diante de perturbações, o que confere robustez e adaptabilidade.
+
+**Critérios:** (1) define modularidade; (2) descreve corretamente a mudança aerobiose → anaerobiose (papel da fermentação/NAD⁺); (3) relaciona modularidade a robustez ou adaptabilidade.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

@@ -221,6 +221,105 @@ Para todos os passos descritos, existem ferramentas prontas disponíveis:
 - **Enriquecimento funcional**: clusterProfiler ou g:Profiler.
 - **Visualização final**: Cytoscape ou ggplot2/ggraph.
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 8"}
+
+::: {.questao tipo="ordenar"}
+Coloque na ordem correta os passos de construção de uma rede de coexpressão:
+
+1. Definir as relações entre os genes (medidas de correlação)
+2. Construir a rede
+3. Definir os módulos (agrupamento)
+
+::: {.explicacao}
+Primeiro se calcula a correlação entre pares de genes ao longo das amostras, depois se monta a rede e, por fim, se identificam os módulos.
+:::
+:::
+
+::: {.questao}
+Por que é preciso ter **várias amostras** para construir uma rede de coexpressão?
+
+- [ ] Para aumentar o número de genes sequenciados.
+- [x] Porque a coexpressão é medida pela semelhança do padrão de expressão de pares de genes ao longo das amostras.
+- [ ] Para transformar a rede em um grafo direcionado.
+- [ ] Porque cada amostra gera um módulo diferente.
+
+::: {.explicacao}
+A correlação compara o comportamento de dois genes ao longo de um conjunto de amostras; com poucas amostras, ela não tem sentido estatístico.
+:::
+:::
+
+::: {.questao tipo="completar"}
+A correlação de [ ]{.menu opcoes="*Pearson|Spearman"} mede relações **lineares**, enquanto a de [ ]{.menu opcoes="Pearson|*Spearman"} mede relações **monotônicas**, lineares ou não.
+
+::: {.explicacao}
+Spearman é menos restritiva: verifica apenas se as variáveis crescem ou diminuem juntas, sem exigir taxa constante.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Em uma rede **com sinal**, as correlações são reescalonadas para o intervalo de 0 a 1. Uma correlação de Pearson de −1 (negativa perfeita) passa a valer [ ]{.lacuna resposta="0" tamanho="4"}, e uma correlação nula passa a valer [ ]{.lacuna resposta="0,5" tolerancia="0,01" tamanho="5"}.
+
+::: {.dica}
+Uma forma comum de reescalonar é (1 + r) / 2.
+:::
+
+::: {.explicacao}
+(1 + (−1)) / 2 = 0 e (1 + 0) / 2 = 0,5. Valores abaixo de 0,5 indicam correlação negativa; acima de 0,5, positiva.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+Uma rede de coexpressão permite concluir que um gene regula outro, ou seja, distinguir genes regulatórios de genes regulados.
+
+::: {.explicacao}
+Falso. Redes de coexpressão são não-direcionadas e não informam causalidade.
+:::
+:::
+
+::: {.questao}
+Como o **WGCNA** define os módulos de coexpressão?
+
+- [ ] Por k-means, com o número de módulos escolhido ao acaso.
+- [x] Por agrupamento hierárquico, cortando os ramos da árvore a uma altura definida pelo usuário.
+- [ ] Pelo grau de entrada e de saída de cada gene.
+- [ ] Pela busca de motivos *feedforward*.
+
+::: {.explicacao}
+O WGCNA constrói uma árvore de agrupamento a partir da rede de correlação; cada ramo cortado vira um módulo.
+:::
+:::
+
+::: {.questao}
+Um gene de função desconhecida está em um módulo enriquecido em termos de reparo de DNA. O princípio que permite propor que ele também participe do reparo de DNA é:
+
+- [ ] centralidade-letalidade.
+- [x] culpado por associação (*guilt by association*).
+- [ ] ligação preferencial.
+- [ ] interólogo.
+
+::: {.explicacao}
+O princípio GBA supõe que genes coexpressos participam do mesmo processo biológico.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Explique a diferença entre uma rede de coexpressão **ponderada** e uma **não-ponderada**, como se obtém a segunda a partir da primeira e qual cuidado é preciso ter nessa conversão.
+
+::: {.gabarito}
+**Resposta esperada:** na rede ponderada, todos os genes estão conectados e cada aresta tem um peso contínuo entre 0 e 1 que indica a força da co-regulação. Na não-ponderada, a conexão é binária (0 ou 1). Obtém-se a não-ponderada aplicando um **limiar** de correlação: pares acima do limiar ficam conectados e os demais, desconectados. Cuidado: a escolha do limiar é arbitrária e muda a topologia da rede; além disso, perde-se a informação sobre a força das relações (limiares baixos geram muitas arestas espúrias, altos podem eliminar relações reais).
+
+**Critérios:** (1) define as duas redes; (2) explica o uso de um limiar; (3) aponta uma limitação pertinente da conversão.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

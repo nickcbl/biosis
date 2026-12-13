@@ -6,9 +6,12 @@ filters:
   - quiz
 
 # Para ativar a correção de questões discursivas por IA, descomente e
-# coloque a URL do seu Cloudflare Worker (veja _extensions/quiz/worker/README.md)
-# quiz:
-#   ia-endpoint: https://corretor-biosis.SEU-USUARIO.workers.dev
+# coloque a URL do seu Cloudflare Worker (veja _corretor-ia/README.md).
+# Com a IA ativa, a discursiva entra no placar: nota >= nota-minima conta
+# como certa (padrão 6; dá para mudar por bloco com .quiz nota-minima="7").
+quiz:
+  ia-endpoint: https://corretor-biosis.nicholas-237.workers.dev
+  nota-minima: 6
 
 website:
   title: "CI0932 - Biologia de Sistemas"
@@ -19,6 +22,7 @@ website:
   open-graph: true
   twitter-card: true
   page-navigation: true
+  back-to-top-navigation: true
   navbar:
     left:
       - href: index.qmd
@@ -88,6 +92,7 @@ website:
             - teste/teste.qmd
             - comparacao-quiz/pagina.qmd
             - comparacao-quiz/slides.qmd
+            - comparacao-quiz/exemplo-quiz.qmd
   page-footer:
     left: "CI0932 · Biologia de Sistemas · Departamento de Bioquímica e Biologia Molecular · UFC"
     right: "Prof. Nicholas Barroso"
@@ -101,6 +106,8 @@ format:
       - sandstone
       - custom-bege.scss
     highlight-style: github
+    # Menu lateral recolhível e barra de progresso de leitura
+    include-in-header: _includes/layout.html
     grid:
       sidebar-width: 260px
       body-width: 1400px

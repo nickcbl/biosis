@@ -306,6 +306,106 @@ Método usado para interpretar resultados de experimentos de larga escala, focad
 - @cowen2017.
 :::
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 6"}
+
+::: {.questao tipo="ordenar"}
+Coloque na ordem correta as etapas do **processamento** de dados ômicos:
+
+1. Controle de qualidade, pré-processamento e limpeza
+2. Alinhamento/mapeamento e quantificação
+3. Normalização
+4. Identificação de características significativas
+
+::: {.explicacao}
+Erros nas primeiras etapas se propagam para todo o restante da análise; por isso o controle de qualidade vem sempre primeiro.
+:::
+:::
+
+::: {.questao}
+Por que integrar transcriptoma e proteoma, em vez de analisar só o transcriptoma?
+
+- [ ] Porque o proteoma tem sempre menos ruído técnico.
+- [x] Porque alterações no RNA podem não se refletir nas proteínas, por exemplo por regulação pós-traducional.
+- [ ] Porque o transcriptoma não pode ser normalizado.
+- [ ] Porque o RNA-Seq não mede expressão gênica.
+
+::: {.explicacao}
+As camadas ômicas interagem de forma não linear; só integrando-as é possível captar mecanismos que não aparecem em uma camada isolada.
+:::
+:::
+
+::: {.questao tipo="completar"}
+O excesso de [ ]{.lacuna resposta="rRNA|RNA ribossomal|RNA ribossômico"} é um erro típico de RNA-seq que não aparece no DNA-seq. Na normalização de RNA, a sigla **FPKM** significa fragmentos por [ ]{.lacuna resposta="kilobase|quilobase|kb"} por milhão de *reads* mapeados.
+
+::: {.explicacao}
+RNA-seq herda os erros do DNA-seq e acrescenta o excesso de rRNA. FPKM/RPKM corrigem a contagem pelo comprimento do gene (kilobase) e pela profundidade de sequenciamento (milhão de *reads*).
+:::
+:::
+
+::: {.questao tipo="completar"}
+Associe cada descrição à estratégia de integração:
+
+- Funde todos os dados em uma única matriz combinada antes da análise: [ ]{.menu opcoes="*antecipada (completa)|intermediária (parcial)|tardia (de decisão)"}
+- Cria um modelo para cada tipo de dado e só combina os resultados: [ ]{.menu opcoes="antecipada (completa)|intermediária (parcial)|*tardia (de decisão)"}
+- Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: [ ]{.menu opcoes="antecipada (completa)|*intermediária (parcial)|tardia (de decisão)"}
+
+::: {.explicacao}
+A integração intermediária costuma ser a mais indicada em Biologia de Sistemas, porque modela as relações entre as camadas.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+A integração tardia é a que melhor captura a relação entre camadas, como a influência da metilação do DNA sobre a expressão gênica.
+
+::: {.explicacao}
+Falso. Como modela cada conjunto isoladamente, a integração tardia **ignora** essas relações entre camadas.
+:::
+:::
+
+::: {.questao}
+A pergunta central da **análise de conjunto de genes (GSA)** é:
+
+- [ ] Quais *reads* têm baixa qualidade no final da leitura?
+- [x] Dada uma lista de genes que mudaram, quais processos ou vias estão sendo afetados de forma significativa?
+- [ ] Qual é o melhor alinhador para RNA-seq?
+- [ ] Quantas amostras são necessárias para normalizar os dados?
+
+::: {.explicacao}
+A GSA usa anotações (GO, KEGG) e um *score* de enriquecimento para traduzir listas de genes em processos biológicos.
+:::
+:::
+
+::: {.questao}
+Projetar uma rede **fármaco–alvo** em uma rede **alvo–doença** para inferir uma nova rede **fármaco–doença** é um exemplo de:
+
+- [x] projeção de rede, em integração heterogênea.
+- [ ] propagação de informação, em integração homogênea.
+- [ ] normalização FPKM.
+- [ ] fatoração de matriz não-negativa (NMF).
+
+::: {.explicacao}
+As redes têm tipos diferentes de vértices e relações (integração heterogênea), e a projeção combina os dois mapeamentos.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Explique por que a **integração antecipada** pode mascarar sinais biológicos sutis e por que a **integração intermediária** costuma ser preferida em Biologia de Sistemas.
+
+::: {.gabarito}
+**Resposta esperada:** a integração antecipada exige transformar dados heterogêneos para uma representação comum e junta tudo em uma única matriz, o que introduz ruído, perda de informação e o problema da alta dimensionalidade (muito mais variáveis do que amostras, p >> n); sinais de uma camada podem ficar diluídos pelas outras. A integração intermediária aprende uma representação latente compartilhada a partir de todos os conjuntos ao mesmo tempo e modela explicitamente as relações entre as modalidades, capturando a sinergia entre as camadas, o que tende a dar melhor precisão e descobertas biológicas mais ricas.
+
+**Critérios:** (1) explica o problema da matriz combinada (ruído, perda de informação ou p >> n); (2) explica a representação compartilhada/latente; (3) relaciona com a captura das relações entre camadas.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

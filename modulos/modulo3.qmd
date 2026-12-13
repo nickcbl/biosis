@@ -316,6 +316,105 @@ digraph G {
 
 *Baseado em slides de aula de Biologia de Sistemas.*
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 3"}
+
+::: {.questao}
+Em uma **rede metabólica**, os nós e as arestas representam, respectivamente:
+
+- [ ] genes e correlação de expressão.
+- [ ] proteínas e interação física.
+- [x] substratos/produtos e reações metabólicas.
+- [ ] enzimas e fatores de transcrição.
+
+::: {.explicacao}
+Na rede metabólica, os nós são metabólitos (substratos e produtos) e as arestas são as reações que convertem um composto em outro.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Associe cada objetivo à centralidade mais adequada:
+
+- Encontrar **gargalos e pontes** entre partes da rede: [ ]{.menu opcoes="Grau|*Intermediação (betweenness)|Proximidade (closeness)|Autovetor"}
+- Encontrar nós que alcançam todos os outros em **poucos passos**: [ ]{.menu opcoes="Grau|Intermediação (betweenness)|*Proximidade (closeness)|Alavancagem"}
+- Encontrar nós ligados a **outros nós importantes** (hierarquia de controle): [ ]{.menu opcoes="Grau|Proximidade (closeness)|*Autovetor|Difusão (Katz)"}
+
+::: {.explicacao}
+Intermediação conta quantos menores caminhos passam pelo nó; proximidade mede a distância média até os demais; autovetor pondera a importância dos vizinhos.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Em uma rede com **n = 11** nós, um vértice tem grau 5. Sua centralidade de grau **normalizada** é [ ]{.lacuna resposta="0,5" tolerancia="0,01" tamanho="6"}.
+
+::: {.dica}
+Divida o grau pelo número máximo de conexões possíveis, n − 1.
+:::
+
+::: {.explicacao}
+5 / (11 − 1) = 0,5.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+Redes livres de escala são mais resistentes a falhas aleatórias, porém mais vulneráveis a ataques direcionados aos *hubs*.
+
+::: {.explicacao}
+Verdadeiro. Como a maioria dos nós tem poucas ligações, removê-los ao acaso afeta pouco a rede; já a remoção de um *hub* compromete desproporcionalmente a conectividade.
+:::
+:::
+
+::: {.questao}
+Quais características descrevem uma rede de **mundo pequeno**? (Marque todas as corretas.)
+
+- [x] A maioria dos vértices não é vizinha de todos os outros.
+- [x] Os vizinhos de um vértice tendem a ser vizinhos entre si.
+- [x] Quase todos os vértices são alcançados em poucos passos.
+- [ ] A distribuição de graus é sempre homogênea, sem *hubs*.
+
+::: {.explicacao}
+Mundo pequeno combina agrupamento local alto com distâncias curtas. A homogeneidade de graus não faz parte da definição.
+:::
+:::
+
+::: {.questao}
+No motivo *feedforward loop* (A→B→C e A→C), a função típica é:
+
+- [ ] gerar oscilações sustentadas.
+- [x] filtrar pulsos curtos, respondendo apenas a sinais persistentes.
+- [ ] criar estados estáveis irreversíveis, como na diferenciação celular.
+- [ ] distribuir um sinal de dois receptores para dois genes efetores.
+
+::: {.explicacao}
+O FFL atua como filtro temporal (ex.: genes da lactose em *E. coli*, via CRP). Oscilações vêm do *feedback* negativo, estados irreversíveis do *feedback* positivo e a distribuição de dois para dois é o *bifan*.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+Um operon bacteriano, em que um único fator de transcrição controla vários genes da mesma via, é um exemplo de motivo *bifan*.
+
+::: {.explicacao}
+Falso. Um regulador controlando vários alvos sem regulação entre eles é o **SIM** (*Single Input Module*). No *bifan*, dois reguladores controlam os mesmos dois alvos.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Em uma rede de interação proteína-proteína de um patógeno, você precisa escolher um alvo para uma vacina ou anticorpo monoclonal. Compare o uso da **centralidade de grau** e da **centralidade de alavancagem** para essa escolha e diga qual você priorizaria e por quê.
+
+::: {.gabarito}
+**Resposta esperada:** a centralidade de grau aponta *hubs*, proteínas com muitas interações diretas; inibi-las tende a causar grande impacto, mas também pode perturbar muito o sistema. A centralidade de alavancagem destaca nós mais conectados que seus vizinhos, como "conectores de periferia" (por exemplo, proteínas de membrana essenciais para a virulência) que fazem a interface entre um módulo e o resto da rede. Para vacina/anticorpo, a alavancagem é interessante porque permite isolar um módulo crítico sem perturbar todo o sistema, e proteínas de membrana são acessíveis a anticorpos.
+
+**Critérios:** (1) define corretamente grau; (2) define corretamente alavancagem; (3) faz uma escolha justificada considerando o impacto na rede e a acessibilidade do alvo.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}

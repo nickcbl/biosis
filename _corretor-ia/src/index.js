@@ -29,12 +29,41 @@ Regras:
 - O feedback deve ter no máximo 5 frases, em português do Brasil, dirigido ao estudante ("você"): diga o que está correto, o que falta ou está errado e como melhorar. Não copie a resposta esperada inteira.
 Responda SOMENTE com um JSON no formato {"nota": <inteiro>, "feedback": "<texto>"}.`;
 
+// Pega o texto gerado em qualquer um dos formatos que o Workers AI devolve:
+// {response: "..."} / {response: {...}} (modelos antigos) ou o formato OpenAI
+// {choices: [{message: {content: "..." | [{type, text}], reasoning_content}}]}.
+function textoDaSaida(saida) {
+  if (saida == null) return '';
+  if (typeof saida === 'string') return saida;
+  if (saida.response != null) return saida.response;
+  const msg = saida.choices?.[0]?.message ?? saida.choices?.[0] ?? {};
+  let c = msg.content ?? msg.text ?? '';
+  if (Array.isArray(c)) c = c.map((p) => (typeof p === 'string' ? p : p?.text ?? '')).join('');
+  if (c && String(c).trim()) return c;
+  // modelo "pensou" demais e não chegou a responder: tenta achar o JSON no raciocínio
+  return msg.reasoning_content ?? msg.reasoning ?? '';
+}
+
 function extrairJSON(texto) {
   if (texto && typeof texto === 'object') return texto;
-  const m = String(texto || '').match(/\{[\s\S]*\}/);
-  if (!m) return null;
-  try { return JSON.parse(m[0]); } catch { return null; }
+  let t = String(texto || '').replace(/```(?:json)?/gi, '').trim();
+  // procura o último objeto JSON que tenha "nota"
+  const blocos = t.match(/\{[^{}]*"nota"[^{}]*\}/g) || t.match(/\{[\s\S]*\}/g) || [];
+  for (let i = blocos.length - 1; i >= 0; i--) {
+    try { return JSON.parse(blocos[i]); } catch { /* tenta o próximo */ }
+  }
+  // último recurso: "nota": 7 ... "feedback": "..."
+  const n = t.match(/"?nota"?\s*[:=]\s*(\d+(?:[.,]\d+)?)/i);
+  if (!n) return null;
+  const f = t.match(/"?feedback"?\s*[:=]\s*"([\s\S]*?)"\s*[,}]?\s*$/i) || t.match(/"?feedback"?\s*[:=]\s*"([^"]*)"/i);
+  return { nota: Number(n[1].replace(',', '.')), feedback: f ? f[1] : '' };
 }
+
+const ESQUEMA = {
+  type: 'object',
+  properties: { nota: { type: 'integer', minimum: 0, maximum: 10 }, feedback: { type: 'string' } },
+  required: ['nota', 'feedback'],
+};
 
 export default {
   async fetch(request, env) {
@@ -57,26 +86,39 @@ export default {
 
     const usuario = `<pergunta>\n${dados.pergunta}\n</pergunta>\n\n<resposta_esperada_e_criterios>\n${dados.gabarito}\n</resposta_esperada_e_criterios>\n\n<resposta_do_estudante>\n${dados.resposta}\n</resposta_do_estudante>`;
 
-    let saida;
-    try {
-      saida = await env.AI.run(env.MODEL || '@cf/google/gemma-4-26b-a4b-it', {
-        messages: [
-          { role: 'system', content: SISTEMA },
-          { role: 'user', content: usuario },
-        ],
-        max_tokens: 400,
-        temperature: 0.2,
-      });
-    } catch (e) {
-      const msg = String(e && e.message || e);
-      const cota = /quota|limit|4006|neuron/i.test(msg);
-      return json({ erro: cota ? 'Cota diária gratuita esgotada; tente amanhã' : 'Falha no modelo de IA' }, cota ? 429 : 502, corsOrigin);
+    const modelo = env.MODEL || '@cf/google/gemma-4-26b-a4b-it';
+    const base = {
+      messages: [
+        { role: 'system', content: SISTEMA },
+        { role: 'user', content: usuario },
+      ],
+      max_tokens: 1500,
+      temperature: 0.2,
+    };
+    // 1ª tentativa: sem "pensamento" e com saída JSON obrigatória.
+    // Se o modelo não aceitar esses parâmetros, repete só com o básico.
+    const extras = {
+      chat_template_kwargs: { enable_thinking: false },
+      response_format: { type: 'json_schema', json_schema: ESQUEMA },
+    };
+    let saida, erroIA = null;
+    for (const params of [{ ...base, ...extras }, base]) {
+      try {
+        saida = await env.AI.run(modelo, params);
+        const r = extrairJSON(textoDaSaida(saida));
+        if (r && r.nota !== undefined && !isNaN(Number(r.nota))) { erroIA = null; saida = r; break; }
+        erroIA = 'formato';
+      } catch (e) {
+        const msg = String(e && e.message || e);
+        if (/quota|4006|neuron|daily/i.test(msg)) return json({ erro: 'Cota diária gratuita esgotada; tente amanhã' }, 429, corsOrigin);
+        erroIA = msg;
+      }
     }
-
-    // Workers AI devolve {response} ou, em modelos mais novos, o formato OpenAI {choices:[{message:{content}}]}
-    const texto = saida?.response ?? saida?.choices?.[0]?.message?.content ?? '';
-    const r = extrairJSON(texto);
-    if (!r || r.nota === undefined) return json({ erro: 'Resposta da IA em formato inesperado' }, 502, corsOrigin);
+    if (erroIA) {
+      const detalhe = erroIA === 'formato' ? JSON.stringify(saida).slice(0, 600) : erroIA.slice(0, 300);
+      return json({ erro: erroIA === 'formato' ? 'Resposta da IA em formato inesperado' : 'Falha no modelo de IA', detalhe }, 502, corsOrigin);
+    }
+    const r = saida;
     const nota = Math.max(0, Math.min(10, Math.round(Number(r.nota)) || 0));
     return json({ nota, feedback: String(r.feedback || '').slice(0, 1500) }, 200, corsOrigin);
   },

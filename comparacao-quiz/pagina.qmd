@@ -27,12 +27,14 @@ Esta página mostra **as mesmas questões** do Módulo 1 escritas com quatro fer
 | Múltipla escolha | sim | sim (só 1 correta) | sim | sim (menu suspenso ou lista) |
 | Várias corretas | sim | não | sim | não |
 | V/F próprio | sim | não | não | sim (`torf()`) |
-| Ordenar itens | não | não | sim | não |
-| Completar lacuna | não | não | não | sim (`fitb()`) |
-| Explicação/dica | explicação após responder | botões "Dica" e "Resposta" | dica (`>`) | `hide()`/`unhide()` |
+| Ordenar itens | sim (`tipo="ordenar"`) | não | sim | não |
+| Completar lacuna (texto ou número com tolerância) | sim (`.lacuna`) | não | não | sim (`fitb()`) |
+| Menu suspenso no meio do texto | sim (`.menu`) | não | não | sim (`mcq()`) |
+| Explicação/dica | botão "Ver dica" (uma ou várias) e explicação após responder | botões "Dica" e "Resposta" | dica (`>`) | `hide()`/`unhide()` |
+| Tentar de novo por questão | sim | sim ("Limpar") | não | sim |
 | Placar certas/erradas | sim (total, respondidas, certas, erradas) | não | resultado ao final | total de acertos com `.webex-check` |
 | Salva progresso | sim (navegador) | não | não | não |
-| Discursiva | sim (gabarito + IA opcional) | não | não | só esconder/mostrar solução |
+| Discursiva | sim (gabarito + IA opcional; com IA entra no placar) | não | não | só esconder/mostrar solução |
 | Slides RevealJS | ver [slides](slides.qmd) | sim | ver [slides](slides.qmd) | ver [slides](slides.qmd) |
 
 # A. Extensão própria (`quiz`)
@@ -72,6 +74,31 @@ A Teoria Geral dos Sistemas é de Bertalanffy; a reação-difusão, de Turing.
 :::
 :::
 
+::: {.questao tipo="completar"}
+A glicólise tem [ ]{.lacuna resposta="10|dez"} reações catalisadas por enzimas e ocorre no [ ]{.menu opcoes="núcleo|*citosol|mitocôndria"}.
+
+::: {.dica}
+A via ocorre fora das organelas.
+:::
+
+::: {.explicacao}
+São 10 reações, todas no citosol.
+:::
+:::
+
+::: {.questao tipo="ordenar"}
+Coloque as etapas do ciclo de trabalho da Biologia de Sistemas na ordem correta.
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo ou teoria
+
+::: {.explicacao}
+O ciclo começa na teoria, que é formalizada em um modelo; as previsões são testadas e os resultados refinam o modelo.
+:::
+:::
+
 :::
 
 ```` markdown
@@ -95,6 +122,23 @@ A principal diferença entre Biologia de Sistemas e Bioinformática é que só a
 ::: {.explicacao}
 Falso. A diferença está no foco na **dinâmica e na interação** entre os componentes.
 :::
+:::
+
+::: {.questao tipo="completar"}
+A glicólise tem [ ]{.lacuna resposta="10|dez"} reações e ocorre no [ ]{.menu opcoes="núcleo|*citosol|mitocôndria"}.
+
+::: {.dica}
+A via ocorre fora das organelas.
+:::
+:::
+
+::: {.questao tipo="ordenar"}
+Coloque as etapas na ordem correta.
+
+1. Teoria
+2. Modelagem
+3. Validação experimental
+4. Refinamento do modelo ou teoria
 :::
 
 (... mais questões ...)

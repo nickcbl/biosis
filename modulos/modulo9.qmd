@@ -192,6 +192,101 @@ Interações inferidas computacionalmente.
 - Potencial para co-tratamento de doenças.
 - Redes PPI podem ser usadas integradas com dados de doenças, para descobrir proteínas envolvidas em mais de uma patologia — servindo de foco para alvos terapêuticos e estratégias de co-tratamento.
 
+---
+
+# Questões de fixação {#sec-questoes}
+
+::: {.quiz titulo="Questões do Módulo 9"}
+
+::: {.questao}
+Qual destas **não** deve ser considerada uma interação proteína-proteína em uma rede PPI?
+
+- [ ] A ligação entre duas subunidades de um complexo enzimático.
+- [x] O contato de uma proteína com uma chaperona durante seu dobramento.
+- [ ] A ligação transiente de uma quinase ao seu substrato durante a sinalização.
+- [ ] A associação entre um receptor e seu adaptador intracelular.
+
+::: {.explicacao}
+Interações durante produção, dobramento, checagem ou degradação (ribossomo, chaperonas, proteassoma) são genéricas e ficam fora da definição. Interações transientes e específicas, como quinase–substrato, contam.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="F"}
+Para entrar em uma rede PPI, a interação precisa ser estável e permanente.
+
+::: {.explicacao}
+Falso. Interações **transientes**, que dependem da função e do contexto celular, também são PPIs.
+:::
+:::
+
+::: {.questao tipo="completar"}
+O Y2H detecta interações do tipo [ ]{.menu opcoes="*binária|co-complexo"}, enquanto AP-MS e Co-IP detectam interações do tipo [ ]{.menu opcoes="binária|*co-complexo"}.
+
+::: {.explicacao}
+Y2H testa pares de proteínas; AP-MS e Co-IP capturam grupos de proteínas, o que exige um modelo (spoke ou matrix) para inferir os pares.
+:::
+:::
+
+::: {.questao tipo="completar"}
+Em um experimento AP-MS, uma isca capturou **4 presas**. Pelo modelo **spoke**, inferimos [ ]{.lacuna resposta="4" tamanho="4"} interações; pelo modelo **matrix**, inferimos [ ]{.lacuna resposta="10" tamanho="4"} interações.
+
+::: {.dica}
+No matrix, todas as 5 proteínas do complexo são ligadas entre si: 5 × 4 / 2.
+:::
+
+::: {.explicacao}
+Spoke liga só a isca a cada presa (4). Matrix liga todos contra todos: 5 × 4 / 2 = 10. Por isso o matrix tem maior cobertura, mas menor confiança.
+:::
+:::
+
+::: {.questao}
+Quais fatores influenciam se uma interação proteína-proteína ocorre em uma célula? (Marque todas as corretas.)
+
+- [x] Tipo de célula e estágio de desenvolvimento.
+- [x] Fase do ciclo celular.
+- [x] Modificações como fosforilação.
+- [x] Presença de cofatores e de outros parceiros de ligação.
+
+::: {.explicacao}
+Todos esses fatores influenciam: a interação pode ser específica de um momento celular.
+:::
+:::
+
+::: {.questao}
+*Hubs* que interagem com seus parceiros **em tempos e locais diferentes**, conectando módulos e funções, são chamados de:
+
+- [ ] *hubs party*.
+- [x] *hubs date*.
+- [ ] *hubs* intramodulares.
+- [ ] nós de alavancagem.
+
+::: {.explicacao}
+*Hubs date* conectam módulos em momentos diferentes; *hubs party* interagem com todos os parceiros ao mesmo tempo, dentro de complexos.
+:::
+:::
+
+::: {.questao tipo="vf" resposta="V"}
+Pela regra de **centralidade-letalidade**, proteínas muito conectadas em uma rede PPI tendem a ser essenciais.
+
+::: {.explicacao}
+Verdadeiro. Essa observação foi feita por Jeong e colaboradores (2001) em levedura.
+:::
+:::
+
+::: {.questao tipo="discursiva"}
+Explique como uma rede PPI integrada a dados de doenças pode ajudar a encontrar **alvos terapêuticos** e estratégias de **co-tratamento**. Use os conceitos de *hub* e de módulo na sua resposta.
+
+::: {.gabarito}
+**Resposta esperada:** ao mapear proteínas associadas a doenças na rede PPI, é possível identificar módulos (grupos de proteínas com função comum ou de um mesmo complexo) ligados a cada doença e proteínas que participam de mais de uma doença (interação doença-doença). Proteínas compartilhadas ou *hubs* que conectam módulos de doenças diferentes são candidatas a alvos para co-tratamento. É preciso cuidado com *hubs*, porque pela regra de centralidade-letalidade eles tendem a ser essenciais, e atingi-los pode causar efeitos colaterais; proteínas que fazem ponte entre módulos (como *hubs date*) ou proteínas específicas de um módulo de doença podem ser alvos mais seletivos.
+
+**Critérios:** (1) explica a integração da rede com dados de doenças; (2) usa corretamente os conceitos de módulo e de *hub*; (3) relaciona com alvos terapêuticos ou co-tratamento, considerando algum risco ou limitação.
+:::
+:::
+
+:::
+
+---
+
 # Referências e leituras recomendadas {.unnumbered}
 
 ::: {#refs}
