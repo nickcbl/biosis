@@ -560,24 +560,38 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="even">
 <td>Ordenar itens</td>
-<td>não</td>
+<td>sim (<code>tipo="ordenar"</code>)</td>
 <td>não</td>
 <td>sim</td>
 <td>não</td>
 </tr>
 <tr class="odd">
-<td>Completar lacuna</td>
-<td>não</td>
+<td>Completar lacuna (texto ou número com tolerância)</td>
+<td>sim (<code>.lacuna</code>)</td>
 <td>não</td>
 <td>não</td>
 <td>sim (<code>fitb()</code>)</td>
 </tr>
 <tr class="even">
+<td>Menu suspenso no meio do texto</td>
+<td>sim (<code>.menu</code>)</td>
+<td>não</td>
+<td>não</td>
+<td>sim (<code>mcq()</code>)</td>
+</tr>
+<tr class="odd">
 <td>Explicação/dica</td>
-<td>explicação após responder</td>
+<td>botão “Ver dica” (uma ou várias) e explicação após responder</td>
 <td>botões “Dica” e “Resposta”</td>
 <td>dica (<code>&gt;</code>)</td>
 <td><code>hide()</code>/<code>unhide()</code></td>
+</tr>
+<tr class="even">
+<td>Tentar de novo por questão</td>
+<td>sim</td>
+<td>sim (“Limpar”)</td>
+<td>não</td>
+<td>sim</td>
 </tr>
 <tr class="odd">
 <td>Placar certas/erradas</td>
@@ -595,7 +609,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </tr>
 <tr class="odd">
 <td>Discursiva</td>
-<td>sim (gabarito + IA opcional)</td>
+<td>sim (gabarito + IA opcional; com IA entra no placar)</td>
 <td>não</td>
 <td>não</td>
 <td>só esconder/mostrar solução</td>
@@ -611,8 +625,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="a.-extensão-própria-quiz" class="level1">
 <h1>A. Extensão própria (<code>quiz</code>)</h1>
-<div class="quiz" data-titulo="Extensão própria" data-quiz="1">
-<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-n="1" data-k="cTEtMTox">
+<div class="quiz" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Extensão própria" data-quiz="1">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="1" data-k="cTEtMTox">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -634,7 +648,7 @@ Surge das interações entre os componentes e não pode ser atribuída a nenhuma
 <p>Propriedades emergentes surgem <strong>das interações</strong> entre os componentes (Kitano, 2002).</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="vf" data-n="2" data-k="cTEtMjox">
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-n="2" data-k="cTEtMjox">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -653,7 +667,7 @@ Falso
 <p>Falso. A diferença está no foco na <strong>dinâmica e na interação</strong> entre os componentes.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="true" data-tipo="multipla" data-n="3" data-k="cTEtMzowLDE=">
+<div class="quiz-questao" data-tipo="multipla" data-multi="true" data-n="3" data-k="cTEtMzowLDE=">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -676,6 +690,47 @@ Modelo de reação-difusão
 </div>
 <div class="quiz-explicacao">
 <p>A Teoria Geral dos Sistemas é de Bertalanffy; a reação-difusão, de Turing.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="2">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>A glicólise tem <span class="quiz-lacuna" data-j="0" data-k="cTEtNDowOjEwfGRleg=="></span> reações catalisadas por enzimas e ocorre no <span class="quiz-menu" data-opcoes="núcleo|citosol|mitocôndria" data-j="1" data-k="cTEtNDoxOjE="></span>.</p>
+</div>
+<div class="quiz-dicas">
+<div class="quiz-dica-texto">
+<p>A via ocorre fora das organelas.</p>
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>São 10 reações, todas no citosol.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="ordenar" data-n="5" data-total-itens="4">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Ordenar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Coloque as etapas do ciclo de trabalho da Biologia de Sistemas na ordem correta.</p>
+</div>
+<div class="quiz-itens">
+<div class="quiz-item" data-i="0">
+Teoria
+</div>
+<div class="quiz-item" data-i="1">
+Modelagem
+</div>
+<div class="quiz-item" data-i="2">
+Validação experimental
+</div>
+<div class="quiz-item" data-i="3">
+Refinamento do modelo ou teoria
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O ciclo começa na teoria, que é formalizada em um modelo; as previsões são testadas e os resultados refinam o modelo.</p>
 </div>
 </div>
 </div>
@@ -701,8 +756,25 @@ Modelo de reação-difusão
 <span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>:::</span>
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>(... mais questões ...)</span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>::: {.questao tipo="completar"}</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>A glicólise tem <span class="co">[ ]</span>{.lacuna resposta="10|dez"} reações e ocorre no <span class="co">[ ]</span>{.menu opcoes="núcleo|*citosol|mitocôndria"}.</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>::: {.dica}</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>A via ocorre fora das organelas.</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>::: {.questao tipo="ordenar"}</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Coloque as etapas na ordem correta.</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a><span class="ss">1. </span>Teoria</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a><span class="ss">2. </span>Modelagem</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a><span class="ss">3. </span>Validação experimental</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a><span class="ss">4. </span>Refinamento do modelo ou teoria</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>(... mais questões ...)</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="b.-naquiz" class="level1">
 <h1>B. naquiz</h1>
@@ -859,8 +931,8 @@ locale: pt
 <h1>D. webexercises</h1>
 <div class="webex-check webex-box">
 <p><strong>1.</strong> O que caracteriza uma <strong>propriedade emergente</strong>?</p>
-<div id="radio_VLQHKIAHXN" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_VLQHKIAHXN" value=""> <span>É uma propriedade de um único componente isolado.</span></label><label><input type="radio" autocomplete="off" name="radio_VLQHKIAHXN" value="answer"> <span>Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.</span></label><label><input type="radio" autocomplete="off" name="radio_VLQHKIAHXN" value=""> <span>É o resultado da soma linear das atividades de cada componente.</span></label>
+<div id="radio_YWDLKSHZZA" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value=""> <span>É uma propriedade de um único componente isolado.</span></label><label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value="answer"> <span>Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.</span></label><label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value=""> <span>É o resultado da soma linear das atividades de cada componente.</span></label>
 </div>
 <p><strong>2.</strong> A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores. <select class="webex-select"><option value="blank"></option><option value="NA">TRUE</option><option value="answer">FALSE</option></select></p>
 <p><strong>3.</strong> Quantas enzimas participam da glicólise? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;10&quot;]"></p>

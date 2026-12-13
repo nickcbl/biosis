@@ -79,3 +79,40 @@
 .reveal .quiz-opcao { padding: .3rem .6rem; }
 .reveal .quiz-btn { font-size: .85em; }
 .reveal .quiz-placar-geral { font-size: .7em; }
+
+/* Dicas */
+.quiz-dicas { margin-top: .5rem; }
+.quiz-dica-texto { display: none; margin-top: .4rem; padding: .5rem .9rem; border-radius: 6px;
+  background: rgba(230,170,40,.12); border-left: 3px solid #d39e00; }
+.quiz-dica-texto.quiz-visivel { display: block; }
+.quiz-dica-texto::before { content: "💡 "; }
+.quiz-dica-texto > :last-child { margin-bottom: 0; }
+.quiz-dica-texto > p:first-child { display: inline; }
+
+/* Completar: lacunas e menus */
+.quiz-lacuna, .quiz-menu { display: inline-flex; align-items: baseline; gap: .3rem; }
+.quiz-lacuna-bloco { display: flex; margin-top: .3rem; }
+.quiz-campo { font: inherit; padding: .1rem .4rem; border: 1px solid rgba(0,0,0,.3); border-radius: 5px;
+  background: var(--bs-body-bg, #fff); color: inherit; max-width: 100%; }
+.quiz-campo:focus { outline: 2px solid rgba(58,110,165,.4); border-color: #3a6ea5; }
+.quiz-campo-certo .quiz-campo { border-color: #2e9e4b; background: rgba(46,158,75,.12); }
+.quiz-campo-errado .quiz-campo { border-color: #d0453f; background: rgba(208,69,63,.10); text-decoration: line-through; }
+.quiz-campo-gabarito { font-weight: 700; color: #1e7b34; }
+.quiz-campo-gabarito::before { content: "→ "; }
+
+/* Ordenar */
+.quiz-itens { display: flex; flex-direction: column; gap: .4rem; }
+.quiz-item { display: flex; gap: .6rem; align-items: center; border: 1px solid rgba(0,0,0,.18);
+  border-radius: 6px; padding: .4rem .6rem; background: var(--bs-body-bg, #fff); cursor: grab; }
+.quiz-item > .quiz-item-corpo { flex: 1; }
+.quiz-item-corpo > :last-child, .quiz-item-corpo p { margin: 0; }
+.quiz-item-pos { font-weight: 700; opacity: .7; min-width: 1.6rem; }
+.quiz-item-setas { display: flex; gap: .2rem; }
+.quiz-seta { padding: .05rem .45rem; font-size: .75rem; background: transparent; color: #3a6ea5; }
+.quiz-arrastando { opacity: .5; border-style: dashed; }
+.quiz-respondida .quiz-item { cursor: default; }
+.quiz-respondida .quiz-item-setas { display: none; }
+.quiz-item.quiz-opcao-certa { border-color: #2e9e4b; background: rgba(46,158,75,.14); }
+.quiz-item.quiz-opcao-errada { border-color: #d0453f; background: rgba(208,69,63,.12); }
+.quiz-item.quiz-opcao-errada::after, .quiz-item.quiz-opcao-certa::after { content: none; }
+.quiz-item-correta { display: block; font-size: .82rem; font-style: italic; color: #b02a37; }
