@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
 
 <meta property="og:title" content="05 — Obtenção de dados e banco de dados – CI0932 - Biologia de Sistemas">
@@ -448,6 +527,12 @@ div.csl-indent {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -503,6 +588,7 @@ div.csl-indent {
   <li><a href="#biogrid" id="toc-biogrid" class="nav-link" data-scroll-target="#biogrid"><span class="header-section-number">9.9</span> BioGRID</a></li>
   </ul></li>
   <li><a href="#mineração-de-texto" id="toc-mineração-de-texto" class="nav-link" data-scroll-target="#mineração-de-texto"><span class="header-section-number">10</span> Mineração de Texto</a></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">11</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -530,7 +616,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -1002,6 +1088,163 @@ div.csl-indent {
 <li><strong>Interações</strong>: revelar interações entre proteínas (PPIs), genes ou outras biomoléculas descritas no texto.</li>
 <li><strong>Regulação</strong>: identificar quem regula quem (ex.: qual fator de transcrição regula qual gene).</li>
 </ul>
+<hr>
+</section>
+<section id="sec-questoes" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
+<div class="quiz" data-titulo="Questões do Módulo 5" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6">
+<div class="quiz-questao" data-total-itens="4" data-tipo="ordenar" data-n="1">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Coloque na ordem correta as etapas para obter genes a partir do DNA:</p>
+</div>
+<div class="quiz-itens">
+<div class="quiz-item" data-i="0">
+Sequenciamento
+</div>
+<div class="quiz-item" data-i="1">
+Montagem
+</div>
+<div class="quiz-item" data-i="2">
+Predição gênica
+</div>
+<div class="quiz-item" data-i="3">
+Anotação funcional
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Primeiro se obtém a sequência, depois ela é montada, as regiões codificantes são previstas e, por fim, as funções dos genes são designadas.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtMjox" data-n="2">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Qual vantagem do <strong>RNA-Seq</strong> sobre o microarranjo é mais importante para descobrir <strong>novos componentes</strong> de uma rede?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Maior reprodutibilidade técnica entre plataformas.
+</div>
+<div class="quiz-opcao" data-i="1">
+Não depende de sondas nem de conhecimento prévio do genoma, detectando transcritos e isoformas novos.
+</div>
+<div class="quiz-opcao" data-i="2">
+Bioinformática mais simples.
+</div>
+<div class="quiz-opcao" data-i="3">
+Custo menor por amostra.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O microarranjo só mede o que foi projetado nas sondas. O RNA-Seq sequencia diretamente e pode revelar transcritos desconhecidos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="3" data-tipo="completar" data-n="3">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>No duplo-híbrido de levedura (Y2H), a proteína X é fundida ao domínio de <span class="quiz-menu" data-opcoes="ligação ao DNA (BD)|ativação (AD)" data-k="cTEtMzowOjA=" data-j="0"></span> e funciona como <strong>isca</strong>; a proteína Y é fundida ao domínio de <span class="quiz-menu" data-opcoes="ligação ao DNA (BD)|ativação (AD)" data-k="cTEtMzoxOjE=" data-j="1"></span> e funciona como <strong>presa</strong>. Se X e Y interagem, um gene <span class="quiz-lacuna" data-k="cTEtMzoyOnJlcMOzcnRlcnxyZXBvcnRlcg==" data-j="2"></span> é transcrito.</p>
+</div>
+<div class="quiz-explicacao">
+<p>A interação aproxima BD e AD, reconstituindo um fator de transcrição funcional que ativa o gene repórter (por exemplo, crescimento sem histidina ou colônia azul por β-galactosidase).</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtNDow" data-n="4">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Na co-imunoprecipitação, se ao usar a proteína B como isca você captura a proteína A, e vice-versa, a interação entre A e B fica mais bem sustentada.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Essa é a validação por “rodada reversa”, que reduz o risco de falsos positivos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="multipla" data-multi="true" data-k="cTEtNTowLDEsMg==" data-n="5">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Para que dois pares de proteínas (A–B em uma espécie e A’–B’ em outra) sejam considerados <strong>interólogos</strong>, é preciso que: (Marque todas as corretas.)</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+A seja homóloga a A’.
+</div>
+<div class="quiz-opcao" data-i="1">
+B seja homóloga a B’.
+</div>
+<div class="quiz-opcao" data-i="2">
+A interação física seja conservada nas duas espécies.
+</div>
+<div class="quiz-opcao" data-i="3">
+As quatro proteínas tenham exatamente a mesma sequência.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Basta homologia par a par e conservação da interação; não é preciso identidade de sequência.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="4" data-tipo="completar" data-n="6">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Associe cada necessidade ao banco de dados mais adequado:</p>
+<ul>
+<li>Interações proteína-proteína conhecidas <strong>e preditas</strong>, físicas e funcionais: <span class="quiz-menu" data-opcoes="TRANSFAC|STRING|MetaCyc|Gene Ontology" data-k="cTEtNjowOjE=" data-j="0"></span></li>
+<li>Fatores de transcrição e seus sítios de ligação: <span class="quiz-menu" data-opcoes="TRANSFAC|STRING|Reactome|BioGRID" data-k="cTEtNjoxOjA=" data-j="1"></span></li>
+<li>Vias metabólicas elucidadas experimentalmente, de vários organismos: <span class="quiz-menu" data-opcoes="IntAct|STRING|MetaCyc|TRANSFAC" data-k="cTEtNjoyOjI=" data-j="2"></span></li>
+<li>Vocabulário padronizado sobre funções de genes: <span class="quiz-menu" data-opcoes="KEGG|BioGRID|Gene Ontology|Pathguide" data-k="cTEtNjozOjI=" data-j="3"></span></li>
+</ul>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtNzox" data-n="7">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>O KEGG e o TRANSFAC são bancos de dados de acesso totalmente livre.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Segundo o material do módulo, ambos têm acesso pago. Reactome, IntAct e BioGRID são de acesso aberto.</p>
+</div>
+</div>
+<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Você quer montar a rede de interação proteína-proteína de uma bactéria pouco estudada, de interesse biotecnológico. Descreva uma estratégia que combine <strong>dados experimentais</strong>, <strong>bancos de dados</strong> e <strong>predição computacional</strong>, e cite uma limitação de cada fonte.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> (1) dados experimentais, como Y2H (interações binárias) ou AP-MS/Co-IP (complexos); limitações: falsos positivos/negativos, epítopo oculto, visão parcial dos complexos e custo. (2) bancos de dados como STRING, IntAct ou BioGRID; limitação: pouca informação para organismos pouco estudados e mistura de interações físicas e funcionais. (3) predição por <strong>interólogos</strong> a partir de espécies próximas e bem estudadas (ou por coevolução/mineração de texto); limitação: depende da homologia e pode transferir interações que não ocorrem no novo organismo, exigindo validação.</p>
+<p><strong>Critérios:</strong> cita as três fontes de forma coerente e uma limitação pertinente para cada.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -1023,7 +1266,7 @@ WANG, Zhong; GERSTEIN, Mark; SNYDER, Michael. <a href="https://doi.org/10.1038/n
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

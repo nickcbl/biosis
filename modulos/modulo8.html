@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -477,6 +556,12 @@ window.Quarto = {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -517,6 +602,7 @@ window.Quarto = {
   <li><a href="#predição-de-culpados-por-associação-gba" id="toc-predição-de-culpados-por-associação-gba" class="nav-link" data-scroll-target="#predição-de-culpados-por-associação-gba"><span class="header-section-number">14</span> Predição de Culpados por Associação (GBA)</a></li>
   <li><a href="#considerações-técnicas" id="toc-considerações-técnicas" class="nav-link" data-scroll-target="#considerações-técnicas"><span class="header-section-number">15</span> Considerações Técnicas</a></li>
   <li><a href="#ferramentas" id="toc-ferramentas" class="nav-link" data-scroll-target="#ferramentas"><span class="header-section-number">16</span> Ferramentas</a></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">17</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -544,7 +630,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -800,6 +886,168 @@ window.Quarto = {
 <li><strong>Enriquecimento funcional</strong>: clusterProfiler ou g:Profiler.</li>
 <li><strong>Visualização final</strong>: Cytoscape ou ggplot2/ggraph.</li>
 </ul>
+<hr>
+</section>
+<section id="sec-questoes" class="level1" data-number="17">
+<h1 data-number="17"><span class="header-section-number">17</span> Questões de fixação</h1>
+<div class="quiz" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-titulo="Questões do Módulo 8">
+<div class="quiz-questao" data-n="1" data-total-itens="3" data-tipo="ordenar">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Coloque na ordem correta os passos de construção de uma rede de coexpressão:</p>
+</div>
+<div class="quiz-itens">
+<div class="quiz-item" data-i="0">
+Definir as relações entre os genes (medidas de correlação)
+</div>
+<div class="quiz-item" data-i="1">
+Construir a rede
+</div>
+<div class="quiz-item" data-i="2">
+Definir os módulos (agrupamento)
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Primeiro se calcula a correlação entre pares de genes ao longo das amostras, depois se monta a rede e, por fim, se identificam os módulos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="2" data-k="cTEtMjox" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Por que é preciso ter <strong>várias amostras</strong> para construir uma rede de coexpressão?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Para aumentar o número de genes sequenciados.
+</div>
+<div class="quiz-opcao" data-i="1">
+Porque a coexpressão é medida pela semelhança do padrão de expressão de pares de genes ao longo das amostras.
+</div>
+<div class="quiz-opcao" data-i="2">
+Para transformar a rede em um grafo direcionado.
+</div>
+<div class="quiz-opcao" data-i="3">
+Porque cada amostra gera um módulo diferente.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>A correlação compara o comportamento de dois genes ao longo de um conjunto de amostras; com poucas amostras, ela não tem sentido estatístico.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="2" data-n="3" data-tipo="completar">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>A correlação de <span class="quiz-menu" data-opcoes="Pearson|Spearman" data-k="cTEtMzowOjA=" data-j="0"></span> mede relações <strong>lineares</strong>, enquanto a de <span class="quiz-menu" data-opcoes="Pearson|Spearman" data-k="cTEtMzoxOjE=" data-j="1"></span> mede relações <strong>monotônicas</strong>, lineares ou não.</p>
+</div>
+<div class="quiz-explicacao">
+<p>Spearman é menos restritiva: verifica apenas se as variáveis crescem ou diminuem juntas, sem exigir taxa constante.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="2" data-n="4" data-tipo="completar">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Em uma rede <strong>com sinal</strong>, as correlações são reescalonadas para o intervalo de 0 a 1. Uma correlação de Pearson de −1 (negativa perfeita) passa a valer <span class="quiz-lacuna" data-j="0" data-k="cTEtNDowOjA=" data-tamanho="4"></span>, e uma correlação nula passa a valer <span class="quiz-lacuna" data-tol="0,01" data-j="1" data-k="cTEtNDoxOjAsNQ==" data-tamanho="5"></span>.</p>
+</div>
+<div class="quiz-dicas">
+<div class="quiz-dica-texto">
+<p>Uma forma comum de reescalonar é (1 + r) / 2.</p>
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>(1 + (−1)) / 2 = 0 e (1 + 0) / 2 = 0,5. Valores abaixo de 0,5 indicam correlação negativa; acima de 0,5, positiva.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="5" data-k="cTEtNTox" data-tipo="vf">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Uma rede de coexpressão permite concluir que um gene regula outro, ou seja, distinguir genes regulatórios de genes regulados.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Redes de coexpressão são não-direcionadas e não informam causalidade.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="6" data-k="cTEtNjox" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Como o <strong>WGCNA</strong> define os módulos de coexpressão?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Por k-means, com o número de módulos escolhido ao acaso.
+</div>
+<div class="quiz-opcao" data-i="1">
+Por agrupamento hierárquico, cortando os ramos da árvore a uma altura definida pelo usuário.
+</div>
+<div class="quiz-opcao" data-i="2">
+Pelo grau de entrada e de saída de cada gene.
+</div>
+<div class="quiz-opcao" data-i="3">
+Pela busca de motivos <em>feedforward</em>.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O WGCNA constrói uma árvore de agrupamento a partir da rede de correlação; cada ramo cortado vira um módulo.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-n="7" data-k="cTEtNzox" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Um gene de função desconhecida está em um módulo enriquecido em termos de reparo de DNA. O princípio que permite propor que ele também participe do reparo de DNA é:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+centralidade-letalidade.
+</div>
+<div class="quiz-opcao" data-i="1">
+culpado por associação (<em>guilt by association</em>).
+</div>
+<div class="quiz-opcao" data-i="2">
+ligação preferencial.
+</div>
+<div class="quiz-opcao" data-i="3">
+interólogo.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O princípio GBA supõe que genes coexpressos participam do mesmo processo biológico.</p>
+</div>
+</div>
+<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Explique a diferença entre uma rede de coexpressão <strong>ponderada</strong> e uma <strong>não-ponderada</strong>, como se obtém a segunda a partir da primeira e qual cuidado é preciso ter nessa conversão.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> na rede ponderada, todos os genes estão conectados e cada aresta tem um peso contínuo entre 0 e 1 que indica a força da co-regulação. Na não-ponderada, a conexão é binária (0 ou 1). Obtém-se a não-ponderada aplicando um <strong>limiar</strong> de correlação: pares acima do limiar ficam conectados e os demais, desconectados. Cuidado: a escolha do limiar é arbitrária e muda a topologia da rede; além disso, perde-se a informação sobre a força das relações (limiares baixos geram muitas arestas espúrias, altos podem eliminar relações reais).</p>
+<p><strong>Critérios:</strong> (1) define as duas redes; (2) explica o uso de um limiar; (3) aponta uma limitação pertinente da conversão.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -821,7 +1069,7 @@ STUART, Joshua M. <em>et al.</em> <a href="https://doi.org/10.1126/science.10874
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

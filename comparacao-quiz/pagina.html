@@ -84,7 +84,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4927e9021c3510e0a9c3ec2f33af9350.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-c78b2b3c9150e59252287c89e0d60e69.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/quizdown-0.6.0/quizdown.js"></script>
 <script src="../site_libs/quarto-contrib/quizdown-0.6.0/quizdownKatex.js"></script>
 <script src="../site_libs/quarto-contrib/quizdown-0.6.0/quizdownHighlight.js"></script>
@@ -119,6 +119,83 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
 
 <link rel="stylesheet" href="include/webex.css">
@@ -470,6 +547,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -625,8 +708,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <section id="a.-extensão-própria-quiz" class="level1">
 <h1>A. Extensão própria (<code>quiz</code>)</h1>
-<div class="quiz" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Extensão própria" data-quiz="1">
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="1" data-k="cTEtMTox">
+<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1" data-titulo="Extensão própria" data-nota-minima="6">
+<div class="quiz-questao" data-n="1" data-multi="false" data-k="cTEtMTox" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -648,7 +731,7 @@ Surge das interações entre os componentes e não pode ser atribuída a nenhuma
 <p>Propriedades emergentes surgem <strong>das interações</strong> entre os componentes (Kitano, 2002).</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-multi="false" data-n="2" data-k="cTEtMjox">
+<div class="quiz-questao" data-n="2" data-multi="false" data-k="cTEtMjox" data-tipo="vf">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -667,7 +750,7 @@ Falso
 <p>Falso. A diferença está no foco na <strong>dinâmica e na interação</strong> entre os componentes.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="true" data-n="3" data-k="cTEtMzowLDE=">
+<div class="quiz-questao" data-n="3" data-multi="true" data-k="cTEtMzowLDE=" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -692,7 +775,7 @@ Modelo de reação-difusão
 <p>A Teoria Geral dos Sistemas é de Bertalanffy; a reação-difusão, de Turing.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="2">
+<div class="quiz-questao" data-n="4" data-lacunas="2" data-tipo="completar">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -708,7 +791,7 @@ Modelo de reação-difusão
 <p>São 10 reações, todas no citosol.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="ordenar" data-n="5" data-total-itens="4">
+<div class="quiz-questao" data-n="5" data-total-itens="4" data-tipo="ordenar">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -931,8 +1014,8 @@ locale: pt
 <h1>D. webexercises</h1>
 <div class="webex-check webex-box">
 <p><strong>1.</strong> O que caracteriza uma <strong>propriedade emergente</strong>?</p>
-<div id="radio_YWDLKSHZZA" class="webex-radiogroup">
-<label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value=""> <span>É uma propriedade de um único componente isolado.</span></label><label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value="answer"> <span>Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.</span></label><label><input type="radio" autocomplete="off" name="radio_YWDLKSHZZA" value=""> <span>É o resultado da soma linear das atividades de cada componente.</span></label>
+<div id="radio_LIRWCVLENC" class="webex-radiogroup">
+<label><input type="radio" autocomplete="off" name="radio_LIRWCVLENC" value=""> <span>É uma propriedade de um único componente isolado.</span></label><label><input type="radio" autocomplete="off" name="radio_LIRWCVLENC" value="answer"> <span>Surge das interações entre os componentes e não pode ser atribuída a nenhuma parte isolada.</span></label><label><input type="radio" autocomplete="off" name="radio_LIRWCVLENC" value=""> <span>É o resultado da soma linear das atividades de cada componente.</span></label>
 </div>
 <p><strong>2.</strong> A principal diferença entre Biologia de Sistemas e Bioinformática é que só a primeira usa computadores. <select class="webex-select"><option value="blank"></option><option value="NA">TRUE</option><option value="answer">FALSE</option></select></p>
 <p><strong>3.</strong> Quantas enzimas participam da glicólise? <input class="webex-solveme nospaces" size="2" data-answer="[&quot;10&quot;]"></p>
@@ -966,7 +1049,7 @@ Ver explicação
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script>
 
 /* update total correct if #webex-total_correct exists */

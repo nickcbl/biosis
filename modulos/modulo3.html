@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
 
 <meta property="og:title" content="03 — Redes Biológicas – CI0932 - Biologia de Sistemas">
@@ -448,6 +527,12 @@ div.csl-indent {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -504,6 +589,7 @@ div.csl-indent {
   <li><a href="#bifan-leque-duplo" id="toc-bifan-leque-duplo" class="nav-link" data-scroll-target="#bifan-leque-duplo"><span class="header-section-number">2.5.4</span> <em>Bifan</em> (leque duplo)</a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">3</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -531,7 +617,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -1025,8 +1111,172 @@ Nota
 </ul>
 <hr>
 <p><em>Baseado em slides de aula de Biologia de Sistemas.</em></p>
+<hr>
 </section>
 </section>
+</section>
+<section id="sec-questoes" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Questões de fixação</h1>
+<div class="quiz" data-quiz="1" data-titulo="Questões do Módulo 3" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
+<div class="quiz-questao" data-k="cTEtMToy" data-multi="false" data-tipo="multipla" data-n="1">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Em uma <strong>rede metabólica</strong>, os nós e as arestas representam, respectivamente:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+genes e correlação de expressão.
+</div>
+<div class="quiz-opcao" data-i="1">
+proteínas e interação física.
+</div>
+<div class="quiz-opcao" data-i="2">
+substratos/produtos e reações metabólicas.
+</div>
+<div class="quiz-opcao" data-i="3">
+enzimas e fatores de transcrição.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Na rede metabólica, os nós são metabólitos (substratos e produtos) e as arestas são as reações que convertem um composto em outro.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="3" data-tipo="completar" data-n="2">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Associe cada objetivo à centralidade mais adequada:</p>
+<ul>
+<li>Encontrar <strong>gargalos e pontes</strong> entre partes da rede: <span class="quiz-menu" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Autovetor" data-j="0" data-k="cTEtMjowOjE="></span></li>
+<li>Encontrar nós que alcançam todos os outros em <strong>poucos passos</strong>: <span class="quiz-menu" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Alavancagem" data-j="1" data-k="cTEtMjoxOjI="></span></li>
+<li>Encontrar nós ligados a <strong>outros nós importantes</strong> (hierarquia de controle): <span class="quiz-menu" data-opcoes="Grau|Proximidade (closeness)|Autovetor|Difusão (Katz)" data-j="2" data-k="cTEtMjoyOjI="></span></li>
+</ul>
+</div>
+<div class="quiz-explicacao">
+<p>Intermediação conta quantos menores caminhos passam pelo nó; proximidade mede a distância média até os demais; autovetor pondera a importância dos vizinhos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="1" data-tipo="completar" data-n="3">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Em uma rede com <strong>n = 11</strong> nós, um vértice tem grau 5. Sua centralidade de grau <strong>normalizada</strong> é <span class="quiz-lacuna" data-k="cTEtMzowOjAsNQ==" data-tol="0,01" data-j="0" data-tamanho="6"></span>.</p>
+</div>
+<div class="quiz-dicas">
+<div class="quiz-dica-texto">
+<p>Divida o grau pelo número máximo de conexões possíveis, n − 1.</p>
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>5 / (11 − 1) = 0,5.</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNDow" data-multi="false" data-tipo="vf" data-n="4">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Redes livres de escala são mais resistentes a falhas aleatórias, porém mais vulneráveis a ataques direcionados aos <em>hubs</em>.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Como a maioria dos nós tem poucas ligações, removê-los ao acaso afeta pouco a rede; já a remoção de um <em>hub</em> compromete desproporcionalmente a conectividade.</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNTowLDEsMg==" data-multi="true" data-tipo="multipla" data-n="5">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Quais características descrevem uma rede de <strong>mundo pequeno</strong>? (Marque todas as corretas.)</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+A maioria dos vértices não é vizinha de todos os outros.
+</div>
+<div class="quiz-opcao" data-i="1">
+Os vizinhos de um vértice tendem a ser vizinhos entre si.
+</div>
+<div class="quiz-opcao" data-i="2">
+Quase todos os vértices são alcançados em poucos passos.
+</div>
+<div class="quiz-opcao" data-i="3">
+A distribuição de graus é sempre homogênea, sem <em>hubs</em>.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Mundo pequeno combina agrupamento local alto com distâncias curtas. A homogeneidade de graus não faz parte da definição.</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNjox" data-multi="false" data-tipo="multipla" data-n="6">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>No motivo <em>feedforward loop</em> (A→B→C e A→C), a função típica é:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+gerar oscilações sustentadas.
+</div>
+<div class="quiz-opcao" data-i="1">
+filtrar pulsos curtos, respondendo apenas a sinais persistentes.
+</div>
+<div class="quiz-opcao" data-i="2">
+criar estados estáveis irreversíveis, como na diferenciação celular.
+</div>
+<div class="quiz-opcao" data-i="3">
+distribuir um sinal de dois receptores para dois genes efetores.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O FFL atua como filtro temporal (ex.: genes da lactose em <em>E. coli</em>, via CRP). Oscilações vêm do <em>feedback</em> negativo, estados irreversíveis do <em>feedback</em> positivo e a distribuição de dois para dois é o <em>bifan</em>.</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNzox" data-multi="false" data-tipo="vf" data-n="7">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Um operon bacteriano, em que um único fator de transcrição controla vários genes da mesma via, é um exemplo de motivo <em>bifan</em>.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Um regulador controlando vários alvos sem regulação entre eles é o <strong>SIM</strong> (<em>Single Input Module</em>). No <em>bifan</em>, dois reguladores controlam os mesmos dois alvos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Em uma rede de interação proteína-proteína de um patógeno, você precisa escolher um alvo para uma vacina ou anticorpo monoclonal. Compare o uso da <strong>centralidade de grau</strong> e da <strong>centralidade de alavancagem</strong> para essa escolha e diga qual você priorizaria e por quê.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> a centralidade de grau aponta <em>hubs</em>, proteínas com muitas interações diretas; inibi-las tende a causar grande impacto, mas também pode perturbar muito o sistema. A centralidade de alavancagem destaca nós mais conectados que seus vizinhos, como “conectores de periferia” (por exemplo, proteínas de membrana essenciais para a virulência) que fazem a interface entre um módulo e o resto da rede. Para vacina/anticorpo, a alavancagem é interessante porque permite isolar um módulo crítico sem perturbar todo o sistema, e proteínas de membrana são acessíveis a anticorpos.</p>
+<p><strong>Critérios:</strong> (1) define corretamente grau; (2) define corretamente alavancagem; (3) faz uma escolha justificada considerando o impacto na rede e a acessibilidade do alvo.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -1063,7 +1313,7 @@ ZHANG, Cheng; HUA, Qiang. <a href="https://doi.org/10.3389/fphys.2015.00413">App
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -477,6 +556,12 @@ window.Quarto = {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -556,6 +641,7 @@ window.Quarto = {
   <li><a href="#lista-de-adjacência" id="toc-lista-de-adjacência" class="nav-link" data-scroll-target="#lista-de-adjacência"><span class="header-section-number">2.13.2</span> Lista de adjacência</a></li>
   </ul></li>
   </ul></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">3</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -583,7 +669,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -1628,8 +1714,195 @@ Nota
 </div>
 </div>
 </div>
+<hr>
 </section>
 </section>
+</section>
+<section id="sec-questoes" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Questões de fixação</h1>
+<div class="quiz" data-titulo="Questões do Módulo 2" data-nota-minima="6" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
+<div class="quiz-questao" data-k="cTEtMTox" data-multi="false" data-n="1" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Por que Euler concluiu que <strong>não</strong> é possível atravessar as sete pontes de Königsberg passando por cada uma exatamente uma vez?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Porque o grafo das pontes é desconectado.
+</div>
+<div class="quiz-opcao" data-i="1">
+Porque todos os quatro vértices do grafo têm grau ímpar.
+</div>
+<div class="quiz-opcao" data-i="2">
+Porque o grafo possui laços.
+</div>
+<div class="quiz-opcao" data-i="3">
+Porque o número de pontes é ímpar.
+</div>
+</div>
+<div class="quiz-dicas">
+<div class="quiz-dica-texto">
+<p>Pense no <strong>grau</strong> de cada região (quantas pontes chegam a ela).</p>
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Um caminho que percorre cada aresta uma única vez (caminho euleriano) exige no máximo dois vértices de grau ímpar. Em Königsberg, os quatro vértices têm grau ímpar.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="3" data-n="2" data-tipo="completar">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Na notação <strong>G = (V, E)</strong>, V é o conjunto de <span class="quiz-menu" data-opcoes="arestas|vértices|pesos" data-k="cTEtMjowOjE=" data-j="0"></span> e E é o conjunto de <span class="quiz-menu" data-opcoes="arestas|vértices|caminhos" data-k="cTEtMjoxOjA=" data-j="1"></span>. Em uma rede de regulação gênica, os genes seriam representados como <span class="quiz-lacuna" data-k="cTEtMjoyOnbDqXJ0aWNlc3x2ZXJ0aWNlc3xuw7NzfG5vc3x2w6lydGljZXxuw7M=" data-j="2"></span>.</p>
+</div>
+<div class="quiz-explicacao">
+<p>Vértices (nós) representam os elementos (genes, proteínas, metabólitos) e arestas representam as relações entre eles (interações, reações).</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtMzox" data-multi="false" data-n="3" data-tipo="vf">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>A relação “o GeneX ativa a expressão do GeneY” é melhor representada por uma aresta <strong>não-direcionada</strong>.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Ativação indica causa e efeito (precedência), por isso a aresta é <strong>direcionada</strong>: GeneX → GeneY.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="2" data-n="4" data-tipo="completar">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Use a lista de adjacência abaixo, de um grafo não-direcionado:</p>
+<ul>
+<li>2 = {1, 3, 5}</li>
+<li>3 = {2, 4}</li>
+<li>6 = {4}</li>
+</ul>
+<p>O grau do vértice 2 é <span class="quiz-lacuna" data-j="0" data-k="cTEtNDowOjM=" data-tamanho="4"></span> e o grau do vértice 6 é <span class="quiz-lacuna" data-j="1" data-k="cTEtNDoxOjE=" data-tamanho="4"></span>.</p>
+</div>
+<div class="quiz-explicacao">
+<p>O grau é o número de arestas que incidem no vértice: o vértice 2 tem três vizinhos e o vértice 6 tem apenas um (é uma “folha”).</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNTowLDEsMw==" data-multi="true" data-n="5" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Quais das afirmações sobre <strong>tipos de passeio</strong> estão corretas? (Marque todas as corretas.)</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Em um passeio (<em>walk</em>), vértices e arestas podem se repetir.
+</div>
+<div class="quiz-opcao" data-i="1">
+Em uma trilha (<em>trail</em>), as arestas são todas distintas, mas os vértices podem se repetir.
+</div>
+<div class="quiz-opcao" data-i="2">
+Em um caminho hamiltoniano, cada <strong>aresta</strong> é visitada exatamente uma vez.
+</div>
+<div class="quiz-opcao" data-i="3">
+Um ciclo é um passeio fechado, sem repetir arestas, em que o vértice inicial e o final são o mesmo.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>O caminho hamiltoniano passa por cada <strong>vértice</strong> uma única vez. Quem passa por cada <strong>aresta</strong> uma única vez é o caminho euleriano.</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNjow" data-multi="false" data-n="6" data-tipo="vf">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>A matriz de adjacência de um grafo não-direcionado é sempre simétrica.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Se A está ligado a B, B também está ligado a A, então a posição (A, B) é igual à posição (B, A).</p>
+</div>
+</div>
+<div class="quiz-questao" data-k="cTEtNzox" data-multi="false" data-n="7" data-tipo="multipla">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Uma rede liga <strong>fármacos</strong> às <strong>proteínas-alvo</strong> sobre as quais atuam, e não há arestas entre dois fármacos nem entre duas proteínas. Esse grafo é:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+um multigrafo.
+</div>
+<div class="quiz-opcao" data-i="1">
+bipartido.
+</div>
+<div class="quiz-opcao" data-i="2">
+uma árvore.
+</div>
+<div class="quiz-opcao" data-i="3">
+um hipergrafo.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Os vértices se dividem em dois conjuntos disjuntos (fármacos e proteínas), e as arestas só ligam vértices de conjuntos diferentes: é um grafo bipartido.</p>
+</div>
+</div>
+<div class="quiz-questao" data-total-itens="3" data-n="8" data-tipo="ordenar">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Ordenar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Ordene os conceitos do <strong>mais geral</strong> (menos restrições) para o <strong>mais restrito</strong>:</p>
+</div>
+<div class="quiz-itens">
+<div class="quiz-item" data-i="0">
+Passeio (vértices e arestas podem se repetir)
+</div>
+<div class="quiz-item" data-i="1">
+Trilha (arestas não se repetem)
+</div>
+<div class="quiz-item" data-i="2">
+Caminho (vértices não se repetem)
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Todo caminho é uma trilha (sem vértices repetidos, não há como repetir arestas), e toda trilha é um passeio.</p>
+</div>
+</div>
+<div class="quiz-questao" data-n="9" data-tipo="discursiva">
+<div class="quiz-cabecalho">
+<strong>Questão 9</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Você recebeu uma rede de coexpressão gênica em que cada aresta tem um valor de correlação entre dois genes. Que tipo de grafo é esse quanto à direção e ao peso das arestas? Explique por que essa representação é adequada e qual layout você usaria para visualizar módulos funcionais.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> é um grafo <strong>não-direcionado</strong> (a coexpressão é uma relação simétrica, sem precedência) e <strong>ponderado/valorado</strong> (o peso de cada aresta é a correlação). Para visualizar módulos, o layout mais indicado é o <strong>force-directed</strong> (dirigido por forças), que aproxima vértices muito conectados e separa grupos.</p>
+<p><strong>Critérios:</strong> (1) identifica não-direcionado e justifica pela simetria; (2) identifica ponderado e o significado do peso; (3) indica o layout force-directed (ou equivalente) e justifica.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -1648,7 +1921,7 @@ NEWMAN, Mark E. J. <strong>Networks: An Introduction</strong>. Oxford: Oxford Un
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
 
 <meta property="og:title" content="09 — Redes de Interação Proteína-Proteína – CI0932 - Biologia de Sistemas">
@@ -448,6 +527,12 @@ div.csl-indent {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -504,6 +589,7 @@ div.csl-indent {
   <ul class="collapse">
   <li><a href="#interação-doença-doença" id="toc-interação-doença-doença" class="nav-link" data-scroll-target="#interação-doença-doença"><span class="header-section-number">11.1</span> Interação Doença-Doença</a></li>
   </ul></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">12</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -531,7 +617,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -772,7 +858,166 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 <li>Potencial para co-tratamento de doenças.</li>
 <li>Redes PPI podem ser usadas integradas com dados de doenças, para descobrir proteínas envolvidas em mais de uma patologia — servindo de foco para alvos terapêuticos e estratégias de co-tratamento.</li>
 </ul>
+<hr>
 </section>
+</section>
+<section id="sec-questoes" class="level1" data-number="12">
+<h1 data-number="12"><span class="header-section-number">12</span> Questões de fixação</h1>
+<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 9" data-nota-minima="6" data-quiz="1">
+<div class="quiz-questao" data-multi="false" data-k="cTEtMTox" data-tipo="multipla" data-n="1">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Qual destas <strong>não</strong> deve ser considerada uma interação proteína-proteína em uma rede PPI?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+A ligação entre duas subunidades de um complexo enzimático.
+</div>
+<div class="quiz-opcao" data-i="1">
+O contato de uma proteína com uma chaperona durante seu dobramento.
+</div>
+<div class="quiz-opcao" data-i="2">
+A ligação transiente de uma quinase ao seu substrato durante a sinalização.
+</div>
+<div class="quiz-opcao" data-i="3">
+A associação entre um receptor e seu adaptador intracelular.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Interações durante produção, dobramento, checagem ou degradação (ribossomo, chaperonas, proteassoma) são genéricas e ficam fora da definição. Interações transientes e específicas, como quinase–substrato, contam.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-k="cTEtMjox" data-tipo="vf" data-n="2">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Para entrar em uma rede PPI, a interação precisa ser estável e permanente.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Interações <strong>transientes</strong>, que dependem da função e do contexto celular, também são PPIs.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="2" data-tipo="completar" data-n="3">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>O Y2H detecta interações do tipo <span class="quiz-menu" data-j="0" data-k="cTEtMzowOjA=" data-opcoes="binária|co-complexo"></span>, enquanto AP-MS e Co-IP detectam interações do tipo <span class="quiz-menu" data-j="1" data-k="cTEtMzoxOjE=" data-opcoes="binária|co-complexo"></span>.</p>
+</div>
+<div class="quiz-explicacao">
+<p>Y2H testa pares de proteínas; AP-MS e Co-IP capturam grupos de proteínas, o que exige um modelo (spoke ou matrix) para inferir os pares.</p>
+</div>
+</div>
+<div class="quiz-questao" data-lacunas="2" data-tipo="completar" data-n="4">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Em um experimento AP-MS, uma isca capturou <strong>4 presas</strong>. Pelo modelo <strong>spoke</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDowOjQ=" data-tamanho="4" data-j="0"></span> interações; pelo modelo <strong>matrix</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDoxOjEw" data-tamanho="4" data-j="1"></span> interações.</p>
+</div>
+<div class="quiz-dicas">
+<div class="quiz-dica-texto">
+<p>No matrix, todas as 5 proteínas do complexo são ligadas entre si: 5 × 4 / 2.</p>
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Spoke liga só a isca a cada presa (4). Matrix liga todos contra todos: 5 × 4 / 2 = 10. Por isso o matrix tem maior cobertura, mas menor confiança.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="true" data-k="cTEtNTowLDEsMiwz" data-tipo="multipla" data-n="5">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Quais fatores influenciam se uma interação proteína-proteína ocorre em uma célula? (Marque todas as corretas.)</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Tipo de célula e estágio de desenvolvimento.
+</div>
+<div class="quiz-opcao" data-i="1">
+Fase do ciclo celular.
+</div>
+<div class="quiz-opcao" data-i="2">
+Modificações como fosforilação.
+</div>
+<div class="quiz-opcao" data-i="3">
+Presença de cofatores e de outros parceiros de ligação.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Todos esses fatores influenciam: a interação pode ser específica de um momento celular.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-k="cTEtNjox" data-tipo="multipla" data-n="6">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p><em>Hubs</em> que interagem com seus parceiros <strong>em tempos e locais diferentes</strong>, conectando módulos e funções, são chamados de:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+<em>hubs party</em>.
+</div>
+<div class="quiz-opcao" data-i="1">
+<em>hubs date</em>.
+</div>
+<div class="quiz-opcao" data-i="2">
+<em>hubs</em> intramodulares.
+</div>
+<div class="quiz-opcao" data-i="3">
+nós de alavancagem.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p><em>Hubs date</em> conectam módulos em momentos diferentes; <em>hubs party</em> interagem com todos os parceiros ao mesmo tempo, dentro de complexos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-multi="false" data-k="cTEtNzow" data-tipo="vf" data-n="7">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>Pela regra de <strong>centralidade-letalidade</strong>, proteínas muito conectadas em uma rede PPI tendem a ser essenciais.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Verdadeiro. Essa observação foi feita por Jeong e colaboradores (2001) em levedura.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Explique como uma rede PPI integrada a dados de doenças pode ajudar a encontrar <strong>alvos terapêuticos</strong> e estratégias de <strong>co-tratamento</strong>. Use os conceitos de <em>hub</em> e de módulo na sua resposta.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> ao mapear proteínas associadas a doenças na rede PPI, é possível identificar módulos (grupos de proteínas com função comum ou de um mesmo complexo) ligados a cada doença e proteínas que participam de mais de uma doença (interação doença-doença). Proteínas compartilhadas ou <em>hubs</em> que conectam módulos de doenças diferentes são candidatas a alvos para co-tratamento. É preciso cuidado com <em>hubs</em>, porque pela regra de centralidade-letalidade eles tendem a ser essenciais, e atingi-los pode causar efeitos colaterais; proteínas que fazem ponte entre módulos (como <em>hubs date</em>) ou proteínas específicas de um módulo de doença podem ser alvos mais seletivos.</p>
+<p><strong>Critérios:</strong> (1) explica a integração da rede com dados de doenças; (2) usa corretamente os conceitos de módulo e de <em>hub</em>; (3) relaciona com alvos terapêuticos ou co-tratamento, considerando algum risco ou limitação.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -800,7 +1045,7 @@ JEONG, Hawoong <em>et al.</em> <a href="https://doi.org/10.1038/35075138">Lethal
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

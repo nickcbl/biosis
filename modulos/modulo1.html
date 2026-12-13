@@ -69,7 +69,7 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
 <link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
@@ -99,6 +99,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 
 
 <meta property="og:title" content="01 — Histórico e Conceitos – CI0932 - Biologia de Sistemas">
@@ -449,6 +526,12 @@ div.csl-indent {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -524,7 +607,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">12 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -866,8 +949,8 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
 </section>
 <section id="sec-questoes" class="level1" data-number="10">
 <h1 data-number="10"><span class="header-section-number">10</span> Questões de fixação</h1>
-<div class="quiz" data-nota-minima="6" data-titulo="Questões do Módulo 1" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
-<div class="quiz-questao" data-tipo="multipla" data-n="1" data-multi="false" data-k="cTEtMTox">
+<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-quiz="1" data-titulo="Questões do Módulo 1">
+<div class="quiz-questao" data-multi="false" data-n="1" data-tipo="multipla" data-k="cTEtMTox">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -892,7 +975,7 @@ Rede de interações proteicas combinada a vias metabólicas desreguladas (ex.: 
 <p>Propriedades emergentes surgem <strong>das interações</strong> entre os componentes (Kitano, 2002). Por isso não são explicadas pela simples soma das partes, ideia central do holismo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-n="2" data-multi="false" data-k="cTEtMjow">
+<div class="quiz-questao" data-multi="false" data-n="2" data-tipo="vf" data-k="cTEtMjow">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -911,7 +994,7 @@ Falso
 <p>Verdadeiro. Essa é a definição de reducionismo usada no módulo, em contraponto ao holismo, que foca nas interações e nas propriedades emergentes.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="3" data-multi="false" data-k="cTEtMzoy">
+<div class="quiz-questao" data-multi="false" data-n="3" data-tipo="multipla" data-k="cTEtMzoy">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -936,7 +1019,7 @@ Teoria → Validação experimental → Modelagem → Publicação
 <p>O ciclo começa na teoria, que é formalizada em um modelo (analítico ou computacional). O modelo gera previsões que são validadas experimentalmente, e os resultados levam ao refinamento do modelo ou da teoria, reiniciando o ciclo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-n="4" data-multi="false" data-k="cTEtNDox">
+<div class="quiz-questao" data-multi="false" data-n="4" data-tipo="vf" data-k="cTEtNDox">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -955,7 +1038,7 @@ Falso
 <p>Falso. As duas áreas usam ferramentas computacionais. A diferença conceitual destacada no módulo é o <strong>foco na dinâmica e na interação</strong> entre os componentes do sistema estudado.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="5" data-multi="false" data-k="cTEtNTox">
+<div class="quiz-questao" data-multi="false" data-n="5" data-tipo="multipla" data-k="cTEtNTox">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -980,7 +1063,7 @@ o padrão é determinado diretamente pela sequência de DNA de cada célula, sem
 <p>A combinação de <strong>autoativação local</strong> com <strong>inibição de longo alcance</strong> (inibidor mais difusível) faz pequenas perturbações em um meio homogêneo crescerem até formar listras ou manchas estáveis.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="6" data-multi="false" data-k="cTEtNjoy">
+<div class="quiz-questao" data-multi="false" data-n="6" data-tipo="multipla" data-k="cTEtNjoy">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1005,7 +1088,7 @@ propôs a Teoria Geral dos Sistemas aplicada ao sistema nervoso.
 <p>Foi um dos primeiros <strong>modelos matemáticos quantitativos</strong> de um processo biológico, integrando dados experimentais (axônio gigante da lula) e modelagem da dinâmica dos canais de Na⁺ e K⁺.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="7" data-multi="true" data-k="cTEtNzowLDE=">
+<div class="quiz-questao" data-multi="true" data-n="7" data-tipo="multipla" data-k="cTEtNzowLDE=">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1030,7 +1113,7 @@ O modelo matemático da função cardíaca (1960).
 <p>CellDesigner e SBML estão ligados a Kitano. A Teoria Geral dos Sistemas é de <strong>Ludwig von Bertalanffy</strong>, e o modelo da função cardíaca é de <strong>Denis Noble</strong>.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="8" data-multi="false" data-k="cTEtODow">
+<div class="quiz-questao" data-multi="false" data-n="8" data-tipo="multipla" data-k="cTEtODow">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1055,7 +1138,7 @@ Reducionista clássica
 <p>A abordagem <em>top-down</em> parte de <strong>dados ômicos em larga escala</strong> para reconstruir uma visão global do sistema e só depois investigar componentes individuais.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-n="9" data-multi="false" data-k="cTEtOTow">
+<div class="quiz-questao" data-multi="false" data-n="9" data-tipo="vf" data-k="cTEtOTow">
 <div class="quiz-cabecalho">
 <strong>Questão 9</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1074,7 +1157,7 @@ Falso
 <p>Verdadeiro. Esse é o conceito proposto por Denis Noble, em contraponto às abordagens <em>bottom-up</em> e <em>top-down</em>.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="discursiva" data-n="10">
+<div class="quiz-questao" data-n="10" data-tipo="discursiva">
 <div class="quiz-cabecalho">
 <strong>Questão 10</strong> <span class="quiz-tipo">Discursiva</span>
 </div>
@@ -1205,7 +1288,7 @@ TYSON, John J.; CHEN, Katherine C.; NOVÁK, Béla. <a href="https://doi.org/10.1
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

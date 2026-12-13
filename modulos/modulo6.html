@@ -70,7 +70,9 @@ div.csl-indent {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-106c0b69de8789322dc34449b27def94.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-baa6ce0105f92c0421cbaf0dd40c0ff1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="../site_libs/quarto-contrib/quiz-1.0.0/quiz.js"></script>
+<link href="../site_libs/quarto-contrib/quiz-1.0.0/quiz.css" rel="stylesheet">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -98,6 +100,83 @@ div.csl-indent {
     "search-label": "Procurar"
   }
 }</script>
+<!-- BIOSIS: menu lateral recolhível + barra de progresso de leitura -->
+<script>
+(function () {
+  var KEY = 'biosis-menu-recolhido';
+  var root = document.documentElement;
+  // Aplica o estado salvo antes da página aparecer (evita "piscar")
+  try { if (localStorage.getItem(KEY) === '1') root.classList.add('sb-recolhido'); } catch (e) {}
+
+  function recolhido() { return root.classList.contains('sb-recolhido'); }
+  function atualizar() {
+    var c = recolhido();
+    document.querySelectorAll('.sb-toggle').forEach(function (b) {
+      b.setAttribute('aria-expanded', String(!c));
+    });
+  }
+  function definir(valor) {
+    root.classList.toggle('sb-recolhido', valor);
+    try { localStorage.setItem(KEY, valor ? '1' : '0'); } catch (e) {}
+    atualizar();
+  }
+  function botao(classe, html, rotulo) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'sb-toggle ' + classe;
+    b.setAttribute('aria-controls', 'quarto-sidebar');
+    b.setAttribute('aria-label', rotulo);
+    b.title = rotulo + ' (atalho: [ )';
+    b.innerHTML = html;
+    return b;
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    var sb = document.getElementById('quarto-sidebar');
+    if (sb && document.body.classList.contains('docked')) {
+      root.classList.add('tem-menu');
+      var fechar = botao('sb-toggle-fechar',
+        '<i class="bi bi-chevron-double-left" aria-hidden="true"></i><span>Recolher menu</span>',
+        'Recolher menu lateral');
+      var abrir = botao('sb-toggle-abrir',
+        '<i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span>Menu</span>',
+        'Mostrar menu lateral');
+      sb.insertBefore(fechar, sb.firstChild);
+      document.body.appendChild(abrir);
+      fechar.addEventListener('click', function () { definir(true); abrir.focus(); });
+      abrir.addEventListener('click', function () { definir(false); fechar.focus(); });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== '[' || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (/^(input|textarea|select)$/i.test(t.tagName) || t.isContentEditable) return;
+        definir(!recolhido());
+      });
+      atualizar();
+      // ativa a animação só depois do primeiro desenho
+      requestAnimationFrame(function () { root.classList.add('sb-animado'); });
+    }
+
+    // Barra de progresso de leitura (só em páginas com sumário "Nesta página")
+    if (document.getElementById('TOC')) {
+      var barra = document.createElement('div');
+      barra.className = 'leitura-progresso';
+      barra.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(barra);
+      var tick = false;
+      var mover = function () {
+        var h = document.documentElement;
+        var max = h.scrollHeight - h.clientHeight;
+        barra.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, h.scrollTop / max) : 0) + ')';
+        tick = false;
+      };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(mover); }
+      }, { passive: true });
+      mover();
+    }
+  });
+})();
+</script>
 <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
@@ -451,6 +530,12 @@ div.csl-indent {
  <span class="menu-text">Comparação de extensões de quiz (slides)</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../comparacao-quiz/exemplo-quiz.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Quiz: exemplo de todas as possibilidades</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -508,6 +593,7 @@ div.csl-indent {
   <li><a href="#métodos-de-integração-baseados-em-redes" id="toc-métodos-de-integração-baseados-em-redes" class="nav-link" data-scroll-target="#métodos-de-integração-baseados-em-redes"><span class="header-section-number">10.1</span> Métodos de integração baseados em redes</a></li>
   <li><a href="#outros-métodos-de-integração" id="toc-outros-métodos-de-integração" class="nav-link" data-scroll-target="#outros-métodos-de-integração"><span class="header-section-number">10.2</span> Outros métodos de integração</a></li>
   </ul></li>
+  <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">11</span> Questões de fixação</a></li>
   <li><a href="#referências-e-leituras-recomendadas" id="toc-referências-e-leituras-recomendadas" class="nav-link" data-scroll-target="#referências-e-leituras-recomendadas">Referências e leituras recomendadas</a></li>
   </ul>
 </nav>
@@ -535,7 +621,7 @@ div.csl-indent {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">13 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -996,7 +1082,172 @@ Nota
 </ul>
 </div>
 </div>
+<hr>
 </section>
+</section>
+<section id="sec-questoes" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
+<div class="quiz" data-nota-minima="6" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 6">
+<div class="quiz-questao" data-tipo="ordenar" data-n="1" data-total-itens="4">
+<div class="quiz-cabecalho">
+<strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Coloque na ordem correta as etapas do <strong>processamento</strong> de dados ômicos:</p>
+</div>
+<div class="quiz-itens">
+<div class="quiz-item" data-i="0">
+Controle de qualidade, pré-processamento e limpeza
+</div>
+<div class="quiz-item" data-i="1">
+Alinhamento/mapeamento e quantificação
+</div>
+<div class="quiz-item" data-i="2">
+Normalização
+</div>
+<div class="quiz-item" data-i="3">
+Identificação de características significativas
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Erros nas primeiras etapas se propagam para todo o restante da análise; por isso o controle de qualidade vem sempre primeiro.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="multipla" data-n="2" data-multi="false" data-k="cTEtMjox">
+<div class="quiz-cabecalho">
+<strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Por que integrar transcriptoma e proteoma, em vez de analisar só o transcriptoma?</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Porque o proteoma tem sempre menos ruído técnico.
+</div>
+<div class="quiz-opcao" data-i="1">
+Porque alterações no RNA podem não se refletir nas proteínas, por exemplo por regulação pós-traducional.
+</div>
+<div class="quiz-opcao" data-i="2">
+Porque o transcriptoma não pode ser normalizado.
+</div>
+<div class="quiz-opcao" data-i="3">
+Porque o RNA-Seq não mede expressão gênica.
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>As camadas ômicas interagem de forma não linear; só integrando-as é possível captar mecanismos que não aparecem em uma camada isolada.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="2">
+<div class="quiz-cabecalho">
+<strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>O excesso de <span class="quiz-lacuna" data-j="0" data-k="cTEtMzowOnJSTkF8Uk5BIHJpYm9zc29tYWx8Uk5BIHJpYm9zc8O0bWljbw=="></span> é um erro típico de RNA-seq que não aparece no DNA-seq. Na normalização de RNA, a sigla <strong>FPKM</strong> significa fragmentos por <span class="quiz-lacuna" data-j="1" data-k="cTEtMzoxOmtpbG9iYXNlfHF1aWxvYmFzZXxrYg=="></span> por milhão de <em>reads</em> mapeados.</p>
+</div>
+<div class="quiz-explicacao">
+<p>RNA-seq herda os erros do DNA-seq e acrescenta o excesso de rRNA. FPKM/RPKM corrigem a contagem pelo comprimento do gene (kilobase) e pela profundidade de sequenciamento (milhão de <em>reads</em>).</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="3">
+<div class="quiz-cabecalho">
+<strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
+</div>
+<div class="quiz-enunciado">
+<p>Associe cada descrição à estratégia de integração:</p>
+<ul>
+<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-j="0" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDowOjA="></span></li>
+<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-j="1" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoxOjI="></span></li>
+<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-j="2" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoyOjE="></span></li>
+</ul>
+</div>
+<div class="quiz-explicacao">
+<p>A integração intermediária costuma ser a mais indicada em Biologia de Sistemas, porque modela as relações entre as camadas.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="vf" data-n="5" data-multi="false" data-k="cTEtNTox">
+<div class="quiz-cabecalho">
+<strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
+</div>
+<div class="quiz-enunciado">
+<p>A integração tardia é a que melhor captura a relação entre camadas, como a influência da metilação do DNA sobre a expressão gênica.</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Verdadeiro
+</div>
+<div class="quiz-opcao" data-i="1">
+Falso
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>Falso. Como modela cada conjunto isoladamente, a integração tardia <strong>ignora</strong> essas relações entre camadas.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="multipla" data-n="6" data-multi="false" data-k="cTEtNjox">
+<div class="quiz-cabecalho">
+<strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>A pergunta central da <strong>análise de conjunto de genes (GSA)</strong> é:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+Quais <em>reads</em> têm baixa qualidade no final da leitura?
+</div>
+<div class="quiz-opcao" data-i="1">
+Dada uma lista de genes que mudaram, quais processos ou vias estão sendo afetados de forma significativa?
+</div>
+<div class="quiz-opcao" data-i="2">
+Qual é o melhor alinhador para RNA-seq?
+</div>
+<div class="quiz-opcao" data-i="3">
+Quantas amostras são necessárias para normalizar os dados?
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>A GSA usa anotações (GO, KEGG) e um <em>score</em> de enriquecimento para traduzir listas de genes em processos biológicos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="multipla" data-n="7" data-multi="false" data-k="cTEtNzow">
+<div class="quiz-cabecalho">
+<strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
+</div>
+<div class="quiz-enunciado">
+<p>Projetar uma rede <strong>fármaco–alvo</strong> em uma rede <strong>alvo–doença</strong> para inferir uma nova rede <strong>fármaco–doença</strong> é um exemplo de:</p>
+</div>
+<div class="quiz-opcoes">
+<div class="quiz-opcao" data-i="0">
+projeção de rede, em integração heterogênea.
+</div>
+<div class="quiz-opcao" data-i="1">
+propagação de informação, em integração homogênea.
+</div>
+<div class="quiz-opcao" data-i="2">
+normalização FPKM.
+</div>
+<div class="quiz-opcao" data-i="3">
+fatoração de matriz não-negativa (NMF).
+</div>
+</div>
+<div class="quiz-explicacao">
+<p>As redes têm tipos diferentes de vértices e relações (integração heterogênea), e a projeção combina os dois mapeamentos.</p>
+</div>
+</div>
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
+<div class="quiz-cabecalho">
+<strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
+</div>
+<div class="quiz-enunciado">
+<p>Explique por que a <strong>integração antecipada</strong> pode mascarar sinais biológicos sutis e por que a <strong>integração intermediária</strong> costuma ser preferida em Biologia de Sistemas.</p>
+</div>
+<div class="quiz-gabarito">
+<p><strong>Resposta esperada:</strong> a integração antecipada exige transformar dados heterogêneos para uma representação comum e junta tudo em uma única matriz, o que introduz ruído, perda de informação e o problema da alta dimensionalidade (muito mais variáveis do que amostras, p &gt;&gt; n); sinais de uma camada podem ficar diluídos pelas outras. A integração intermediária aprende uma representação latente compartilhada a partir de todos os conjuntos ao mesmo tempo e modela explicitamente as relações entre as modalidades, capturando a sinergia entre as camadas, o que tende a dar melhor precisão e descobertas biológicas mais ricas.</p>
+<p><strong>Critérios:</strong> (1) explica o problema da matriz combinada (ruído, perda de informação ou p &gt;&gt; n); (2) explica a representação compartilhada/latente; (3) relaciona com a captura das relações entre camadas.</p>
+</div>
+</div>
+</div>
+<hr>
 </section>
 <section id="referências-e-leituras-recomendadas" class="level1 unnumbered">
 <h1 class="unnumbered">Referências e leituras recomendadas</h1>
@@ -1015,7 +1266,7 @@ NIELSEN, Jens; HOHMANN, Stefan (ORGS.). <strong>Systems Biology</strong>. Weinhe
 
 </section>
 
-</main> <!-- /main -->
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
