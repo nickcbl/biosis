@@ -177,6 +177,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1720,8 +1759,8 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Questões de fixação</h1>
-<div class="quiz" data-titulo="Questões do Módulo 2" data-nota-minima="6" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
-<div class="quiz-questao" data-k="cTEtMTox" data-multi="false" data-tipo="multipla" data-n="1">
+<div class="quiz" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 2" data-nota-minima="6">
+<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-n="1" data-k="cTEtMTox">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1751,18 +1790,18 @@ Porque o número de pontes é ímpar.
 <p>Um caminho que percorre cada aresta uma única vez (caminho euleriano) exige no máximo dois vértices de grau ímpar. Em Königsberg, os quatro vértices têm grau ímpar.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="3" data-n="2">
+<div class="quiz-questao" data-tipo="completar" data-n="2" data-lacunas="3">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Na notação <strong>G = (V, E)</strong>, V é o conjunto de <span class="quiz-menu" data-k="cTEtMjowOjE=" data-j="0" data-opcoes="arestas|vértices|pesos"></span> e E é o conjunto de <span class="quiz-menu" data-k="cTEtMjoxOjA=" data-j="1" data-opcoes="arestas|vértices|caminhos"></span>. Em uma rede de regulação gênica, os genes seriam representados como <span class="quiz-lacuna" data-k="cTEtMjoyOnbDqXJ0aWNlc3x2ZXJ0aWNlc3xuw7NzfG5vc3x2w6lydGljZXxuw7M=" data-j="2"></span>.</p>
+<p>Na notação <strong>G = (V, E)</strong>, V é o conjunto de <span class="quiz-menu" data-j="0" data-opcoes="arestas|vértices|pesos" data-k="cTEtMjowOjE="></span> e E é o conjunto de <span class="quiz-menu" data-j="1" data-opcoes="arestas|vértices|caminhos" data-k="cTEtMjoxOjA="></span>. Em uma rede de regulação gênica, os genes seriam representados como <span class="quiz-lacuna" data-k="cTEtMjoyOnbDqXJ0aWNlc3x2ZXJ0aWNlc3xuw7NzfG5vc3x2w6lydGljZXxuw7M=" data-j="2"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Vértices (nós) representam os elementos (genes, proteínas, metabólitos) e arestas representam as relações entre eles (interações, reações).</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtMzox" data-multi="false" data-tipo="vf" data-n="3">
+<div class="quiz-questao" data-multi="false" data-tipo="vf" data-n="3" data-k="cTEtMzox">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1781,7 +1820,7 @@ Falso
 <p>Falso. Ativação indica causa e efeito (precedência), por isso a aresta é <strong>direcionada</strong>: GeneX → GeneY.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="2" data-n="4">
+<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -1792,13 +1831,13 @@ Falso
 <li>3 = {2, 4}</li>
 <li>6 = {4}</li>
 </ul>
-<p>O grau do vértice 2 é <span class="quiz-lacuna" data-k="cTEtNDowOjM=" data-j="0" data-tamanho="4"></span> e o grau do vértice 6 é <span class="quiz-lacuna" data-k="cTEtNDoxOjE=" data-j="1" data-tamanho="4"></span>.</p>
+<p>O grau do vértice 2 é <span class="quiz-lacuna" data-j="0" data-k="cTEtNDowOjM=" data-tamanho="4"></span> e o grau do vértice 6 é <span class="quiz-lacuna" data-j="1" data-k="cTEtNDoxOjE=" data-tamanho="4"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>O grau é o número de arestas que incidem no vértice: o vértice 2 tem três vizinhos e o vértice 6 tem apenas um (é uma “folha”).</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNTowLDEsMw==" data-multi="true" data-tipo="multipla" data-n="5">
+<div class="quiz-questao" data-multi="true" data-tipo="multipla" data-n="5" data-k="cTEtNTowLDEsMw==">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1823,7 +1862,7 @@ Um ciclo é um passeio fechado, sem repetir arestas, em que o vértice inicial e
 <p>O caminho hamiltoniano passa por cada <strong>vértice</strong> uma única vez. Quem passa por cada <strong>aresta</strong> uma única vez é o caminho euleriano.</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNjow" data-multi="false" data-tipo="vf" data-n="6">
+<div class="quiz-questao" data-multi="false" data-tipo="vf" data-n="6" data-k="cTEtNjow">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1842,7 +1881,7 @@ Falso
 <p>Verdadeiro. Se A está ligado a B, B também está ligado a A, então a posição (A, B) é igual à posição (B, A).</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNzox" data-multi="false" data-tipo="multipla" data-n="7">
+<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-n="7" data-k="cTEtNzox">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>

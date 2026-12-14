@@ -190,6 +190,45 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
 
 <meta property="og:title" content="Quiz: exemplo de todas as possibilidades – CI0932 - Biologia de Sistemas">
@@ -587,13 +626,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <p>Esta página mostra <strong>tudo o que a extensão <code>quiz</code> do site faz</strong>. Cada exemplo aparece funcionando e, logo abaixo, o código que o gerou. As questões usam conteúdo da disciplina, mas servem só de demonstração.</p>
 <p>O placar no topo do bloco acompanha a página inteira: ele mostra o <strong>total</strong> de questões, quantas foram <strong>respondidas</strong>, quantas estão <strong>certas</strong> e quantas estão <strong>erradas</strong>. O progresso fica salvo no navegador. <strong>Refazer questões</strong> zera tudo, e <strong>Tentar de novo</strong> zera só uma questão.</p>
-<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Demonstração do quiz" data-quiz="1" data-nota-minima="6">
+<div class="quiz" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-titulo="Demonstração do quiz">
 <section id="múltipla-escolha" class="level1">
 <h1>Múltipla escolha</h1>
 <section id="uma-alternativa-correta" class="level2">
 <h2 class="anchored" data-anchor-id="uma-alternativa-correta">Uma alternativa correta</h2>
 <p>Marque a correta com <code>[x]</code> e as erradas com <code>[ ]</code>. As letras a), b), c)… são colocadas automaticamente.</p>
-<div class="quiz-questao" data-multi="false" data-n="1" data-tipo="multipla" data-k="cTEtMTox">
+<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-k="cTEtMTox" data-n="1">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -630,7 +669,7 @@ Surge das interações entre os componentes e não pode ser atribuída a nenhuma
 <section id="várias-alternativas-corretas" class="level2">
 <h2 class="anchored" data-anchor-id="várias-alternativas-corretas">Várias alternativas corretas</h2>
 <p>Com mais de um <code>[x]</code>, a questão vira “marque todas as corretas” e só conta como certa se o aluno marcar exatamente as corretas.</p>
-<div class="quiz-questao" data-multi="true" data-n="2" data-tipo="multipla" data-k="cTEtMjowLDE=">
+<div class="quiz-questao" data-multi="true" data-tipo="multipla" data-k="cTEtMjowLDE=" data-n="2">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -668,7 +707,7 @@ Modelo de reação-difusão
 </section>
 <section id="verdadeiro-ou-falso" class="level1">
 <h1>Verdadeiro ou falso</h1>
-<div class="quiz-questao" data-multi="false" data-n="3" data-tipo="vf" data-k="cTEtMzox">
+<div class="quiz-questao" data-multi="false" data-tipo="vf" data-k="cTEtMzox" data-n="3">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -696,12 +735,12 @@ Falso
 <section id="lacunas-de-texto-e-número" class="level2">
 <h2 class="anchored" data-anchor-id="lacunas-de-texto-e-número">Lacunas de texto e número</h2>
 <p>Cada <code>[ ]{.lacuna resposta="..."}</code> vira um campo de texto. A correção ignora maiúsculas, acentos e espaços extras. Respostas alternativas são separadas por <code>|</code>. Números aceitam vírgula ou ponto e podem ter <code>tolerancia</code>. Aperte <strong>Enter</strong> para responder.</p>
-<div class="quiz-questao" data-lacunas="3" data-n="4" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="3" data-tipo="completar" data-n="4">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>A glicólise tem <span class="quiz-lacuna" data-tamanho="5" data-j="0" data-k="cTEtNDowOjEwfGRleg=="></span> reações e converte glicose em <span class="quiz-lacuna" data-j="1" data-k="cTEtNDoxOnBpcnV2YXRvfMOhY2lkbyBwaXLDunZpY28="></span>. O pH do citosol é cerca de <span class="quiz-lacuna" data-tamanho="5" data-tol="0,2" data-j="2" data-k="cTEtNDoyOjcsMg=="></span>.</p>
+<p>A glicólise tem <span class="quiz-lacuna" data-k="cTEtNDowOjEwfGRleg==" data-j="0" data-tamanho="5"></span> reações e converte glicose em <span class="quiz-lacuna" data-j="1" data-k="cTEtNDoxOnBpcnV2YXRvfMOhY2lkbyBwaXLDunZpY28="></span>. O pH do citosol é cerca de <span class="quiz-lacuna" data-tol="0,2" data-k="cTEtNDoyOjcsMg==" data-j="2" data-tamanho="5"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>São 10 reações, que levam a glicose até piruvato. Qualquer pH entre 7,0 e 7,4 foi aceito por causa da tolerância.</p>
@@ -717,12 +756,12 @@ Falso
 <section id="menu-suspenso-no-meio-do-texto" class="level2">
 <h2 class="anchored" data-anchor-id="menu-suspenso-no-meio-do-texto">Menu suspenso no meio do texto</h2>
 <p>Em <code>[ ]{.menu opcoes="..."}</code>, as opções são separadas por <code>|</code>, e a correta leva <code>*</code> na frente. Lacunas e menus podem ser misturados na mesma questão.</p>
-<div class="quiz-questao" data-lacunas="2" data-n="5" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="2" data-tipo="completar" data-n="5">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>A glicólise ocorre no <span class="quiz-menu" data-opcoes="núcleo|citosol|mitocôndria" data-j="0" data-k="cTEtNTowOjE="></span>, e o ciclo de Krebs, na <span class="quiz-menu" data-opcoes="membrana plasmática|matriz mitocondrial|lúmen do retículo" data-j="1" data-k="cTEtNToxOjE="></span> de eucariotos.</p>
+<p>A glicólise ocorre no <span class="quiz-menu" data-k="cTEtNTowOjE=" data-j="0" data-opcoes="núcleo|citosol|mitocôndria"></span>, e o ciclo de Krebs, na <span class="quiz-menu" data-k="cTEtNToxOjE=" data-j="1" data-opcoes="membrana plasmática|matriz mitocondrial|lúmen do retículo"></span> de eucariotos.</p>
 </div>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>::: {.questao tipo="completar"}</span>
@@ -733,7 +772,7 @@ Falso
 </section>
 <section id="forma-curta-um-campo-abaixo-do-enunciado" class="level2">
 <h2 class="anchored" data-anchor-id="forma-curta-um-campo-abaixo-do-enunciado">Forma curta: um campo abaixo do enunciado</h2>
-<div class="quiz-questao" data-lacunas="1" data-n="6" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="1" data-tipo="completar" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -750,7 +789,7 @@ Falso
 <section id="ordenar" class="level1">
 <h1>Ordenar</h1>
 <p>Escreva os itens <strong>na ordem correta</strong>. O site embaralha para o aluno, que reordena arrastando com o mouse ou com as setas ▲▼ (funciona no celular e pelo teclado). Depois de responder, cada item fora do lugar mostra sua posição correta.</p>
-<div class="quiz-questao" data-n="7" data-total-itens="4" data-tipo="ordenar">
+<div class="quiz-questao" data-tipo="ordenar" data-total-itens="4" data-n="7">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -787,7 +826,7 @@ Refinamento do modelo ou teoria
 <section id="dicas-e-explicação" class="level1">
 <h1>Dicas e explicação</h1>
 <p>Qualquer questão pode ter um ou mais blocos <code>.dica</code>. Com várias dicas, o botão mostra uma de cada vez (“Ver dica (1 de 2)”). O bloco <code>.explicacao</code> aparece depois que o aluno responde.</p>
-<div class="quiz-questao" data-multi="false" data-n="8" data-tipo="multipla" data-k="cTEtODox">
+<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-k="cTEtODox" data-n="8">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>

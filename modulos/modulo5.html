@@ -177,6 +177,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
 
 <meta property="og:title" content="05 — Obtenção de dados e banco de dados – CI0932 - Biologia de Sistemas">
@@ -1092,7 +1131,7 @@ div.csl-indent {
 </section>
 <section id="sec-questoes" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
-<div class="quiz" data-titulo="Questões do Módulo 5" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-quiz="1">
+<div class="quiz" data-nota-minima="6" data-titulo="Questões do Módulo 5" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
 <div class="quiz-questao" data-tipo="ordenar" data-n="1" data-total-itens="4">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
@@ -1143,7 +1182,7 @@ Custo menor por amostra.
 <p>O microarranjo só mede o que foi projetado nas sondas. O RNA-Seq sequencia diretamente e pode revelar transcritos desconhecidos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="3">
+<div class="quiz-questao" data-tipo="completar" data-lacunas="3" data-n="3">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -1198,7 +1237,7 @@ As quatro proteínas tenham exatamente a mesma sequência.
 <p>Basta homologia par a par e conservação da interação; não é preciso identidade de sequência.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="6" data-lacunas="4">
+<div class="quiz-questao" data-tipo="completar" data-lacunas="4" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Completar</span>
 </div>

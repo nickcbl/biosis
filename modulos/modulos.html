@@ -152,6 +152,45 @@ ul.task-list li input[type="checkbox"] {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
 
 <meta property="og:title" content="– CI0932 - Biologia de Sistemas">

@@ -177,6 +177,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
@@ -1087,7 +1126,7 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
-<div class="quiz" data-quiz="1" data-titulo="Questões do Módulo 6" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
+<div class="quiz" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 6" data-quiz="1">
 <div class="quiz-questao" data-tipo="ordenar" data-total-itens="4" data-n="1">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
@@ -1113,7 +1152,7 @@ Identificação de características significativas
 <p>Erros nas primeiras etapas se propagam para todo o restante da análise; por isso o controle de qualidade vem sempre primeiro.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="2" data-k="cTEtMjox">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtMjox" data-n="2">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1143,7 +1182,7 @@ Porque o RNA-Seq não mede expressão gênica.
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>O excesso de <span class="quiz-lacuna" data-j="0" data-k="cTEtMzowOnJSTkF8Uk5BIHJpYm9zc29tYWx8Uk5BIHJpYm9zc8O0bWljbw=="></span> é um erro típico de RNA-seq que não aparece no DNA-seq. Na normalização de RNA, a sigla <strong>FPKM</strong> significa fragmentos por <span class="quiz-lacuna" data-j="1" data-k="cTEtMzoxOmtpbG9iYXNlfHF1aWxvYmFzZXxrYg=="></span> por milhão de <em>reads</em> mapeados.</p>
+<p>O excesso de <span class="quiz-lacuna" data-k="cTEtMzowOnJSTkF8Uk5BIHJpYm9zc29tYWx8Uk5BIHJpYm9zc8O0bWljbw==" data-j="0"></span> é um erro típico de RNA-seq que não aparece no DNA-seq. Na normalização de RNA, a sigla <strong>FPKM</strong> significa fragmentos por <span class="quiz-lacuna" data-k="cTEtMzoxOmtpbG9iYXNlfHF1aWxvYmFzZXxrYg==" data-j="1"></span> por milhão de <em>reads</em> mapeados.</p>
 </div>
 <div class="quiz-explicacao">
 <p>RNA-seq herda os erros do DNA-seq e acrescenta o excesso de rRNA. FPKM/RPKM corrigem a contagem pelo comprimento do gene (kilobase) e pela profundidade de sequenciamento (milhão de <em>reads</em>).</p>
@@ -1156,16 +1195,16 @@ Porque o RNA-Seq não mede expressão gênica.
 <div class="quiz-enunciado">
 <p>Associe cada descrição à estratégia de integração:</p>
 <ul>
-<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="0" data-k="cTEtNDowOjA="></span></li>
-<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="1" data-k="cTEtNDoxOjI="></span></li>
-<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="2" data-k="cTEtNDoyOjE="></span></li>
+<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-k="cTEtNDowOjA=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="0"></span></li>
+<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-k="cTEtNDoxOjI=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="1"></span></li>
+<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-k="cTEtNDoyOjE=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="2"></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
 <p>A integração intermediária costuma ser a mais indicada em Biologia de Sistemas, porque modela as relações entre as camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-multi="false" data-n="5" data-k="cTEtNTox">
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtNTox" data-n="5">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1184,7 +1223,7 @@ Falso
 <p>Falso. Como modela cada conjunto isoladamente, a integração tardia <strong>ignora</strong> essas relações entre camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="6" data-k="cTEtNjox">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNjox" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1209,7 +1248,7 @@ Quantas amostras são necessárias para normalizar os dados?
 <p>A GSA usa anotações (GO, KEGG) e um <em>score</em> de enriquecimento para traduzir listas de genes em processos biológicos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="7" data-k="cTEtNzow">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNzow" data-n="7">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>

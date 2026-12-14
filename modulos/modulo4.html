@@ -212,6 +212,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
@@ -1282,8 +1321,8 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Questões de fixação</h1>
-<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1" data-titulo="Questões do Módulo 4" data-nota-minima="6">
-<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtMTow" data-n="1">
+<div class="quiz" data-titulo="Questões do Módulo 4" data-quiz="1" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
+<div class="quiz-questao" data-multi="false" data-n="1" data-tipo="vf" data-k="cTEtMTow">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1302,23 +1341,23 @@ Falso
 <p>Verdadeiro. A modelagem é subjetiva e seletiva; um modelo representa só os aspectos relevantes para o seu propósito.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="3" data-n="2">
+<div class="quiz-questao" data-n="2" data-tipo="completar" data-lacunas="3">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
 <p>Classifique cada quantidade de um modelo de cinética enzimática:</p>
 <ul>
-<li>A constante de Avogadro: <span class="quiz-menu" data-k="cTEtMjowOjA=" data-opcoes="constante|parâmetro|variável" data-j="0"></span></li>
-<li>O V<sub>max</sub> de uma enzima purificada sob condições definidas: <span class="quiz-menu" data-k="cTEtMjoxOjE=" data-opcoes="constante|parâmetro|variável" data-j="1"></span></li>
-<li>A concentração de glicose na célula ao longo do tempo: <span class="quiz-menu" data-k="cTEtMjoyOjI=" data-opcoes="constante|parâmetro|variável" data-j="2"></span></li>
+<li>A constante de Avogadro: <span class="quiz-menu" data-j="0" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjowOjA="></span></li>
+<li>O V<sub>max</sub> de uma enzima purificada sob condições definidas: <span class="quiz-menu" data-j="1" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjoxOjE="></span></li>
+<li>A concentração de glicose na célula ao longo do tempo: <span class="quiz-menu" data-j="2" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjoyOjI="></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
 <p>Constantes são universais; parâmetros são fixos dentro de um modelo/contexto, mas mudam entre situações; variáveis mudam ao longo do tempo dentro do modelo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtMzow" data-n="3">
+<div class="quiz-questao" data-multi="false" data-n="3" data-tipo="multipla" data-k="cTEtMzow">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1343,7 +1382,7 @@ estrutural, sem nenhuma dinâmica.
 <p>Redes booleanas são modelos <strong>discretos</strong>: tempo e estados assumem valores em conjuntos enumeráveis.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNDox" data-n="4">
+<div class="quiz-questao" data-multi="false" data-n="4" data-tipo="multipla" data-k="cTEtNDox">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1373,12 +1412,12 @@ as concentrações oscilam com período regular.
 <p>No estado estacionário, d[X]/dt = 0, mas os fluxos continuam ocorrendo. Isso é diferente do equilíbrio termodinâmico.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="1" data-n="5">
+<div class="quiz-questao" data-n="5" data-tipo="completar" data-lacunas="1">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Uma rede Erdös-Rényi não-direcionada, sem laços e sem arestas múltiplas, com <strong>10 vértices</strong> pode ter no máximo <span class="quiz-lacuna" data-k="cTEtNTowOjQ1" data-tamanho="5" data-j="0"></span> arestas.</p>
+<p>Uma rede Erdös-Rényi não-direcionada, sem laços e sem arestas múltiplas, com <strong>10 vértices</strong> pode ter no máximo <span class="quiz-lacuna" data-tamanho="5" data-j="0" data-k="cTEtNTowOjQ1"></span> arestas.</p>
 </div>
 <div class="quiz-dicas">
 <div class="quiz-dica-texto">
@@ -1389,7 +1428,7 @@ as concentrações oscilam com período regular.
 <p>10 × 9 / 2 = 45.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNjow" data-n="6">
+<div class="quiz-questao" data-multi="false" data-n="6" data-tipo="multipla" data-k="cTEtNjow">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1414,7 +1453,7 @@ Propriedade livre de escala.
 <p>A única propriedade em comum é o mundo pequeno. Redes ER têm distribuição de graus homogênea (Poisson), sem modularidade e sem a propriedade livre de escala.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="ordenar" data-total-itens="3" data-n="7">
+<div class="quiz-questao" data-n="7" data-tipo="ordenar" data-total-itens="3">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Ordenar</span>
 </div>

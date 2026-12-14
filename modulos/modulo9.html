@@ -177,6 +177,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
 
 <meta property="og:title" content="09 — Redes de Interação Proteína-Proteína – CI0932 - Biologia de Sistemas">
@@ -863,8 +902,8 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 </section>
 <section id="sec-questoes" class="level1" data-number="12">
 <h1 data-number="12"><span class="header-section-number">12</span> Questões de fixação</h1>
-<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-quiz="1" data-titulo="Questões do Módulo 9">
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtMTox" data-n="1" data-multi="false">
+<div class="quiz" data-quiz="1" data-titulo="Questões do Módulo 9" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
+<div class="quiz-questao" data-k="cTEtMTox" data-n="1" data-tipo="multipla" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -889,7 +928,7 @@ A associação entre um receptor e seu adaptador intracelular.
 <p>Interações durante produção, dobramento, checagem ou degradação (ribossomo, chaperonas, proteassoma) são genéricas e ficam fora da definição. Interações transientes e específicas, como quinase–substrato, contam.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-k="cTEtMjox" data-n="2" data-multi="false">
+<div class="quiz-questao" data-k="cTEtMjox" data-n="2" data-tipo="vf" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -908,18 +947,18 @@ Falso
 <p>Falso. Interações <strong>transientes</strong>, que dependem da função e do contexto celular, também são PPIs.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="2">
+<div class="quiz-questao" data-n="3" data-tipo="completar" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>O Y2H detecta interações do tipo <span class="quiz-menu" data-opcoes="binária|co-complexo" data-j="0" data-k="cTEtMzowOjA="></span>, enquanto AP-MS e Co-IP detectam interações do tipo <span class="quiz-menu" data-opcoes="binária|co-complexo" data-j="1" data-k="cTEtMzoxOjE="></span>.</p>
+<p>O Y2H detecta interações do tipo <span class="quiz-menu" data-k="cTEtMzowOjA=" data-opcoes="binária|co-complexo" data-j="0"></span>, enquanto AP-MS e Co-IP detectam interações do tipo <span class="quiz-menu" data-k="cTEtMzoxOjE=" data-opcoes="binária|co-complexo" data-j="1"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Y2H testa pares de proteínas; AP-MS e Co-IP capturam grupos de proteínas, o que exige um modelo (spoke ou matrix) para inferir os pares.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="2">
+<div class="quiz-questao" data-n="4" data-tipo="completar" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -935,7 +974,7 @@ Falso
 <p>Spoke liga só a isca a cada presa (4). Matrix liga todos contra todos: 5 × 4 / 2 = 10. Por isso o matrix tem maior cobertura, mas menor confiança.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtNTowLDEsMiwz" data-n="5" data-multi="true">
+<div class="quiz-questao" data-k="cTEtNTowLDEsMiwz" data-n="5" data-tipo="multipla" data-multi="true">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -960,7 +999,7 @@ Presença de cofatores e de outros parceiros de ligação.
 <p>Todos esses fatores influenciam: a interação pode ser específica de um momento celular.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtNjox" data-n="6" data-multi="false">
+<div class="quiz-questao" data-k="cTEtNjox" data-n="6" data-tipo="multipla" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -985,7 +1024,7 @@ nós de alavancagem.
 <p><em>Hubs date</em> conectam módulos em momentos diferentes; <em>hubs party</em> interagem com todos os parceiros ao mesmo tempo, dentro de complexos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-k="cTEtNzow" data-n="7" data-multi="false">
+<div class="quiz-questao" data-k="cTEtNzow" data-n="7" data-tipo="vf" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>

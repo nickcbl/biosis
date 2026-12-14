@@ -177,6 +177,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 
 
 <meta property="og:title" content="03 — Redes Biológicas – CI0932 - Biologia de Sistemas">
@@ -1118,7 +1157,7 @@ Nota
 <section id="sec-questoes" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Questões de fixação</h1>
 <div class="quiz" data-titulo="Questões do Módulo 3" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1">
-<div class="quiz-questao" data-n="1" data-multi="false" data-k="cTEtMToy" data-tipo="multipla">
+<div class="quiz-questao" data-multi="false" data-n="1" data-k="cTEtMToy" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1150,9 +1189,9 @@ enzimas e fatores de transcrição.
 <div class="quiz-enunciado">
 <p>Associe cada objetivo à centralidade mais adequada:</p>
 <ul>
-<li>Encontrar <strong>gargalos e pontes</strong> entre partes da rede: <span class="quiz-menu" data-k="cTEtMjowOjE=" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Autovetor" data-j="0"></span></li>
-<li>Encontrar nós que alcançam todos os outros em <strong>poucos passos</strong>: <span class="quiz-menu" data-k="cTEtMjoxOjI=" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Alavancagem" data-j="1"></span></li>
-<li>Encontrar nós ligados a <strong>outros nós importantes</strong> (hierarquia de controle): <span class="quiz-menu" data-k="cTEtMjoyOjI=" data-opcoes="Grau|Proximidade (closeness)|Autovetor|Difusão (Katz)" data-j="2"></span></li>
+<li>Encontrar <strong>gargalos e pontes</strong> entre partes da rede: <span class="quiz-menu" data-j="0" data-k="cTEtMjowOjE=" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Autovetor"></span></li>
+<li>Encontrar nós que alcançam todos os outros em <strong>poucos passos</strong>: <span class="quiz-menu" data-j="1" data-k="cTEtMjoxOjI=" data-opcoes="Grau|Intermediação (betweenness)|Proximidade (closeness)|Alavancagem"></span></li>
+<li>Encontrar nós ligados a <strong>outros nós importantes</strong> (hierarquia de controle): <span class="quiz-menu" data-j="2" data-k="cTEtMjoyOjI=" data-opcoes="Grau|Proximidade (closeness)|Autovetor|Difusão (Katz)"></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
@@ -1164,7 +1203,7 @@ enzimas e fatores de transcrição.
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Em uma rede com <strong>n = 11</strong> nós, um vértice tem grau 5. Sua centralidade de grau <strong>normalizada</strong> é <span class="quiz-lacuna" data-k="cTEtMzowOjAsNQ==" data-tol="0,01" data-tamanho="6" data-j="0"></span>.</p>
+<p>Em uma rede com <strong>n = 11</strong> nós, um vértice tem grau 5. Sua centralidade de grau <strong>normalizada</strong> é <span class="quiz-lacuna" data-j="0" data-tamanho="6" data-tol="0,01" data-k="cTEtMzowOjAsNQ=="></span>.</p>
 </div>
 <div class="quiz-dicas">
 <div class="quiz-dica-texto">
@@ -1175,7 +1214,7 @@ enzimas e fatores de transcrição.
 <p>5 / (11 − 1) = 0,5.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="4" data-multi="false" data-k="cTEtNDow" data-tipo="vf">
+<div class="quiz-questao" data-multi="false" data-n="4" data-k="cTEtNDow" data-tipo="vf">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1194,7 +1233,7 @@ Falso
 <p>Verdadeiro. Como a maioria dos nós tem poucas ligações, removê-los ao acaso afeta pouco a rede; já a remoção de um <em>hub</em> compromete desproporcionalmente a conectividade.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="5" data-multi="true" data-k="cTEtNTowLDEsMg==" data-tipo="multipla">
+<div class="quiz-questao" data-multi="true" data-n="5" data-k="cTEtNTowLDEsMg==" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1219,7 +1258,7 @@ A distribuição de graus é sempre homogênea, sem <em>hubs</em>.
 <p>Mundo pequeno combina agrupamento local alto com distâncias curtas. A homogeneidade de graus não faz parte da definição.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="6" data-multi="false" data-k="cTEtNjox" data-tipo="multipla">
+<div class="quiz-questao" data-multi="false" data-n="6" data-k="cTEtNjox" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1244,7 +1283,7 @@ distribuir um sinal de dois receptores para dois genes efetores.
 <p>O FFL atua como filtro temporal (ex.: genes da lactose em <em>E. coli</em>, via CRP). Oscilações vêm do <em>feedback</em> negativo, estados irreversíveis do <em>feedback</em> positivo e a distribuição de dois para dois é o <em>bifan</em>.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="7" data-multi="false" data-k="cTEtNzox" data-tipo="vf">
+<div class="quiz-questao" data-multi="false" data-n="7" data-k="cTEtNzox" data-tipo="vf">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>

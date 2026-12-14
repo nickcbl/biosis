@@ -212,6 +212,45 @@ div.csl-indent {
   });
 })();
 </script>
+<!-- Item ativo do menu superior.
+     O Quarto liga o menu lateral inteiro a um só item do menu superior (o do
+     primeiro link do menu lateral) e o destaca em todas as páginas. Aqui o
+     destaque vai para o item da página atual ou, se ela não estiver no menu
+     superior, para o item da mesma pasta (ex.: listas/ed1 -> listas/listas). -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var nav = document.querySelector('#quarto-header .navbar');
+  if (!nav) return;
+  var links = Array.prototype.slice.call(nav.querySelectorAll('.navbar-nav a.nav-link[href]'));
+  if (!links.length) return;
+
+  function caminho(url) {
+    return new URL(url, location.href).pathname.replace(/index\.html$/, '').replace(/\.html$/, '');
+  }
+  function pasta(p) { return p.replace(/[^\/]*$/, ''); }
+
+  var marca = nav.querySelector('a.navbar-brand[href]');
+  var raiz = pasta(caminho(marca ? marca.href : 'index.html'));
+  var atual = caminho(location.href);
+
+  // 1) a própria página; 2) item da mesma pasta, subindo até a raiz do site
+  var escolhido = links.filter(function (a) { return caminho(a.href) === atual; })[0];
+  var dir = pasta(atual);
+  while (!escolhido && dir.length > raiz.length) {
+    escolhido = links.filter(function (a) { return pasta(caminho(a.href)) === dir; })[0];
+    dir = pasta(dir.replace(/\/$/, ''));
+  }
+
+  links.forEach(function (a) {
+    a.classList.remove('active');
+    a.removeAttribute('aria-current');
+  });
+  if (escolhido) {
+    escolhido.classList.add('active');
+    escolhido.setAttribute('aria-current', 'page');
+  }
+});
+</script>
 <script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
 <script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
@@ -971,8 +1010,8 @@ flowchart LR
 </section>
 <section id="sec-questoes" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Questões de fixação</h1>
-<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 7" data-nota-minima="6" data-quiz="1">
-<div class="quiz-questao" data-tipo="ordenar" data-n="1" data-total-itens="5">
+<div class="quiz" data-titulo="Questões do Módulo 7" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1" data-nota-minima="6">
+<div class="quiz-questao" data-total-itens="5" data-n="1" data-tipo="ordenar">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -1000,29 +1039,29 @@ Concatenação, disseminação e uso
 <p>O rascunho nasce da anotação do genoma, é corrigido na curadoria, vira matriz estequiométrica, é testado (topológico, termodinâmico, fenotípico, quantitativo) e depois é disponibilizado, geralmente em SBML.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="2" data-lacunas="3">
+<div class="quiz-questao" data-lacunas="3" data-n="2" data-tipo="completar">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Na matriz estequiométrica, cada <span class="quiz-menu" data-k="cTEtMjowOjA=" data-opcoes="metabólito|reação|gene" data-j="0"></span> ocupa uma linha e cada <span class="quiz-menu" data-k="cTEtMjoxOjE=" data-opcoes="metabólito|reação|enzima" data-j="1"></span> ocupa uma coluna. Metabólitos <strong>consumidos</strong> recebem coeficiente <span class="quiz-menu" data-k="cTEtMjoyOjE=" data-opcoes="positivo|negativo|zero" data-j="2"></span>.</p>
+<p>Na matriz estequiométrica, cada <span class="quiz-menu" data-opcoes="metabólito|reação|gene" data-j="0" data-k="cTEtMjowOjA="></span> ocupa uma linha e cada <span class="quiz-menu" data-opcoes="metabólito|reação|enzima" data-j="1" data-k="cTEtMjoxOjE="></span> ocupa uma coluna. Metabólitos <strong>consumidos</strong> recebem coeficiente <span class="quiz-menu" data-opcoes="positivo|negativo|zero" data-j="2" data-k="cTEtMjoyOjE="></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Consumidos têm coeficiente negativo e produzidos, positivo. Trocas com o meio são descritas por reações de troca.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="2">
+<div class="quiz-questao" data-lacunas="2" data-n="3" data-tipo="completar">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Na Análise de Balanço de Fluxo (FBA), assume-se o estado estacionário, descrito pela equação <strong>S · v =</strong> <span class="quiz-lacuna" data-k="cTEtMzowOjB8emVybw==" data-j="0" data-tamanho="4"></span>, em que <strong>v</strong> é o vetor de <span class="quiz-lacuna" data-k="cTEtMzoxOmZsdXhvfGZsdXhvcw==" data-j="1"></span>.</p>
+<p>Na Análise de Balanço de Fluxo (FBA), assume-se o estado estacionário, descrito pela equação <strong>S · v =</strong> <span class="quiz-lacuna" data-j="0" data-k="cTEtMzowOjB8emVybw==" data-tamanho="4"></span>, em que <strong>v</strong> é o vetor de <span class="quiz-lacuna" data-k="cTEtMzoxOmZsdXhvfGZsdXhvcw==" data-j="1"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>S · v = 0: a soma dos fluxos que produzem e consomem cada metabólito é zero, ou seja, não há acúmulo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="4" data-multi="false" data-k="cTEtNDox">
+<div class="quiz-questao" data-k="cTEtNDox" data-multi="false" data-n="4" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1047,7 +1086,7 @@ a reação é espontânea, sem enzima.
 <p>“OU” indica isoenzimas. “E” (como em <em>sdhA</em> E <em>sdhB</em> E <em>sdhC</em> E <em>sdhD</em>) indica subunidades que precisam estar todas presentes.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-n="5" data-multi="false" data-k="cTEtNTow">
+<div class="quiz-questao" data-k="cTEtNTow" data-multi="false" data-n="5" data-tipo="vf">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1066,7 +1105,7 @@ Falso
 <p>Verdadeiro. É a convenção usada quando a localização é indeterminada.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="6" data-multi="false" data-k="cTEtNjox">
+<div class="quiz-questao" data-k="cTEtNjox" data-multi="false" data-n="6" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1091,7 +1130,7 @@ Eliminam todos os ciclos da rede.
 <p>Por participarem de muitas reações, os metabólitos moeda ligam vias sem relação real entre si, encurtando artificialmente os caminhos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-n="7" data-multi="true" data-k="cTEtNzowLDEsMg==">
+<div class="quiz-questao" data-k="cTEtNzowLDEsMg==" data-multi="true" data-n="7" data-tipo="multipla">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1116,7 +1155,7 @@ Representa em proporções molares os componentes necessários para formar a cé
 <p>A reação de biomassa resume a composição celular (proteínas, RNA, DNA, lipídios, cofatores…) e é a função objetivo típica da FBA.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="discursiva" data-n="8">
+<div class="quiz-questao" data-n="8" data-tipo="discursiva">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
 </div>
