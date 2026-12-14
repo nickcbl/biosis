@@ -44,10 +44,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../site_libs/quarto-html/quarto-syntax-highlighting-4eb823961145ca0c8e21e74d9ade80b7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dbbe0fff2f2090c0935a9f5054aa7a45.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c78b2b3c9150e59252287c89e0d60e69.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-09d2d60be41d88516db9f7319f7f9b6d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -322,6 +322,17 @@ Design e construção de sistemas biológicos artificiais.
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
+<!-- Botão "voltar à lista de slides" (mesmo de gnmc). Só aparece nas apresentações. -->
+<a class="voltar-slides" href="slides.html" title="Voltar à lista de slides" aria-label="Voltar à lista de slides">
+  <span aria-hidden="true">←</span> Slides
+</a>
+<script>
+  // Nesta pasta também há páginas comuns (a lista de slides): nelas o botão sai.
+  (function () {
+    var link = document.currentScript.previousElementSibling;
+    if (!document.querySelector('.reveal') && link) link.remove();
+  })();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

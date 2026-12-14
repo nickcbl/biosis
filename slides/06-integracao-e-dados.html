@@ -39,7 +39,7 @@
       vertical-align: middle;
     }
   </style>
-  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-e9d190e1bfc5d5a701d2d1cbb9ac3e47.css">
+  <link rel="stylesheet" href="../site_libs/revealjs/dist/theme/quarto-832c79541c7ee1b799f9881ca87fbe03.css">
   <link href="../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
   <link href="../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
@@ -1006,6 +1006,17 @@ Uma análise <strong>integrativa</strong> fornece uma estrutura para a análise 
           RevealZoom
         ]
       });
+    </script>
+    <!-- Botão "voltar à lista de slides" (mesmo de gnmc). Só aparece nas apresentações. -->
+    <a class="voltar-slides" href="slides.html" title="Voltar à lista de slides" aria-label="Voltar à lista de slides">
+      <span aria-hidden="true">←</span> Slides
+    </a>
+    <script>
+      // Nesta pasta também há páginas comuns (a lista de slides): nelas o botão sai.
+      (function () {
+        var link = document.currentScript.previousElementSibling;
+        if (!document.querySelector('.reveal') && link) link.remove();
+      })();
     </script>
     <script id="quarto-html-after-body" type="application/javascript">
       window.document.addEventListener("DOMContentLoaded", function (event) {
