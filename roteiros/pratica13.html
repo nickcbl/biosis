@@ -8,7 +8,7 @@
 
 <meta name="author" content="Nicholas Barroso">
 
-<title>Aula Prática 13 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas</title>
+<title>Aula Prática 13 – CellDesigner e COPASI – CI0932 - Biologia de Sistemas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
-}
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -229,19 +194,14 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 </script>
-<script src="../site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="../site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
-<meta property="og:title" content="Aula Prática 13 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas">
-<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
+<meta property="og:title" content="Aula Prática 13 – CellDesigner e COPASI – CI0932 - Biologia de Sistemas">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="900">
 <meta property="og:image:width" content="1600">
-<meta name="twitter:title" content="Aula Prática 13 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas">
-<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
+<meta name="twitter:title" content="Aula Prática 13 – CellDesigner e COPASI – CI0932 - Biologia de Sistemas">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -298,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica13.html">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica13.html">Aula Prática 13 – CellDesigner e COPASI</a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -485,31 +445,31 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -521,13 +481,13 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -612,39 +572,57 @@ document.addEventListener('DOMContentLoaded', function () {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#introdução" id="toc-introdução" class="nav-link active" data-scroll-target="#introdução"><span class="header-section-number">1</span> Introdução</a>
+  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link active" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">1</span> Arquivos de entrada</a></li>
+  <li><a href="#parte-1-configuração-e-primeiro-modelo" id="toc-parte-1-configuração-e-primeiro-modelo" class="nav-link" data-scroll-target="#parte-1-configuração-e-primeiro-modelo"><span class="header-section-number">2</span> 🧬 Parte 1 — Configuração e primeiro modelo</a>
   <ul class="collapse">
-  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos"><span class="header-section-number">1.1</span> Objetivos</a></li>
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">2.1</span> Objetivo</a></li>
+  <li><a href="#passos" id="toc-passos" class="nav-link" data-scroll-target="#passos"><span class="header-section-number">2.2</span> Passos</a></li>
   </ul></li>
-  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">2</span> Arquivos de Entrada</a></li>
-  <li><a href="#parte-1-preparação" id="toc-parte-1-preparação" class="nav-link" data-scroll-target="#parte-1-preparação"><span class="header-section-number">3</span> Parte 1 – Preparação</a>
+  <li><a href="#parte-2-construção-do-repressilador" id="toc-parte-2-construção-do-repressilador" class="nav-link" data-scroll-target="#parte-2-construção-do-repressilador"><span class="header-section-number">3</span> 🧬 Parte 2 — Construção do repressilador</a>
   <ul class="collapse">
-  <li><a href="#indexar-a-referência" id="toc-indexar-a-referência" class="nav-link" data-scroll-target="#indexar-a-referência"><span class="header-section-number">3.1</span> Indexar a referência</a></li>
-  <li><a href="#limpar-as-reads" id="toc-limpar-as-reads" class="nav-link" data-scroll-target="#limpar-as-reads"><span class="header-section-number">3.2</span> Limpar as reads</a></li>
-  </ul></li>
-  <li><a href="#parte-2-mapeamento" id="toc-parte-2-mapeamento" class="nav-link" data-scroll-target="#parte-2-mapeamento"><span class="header-section-number">4</span> Parte 2 – Mapeamento</a>
+  <li><a href="#objetivo-1" id="toc-objetivo-1" class="nav-link" data-scroll-target="#objetivo-1"><span class="header-section-number">3.1</span> Objetivo</a></li>
+  <li><a href="#passos-1" id="toc-passos-1" class="nav-link" data-scroll-target="#passos-1"><span class="header-section-number">3.2</span> Passos</a>
   <ul class="collapse">
-  <li><a href="#estatísticas-do-mapeamento" id="toc-estatísticas-do-mapeamento" class="nav-link" data-scroll-target="#estatísticas-do-mapeamento"><span class="header-section-number">4.1</span> Estatísticas do mapeamento</a></li>
-  <li><a href="#visualizando-o-alinhamento" id="toc-visualizando-o-alinhamento" class="nav-link" data-scroll-target="#visualizando-o-alinhamento"><span class="header-section-number">4.2</span> Visualizando o alinhamento</a></li>
+  <li><a href="#criar-espécies" id="toc-criar-espécies" class="nav-link" data-scroll-target="#criar-espécies"><span class="header-section-number">3.2.1</span> Criar espécies</a></li>
+  <li><a href="#criar-genes-transcriptional-regulation" id="toc-criar-genes-transcriptional-regulation" class="nav-link" data-scroll-target="#criar-genes-transcriptional-regulation"><span class="header-section-number">3.2.2</span> Criar genes (transcriptional regulation)</a></li>
+  <li><a href="#criar-interações" id="toc-criar-interações" class="nav-link" data-scroll-target="#criar-interações"><span class="header-section-number">3.2.3</span> Criar interações</a></li>
+  <li><a href="#produção" id="toc-produção" class="nav-link" data-scroll-target="#produção"><span class="header-section-number">3.2.4</span> Produção</a></li>
+  <li><a href="#exportar-sbml" id="toc-exportar-sbml" class="nav-link" data-scroll-target="#exportar-sbml"><span class="header-section-number">3.2.5</span> 5. Exportar SBML</a></li>
   </ul></li>
-  <li><a href="#parte-3-chamada-de-variantes" id="toc-parte-3-chamada-de-variantes" class="nav-link" data-scroll-target="#parte-3-chamada-de-variantes"><span class="header-section-number">5</span> Parte 3 – Chamada de variantes</a>
+  </ul></li>
+  <li><a href="#parte-3-simulação-no-copasi" id="toc-parte-3-simulação-no-copasi" class="nav-link" data-scroll-target="#parte-3-simulação-no-copasi"><span class="header-section-number">4</span> ⚙️ Parte 3 — Simulação no COPASI</a>
   <ul class="collapse">
-  <li><a href="#o-formato-vcf" id="toc-o-formato-vcf" class="nav-link" data-scroll-target="#o-formato-vcf"><span class="header-section-number">5.1</span> O formato VCF</a></li>
-  <li><a href="#filtragem" id="toc-filtragem" class="nav-link" data-scroll-target="#filtragem"><span class="header-section-number">5.2</span> Filtragem</a></li>
+  <li><a href="#objetivo-2" id="toc-objetivo-2" class="nav-link" data-scroll-target="#objetivo-2"><span class="header-section-number">4.1</span> Objetivo</a></li>
+  <li><a href="#passos-2" id="toc-passos-2" class="nav-link" data-scroll-target="#passos-2"><span class="header-section-number">4.2</span> Passos</a>
+  <ul class="collapse">
+  <li><a href="#abrir-copasi" id="toc-abrir-copasi" class="nav-link" data-scroll-target="#abrir-copasi"><span class="header-section-number">4.2.1</span> 1. Abrir COPASI</a></li>
+  <li><a href="#criar-simulação" id="toc-criar-simulação" class="nav-link" data-scroll-target="#criar-simulação"><span class="header-section-number">4.2.2</span> 2. Criar simulação</a></li>
+  <li><a href="#rodar-simulação" id="toc-rodar-simulação" class="nav-link" data-scroll-target="#rodar-simulação"><span class="header-section-number">4.2.3</span> 3. Rodar simulação</a></li>
+  <li><a href="#plotar-resultados" id="toc-plotar-resultados" class="nav-link" data-scroll-target="#plotar-resultados"><span class="header-section-number">4.2.4</span> 4. Plotar resultados</a></li>
   </ul></li>
-  <li><a href="#parte-4-em-quais-genes-estão-as-mutações" id="toc-parte-4-em-quais-genes-estão-as-mutações" class="nav-link" data-scroll-target="#parte-4-em-quais-genes-estão-as-mutações"><span class="header-section-number">6</span> Parte 4 – Em quais genes estão as mutações?</a></li>
-  <li><a href="#parte-5-deleções-grandes-onde-não-há-reads" id="toc-parte-5-deleções-grandes-onde-não-há-reads" class="nav-link" data-scroll-target="#parte-5-deleções-grandes-onde-não-há-reads"><span class="header-section-number">7</span> Parte 5 – Deleções grandes: onde não há reads?</a></li>
-  <li><a href="#perguntas-para-discussão" id="toc-perguntas-para-discussão" class="nav-link" data-scroll-target="#perguntas-para-discussão"><span class="header-section-number">8</span> Perguntas para discussão</a></li>
-  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências"><span class="header-section-number">9</span> Referências</a></li>
+  </ul></li>
+  <li><a href="#parte-4-ajuste-de-parâmetros" id="toc-parte-4-ajuste-de-parâmetros" class="nav-link" data-scroll-target="#parte-4-ajuste-de-parâmetros"><span class="header-section-number">5</span> 🧪 Parte 4 — Ajuste de parâmetros</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-3" id="toc-objetivo-3" class="nav-link" data-scroll-target="#objetivo-3"><span class="header-section-number">5.1</span> Objetivo</a></li>
+  <li><a href="#quais-parâmetros-podem-ser-alterados" id="toc-quais-parâmetros-podem-ser-alterados" class="nav-link" data-scroll-target="#quais-parâmetros-podem-ser-alterados"><span class="header-section-number">5.2</span> Quais parâmetros podem ser alterados?</a></li>
+  <li><a href="#passos-3" id="toc-passos-3" class="nav-link" data-scroll-target="#passos-3"><span class="header-section-number">5.3</span> Passos</a></li>
+  </ul></li>
+  <li><a href="#parte-5-ruído-simulação-estocástica" id="toc-parte-5-ruído-simulação-estocástica" class="nav-link" data-scroll-target="#parte-5-ruído-simulação-estocástica"><span class="header-section-number">6</span> 🧪 Parte 5 — Ruído: simulação estocástica</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-4" id="toc-objetivo-4" class="nav-link" data-scroll-target="#objetivo-4"><span class="header-section-number">6.1</span> Objetivo</a></li>
+  <li><a href="#por-que-isso-importa" id="toc-por-que-isso-importa" class="nav-link" data-scroll-target="#por-que-isso-importa"><span class="header-section-number">6.2</span> Por que isso importa?</a></li>
+  <li><a href="#passos-4" id="toc-passos-4" class="nav-link" data-scroll-target="#passos-4"><span class="header-section-number">6.3</span> Passos</a></li>
+  <li><a href="#perguntas" id="toc-perguntas" class="nav-link" data-scroll-target="#perguntas"><span class="header-section-number">6.4</span> Perguntas</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica13.html">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica13.html">Aula Prática 13 – CellDesigner e COPASI</a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></h1>
+<h1 class="title">Aula Prática 13 – CellDesigner e COPASI</h1>
 </div>
 
 
@@ -662,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -673,74 +651,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </header>
 
 
-<section id="introdução" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
-<p>Em 1988, Richard Lenski iniciou o <strong>Experimento de Evolução de Longo Prazo</strong> (<em>Long-Term Evolution Experiment</em>, LTEE): 12 populações de <em>Escherichia coli</em>, todas derivadas de um mesmo ancestral (a linhagem <strong>REL606</strong>), são transferidas todos os dias para meio fresco com pouca glicose. Hoje são mais de 80.000 gerações. Amostras são congeladas a cada 500 gerações, formando um “registro fóssil” vivo.</p>
-<p>As reads que você montou na <strong>Prática 3</strong> (SRA SRR2584857) são de um clone <strong>evoluído</strong> desse experimento. Nesta prática, em vez de montar o genoma, vamos <strong>mapear</strong> as reads no genoma do ancestral e procurar as <strong>mutações</strong> que surgiram durante a evolução.</p>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart LR
-    A[Reads do clone&lt;br&gt;evoluído] --&gt; B[Limpeza&lt;br&gt;Trimmomatic]
-    R[Genoma do ancestral&lt;br&gt;REL606] --&gt; C
-    B --&gt; C[Mapeamento&lt;br&gt;BWA-MEM]
-    C --&gt; D[BAM ordenado&lt;br&gt;samtools]
-    D --&gt; E[Chamada de variantes&lt;br&gt;bcftools]
-    E --&gt; F[Filtragem]
-    F --&gt; G[Em quais genes?&lt;br&gt;bedtools]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p>Montagem × mapeamento:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th></th>
-<th>Montagem (Prática 3)</th>
-<th>Mapeamento (esta prática)</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Precisa de referência?</td>
-<td>Não</td>
-<td>Sim</td>
-</tr>
-<tr class="even">
-<td>Pergunta</td>
-<td>Qual é a sequência do genoma?</td>
-<td>O que mudou em relação à referência?</td>
-</tr>
-<tr class="odd">
-<td>Detecta</td>
-<td>Genes e regiões novas</td>
-<td>Mutações pontuais, pequenas inserções e deleções</td>
-</tr>
-</tbody>
-</table>
-<section id="objetivos" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="objetivos"><span class="header-section-number">1.1</span> Objetivos</h2>
-<ul>
-<li>Mapear reads de sequenciamento em um genoma de referência com o BWA.</li>
-<li>Identificar SNPs e indels com o bcftools.</li>
-<li>Filtrar variantes por qualidade e profundidade.</li>
-<li>Localizar as mutações nos genes e discutir seu possível efeito.</li>
-</ul>
-</section>
-</section>
-<section id="arquivos-de-entrada" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Arquivos de Entrada</h1>
+<section id="arquivos-de-entrada" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Arquivos de entrada</h1>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -753,280 +665,380 @@ document.addEventListener('DOMContentLoaded', function () {
 <div class="callout-body-container callout-body">
 <p>Na máquina virtual, os arquivos desta prática estão em <code>~/pratica13/</code>:</p>
 <ul>
-<li><code>ecoli_R1.fastq.gz</code> e <code>ecoli_R2.fastq.gz</code>: as mesmas reads da Prática 3 (clone evoluído do LTEE, SRR2584857);</li>
-<li><code>adapters.fa</code>: adaptadores Illumina;</li>
-<li><code>rel606.fasta</code>: genoma do <strong>ancestral</strong> <em>E. coli</em> B REL606 (NCBI <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012967.1">NC_012967.1</a>, 4,63 Mb);</li>
-<li><code>rel606.gff3</code>: anotação dos genes do REL606.</li>
+<li><code>parametros_repressilator.txt</code>: parâmetros cinéticos do repressilador (Elowitz &amp; Leibler, 2000), para preencher no CellDesigner/COPASI.</li>
+<li><code>repressilator.xml</code>: modelo SBML pronto do repressilador (BioModels <a href="https://www.ebi.ac.uk/biomodels/BIOMD0000000012">BIOMD0000000012</a>). Use-o para seguir direto para o COPASI se a construção no CellDesigner não funcionar, ou para comparar com o seu modelo.</li>
 </ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica13</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Salve os seus arquivos (<code>repressilator.cel</code>, o SBML exportado etc.) também em <code>~/pratica13/</code>. Para não sobrescrever o modelo pronto, exporte o seu com outro nome, por exemplo <code>meu_repressilator.xml</code>.</p>
 </div>
 </div>
-<hr>
 </section>
-<section id="parte-1-preparação" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Parte 1 – Preparação</h1>
-<section id="indexar-a-referência" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="indexar-a-referência"><span class="header-section-number">3.1</span> Indexar a referência</h2>
-<p>O BWA precisa de um índice do genoma para encontrar rapidamente onde cada read se alinha.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bwa</span> index rel606.fasta</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> faidx rel606.fasta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="parte-1-configuração-e-primeiro-modelo" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 🧬 Parte 1 — Configuração e primeiro modelo</h1>
+<section id="objetivo" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="objetivo"><span class="header-section-number">2.1</span> Objetivo</h2>
+<p>Aprender o fluxo CellDesigner → COPASI</p>
 </section>
-<section id="limpar-as-reads" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="limpar-as-reads"><span class="header-section-number">3.2</span> Limpar as reads</h2>
-<p>Usamos os mesmos parâmetros da Prática 3:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">trimmomatic</span> PE <span class="at">-threads</span> 4 ecoli_R1.fastq.gz ecoli_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    trim_R1.fastq.gz trim_R1_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    trim_R2.fastq.gz trim_R2_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-</section>
-</section>
-<section id="parte-2-mapeamento" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Parte 2 – Mapeamento</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bwa</span> mem <span class="at">-t</span> 4 <span class="at">-R</span> <span class="st">'@RG\tID:evoluida\tSM:evoluida'</span> rel606.fasta trim_R1.fastq.gz trim_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="ex">samtools</span> sort <span class="at">-@</span> 2 <span class="at">-m</span> 500M <span class="at">-o</span> evoluida.bam <span class="at">-</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> index evoluida.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="passos" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="passos"><span class="header-section-number">2.2</span> Passos</h2>
+<ol type="1">
+<li>Instalar:
 <ul>
-<li><code>-R</code>: adiciona um <em>read group</em>, com o nome da amostra (<code>SM</code>), que aparece no VCF.</li>
-<li>A saída do BWA (SAM) vai direto para o <code>samtools sort</code> pelo <em>pipe</em> (<code>|</code>), sem gravar um arquivo SAM intermediário.</li>
+<li>CellDesigner</li>
+<li>COPASI</li>
+</ul></li>
+<li>Abrir CellDesigner</li>
+<li>Criar novo modelo:
+<ul>
+<li>File → New Model</li>
+<li>Compartimento: <code>cell</code></li>
+</ul></li>
+<li>Salvar como:
+<ul>
+<li><code>repressilator.cel</code></li>
+</ul></li>
+</ol>
+<hr>
+</section>
+</section>
+<section id="parte-2-construção-do-repressilador" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 🧬 Parte 2 — Construção do repressilador</h1>
+<section id="objetivo-1" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="objetivo-1"><span class="header-section-number">3.1</span> Objetivo</h2>
+<p>Montar circuito genético visual</p>
+</section>
+<section id="passos-1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="passos-1"><span class="header-section-number">3.2</span> Passos</h2>
+<section id="criar-espécies" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="criar-espécies"><span class="header-section-number">3.2.1</span> Criar espécies</h3>
+<p>Adicionar:</p>
+<ul>
+<li>LacI</li>
+<li>TetR</li>
+<li>CI</li>
 </ul>
-<section id="estatísticas-do-mapeamento" class="level2" data-number="4.1">
-<h2 data-number="4.1" class="anchored" data-anchor-id="estatísticas-do-mapeamento"><span class="header-section-number">4.1</span> Estatísticas do mapeamento</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> flagstat evoluida.bam</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># cobertura média e número de bases sem nenhuma read</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> depth <span class="at">-a</span> evoluida.bam <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'{s+=$3; if($3==0) z++} END {printf "cobertura média %.1fx; bases sem cobertura: %d\n", s/NR, z}'</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<hr>
+</section>
+<section id="criar-genes-transcriptional-regulation" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="criar-genes-transcriptional-regulation"><span class="header-section-number">3.2.2</span> Criar genes (transcriptional regulation)</h3>
+<p>No CellDesigner:</p>
+<ul>
+<li>Add Gene</li>
+<li>Nome:
+<ul>
+<li>pLac → LacI</li>
+<li>pTet → TetR</li>
+<li>pCI → CI</li>
+</ul></li>
+</ul>
+<hr>
+</section>
+<section id="criar-interações" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="criar-interações"><span class="header-section-number">3.2.3</span> Criar interações</h3>
+<p>Adicionar:</p>
+<ul>
+<li>LacI ┤ pLac</li>
+<li>TetR ┤ pTet</li>
+<li>CI ┤ pCI</li>
+</ul>
+<p>Tipo:</p>
+<ul>
+<li>inhibition (T-bar)</li>
+</ul>
+<hr>
+</section>
+<section id="produção" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="produção"><span class="header-section-number">3.2.4</span> Produção</h3>
+<p>Adicionar setas:</p>
+<ul>
+<li>pLac → LacI</li>
+<li>pTet → TetR</li>
+<li>pCI → CI</li>
+</ul>
+<hr>
+</section>
+<section id="exportar-sbml" class="level3" data-number="3.2.5">
+<h3 data-number="3.2.5" class="anchored" data-anchor-id="exportar-sbml"><span class="header-section-number">3.2.5</span> 5. Exportar SBML</h3>
+<p>File → Export → SBML</p>
+<p>Salvar como:</p>
+<pre><code>repressilator.xml</code></pre>
+<hr>
+</section>
+</section>
+</section>
+<section id="parte-3-simulação-no-copasi" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> ⚙️ Parte 3 — Simulação no COPASI</h1>
+<section id="objetivo-2" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="objetivo-2"><span class="header-section-number">4.1</span> Objetivo</h2>
+<p>Executar dinâmica oscilatória</p>
+<hr>
+</section>
+<section id="passos-2" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="passos-2"><span class="header-section-number">4.2</span> Passos</h2>
+<section id="abrir-copasi" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="abrir-copasi"><span class="header-section-number">4.2.1</span> 1. Abrir COPASI</h3>
+<p>File → Import SBML… → <code>repressilator.xml</code> (ou o seu <code>meu_repressilator.xml</code>)</p>
+<p>Observação: arquivos SBML (<code>.xml</code>) são <strong>importados</strong>. O comando <em>Open</em> abre apenas arquivos do próprio COPASI (<code>.cps</code>).</p>
+<hr>
+</section>
+<section id="criar-simulação" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="criar-simulação"><span class="header-section-number">4.2.2</span> 2. Criar simulação</h3>
+<ul>
+<li>Time Course</li>
+<li>Deterministic (ODE)</li>
+<li>Duration: 5000</li>
+<li>Steps: 10000</li>
+</ul>
+<hr>
+</section>
+<section id="rodar-simulação" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="rodar-simulação"><span class="header-section-number">4.2.3</span> 3. Rodar simulação</h3>
+<p>Clique:</p>
+<ul>
+<li>Run</li>
+</ul>
+<hr>
+</section>
+<section id="plotar-resultados" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="plotar-resultados"><span class="header-section-number">4.2.4</span> 4. Plotar resultados</h3>
+<p>Selecionar:</p>
+<ul>
+<li>LacI</li>
+<li>TetR</li>
+<li>CI</li>
+</ul>
+<p>👉 Deve aparecer oscilação</p>
+<hr>
+</section>
+</section>
+</section>
+<section id="parte-4-ajuste-de-parâmetros" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 🧪 Parte 4 — Ajuste de parâmetros</h1>
+<section id="objetivo-3" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="objetivo-3"><span class="header-section-number">5.1</span> Objetivo</h2>
+<p>Descobrir quais propriedades do circuito controlam o período e a existência da oscilação.</p>
+</section>
+<section id="quais-parâmetros-podem-ser-alterados" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="quais-parâmetros-podem-ser-alterados"><span class="header-section-number">5.2</span> Quais parâmetros podem ser alterados?</h2>
+<p>No COPASI, abra <strong>Model → Biochemical → Global Quantities</strong>. Alguns valores aparecem com o tipo <strong>assignment</strong>: eles são calculados a partir de outros e não podem ser editados diretamente (por exemplo, <code>alpha</code>, <code>beta</code>, <code>kd_prot</code>, <code>kd_mRNA</code>). Os parâmetros do tipo <strong>fixed</strong> são os “botões” do modelo:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Parâmetro no COPASI</th>
+<th>Significado</th>
+<th>Valor original</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>tps_active</code></td>
+<td>transcrição do promotor livre (transcritos/s)</td>
+<td>0,5</td>
+</tr>
+<tr class="even">
+<td><code>tps_repr</code></td>
+<td>transcrição do promotor reprimido (“vazamento”)</td>
+<td>0,0005</td>
+</tr>
+<tr class="odd">
+<td><code>KM</code></td>
+<td>nº de repressores para reprimir 50% do promotor</td>
+<td>40</td>
+</tr>
+<tr class="even">
+<td><code>n</code></td>
+<td>coeficiente de Hill (cooperatividade da repressão)</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><code>translation efficiency</code></td>
+<td>proteínas produzidas por mRNA</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td><code>protein half life</code></td>
+<td>meia-vida das proteínas (min)</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><code>mRNA half life</code></td>
+<td>meia-vida dos mRNAs (min)</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="passos-3" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="passos-3"><span class="header-section-number">5.3</span> Passos</h2>
+<ol type="1">
+<li>Rode a simulação original (Time Course, <em>Duration</em> 1000, <em>Intervals</em> 2000) e meça o <strong>período</strong> (tempo entre dois picos de LacI) e a <strong>amplitude</strong>.</li>
+<li>Altere <strong>um parâmetro por vez</strong> em <em>Global Quantities</em> (coluna <em>Initial Value</em>), rode de novo e anote o resultado. Depois volte ao valor original.</li>
+<li>Preencha a tabela:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Alteração</th>
+<th>Período (min)</th>
+<th>Oscila?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>original</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>protein half life</code> = 2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>protein half life</code> = 20</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>mRNA half life</code> = 8</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>tps_active</code> = 0,05</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>n</code> = 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>tps_repr</code> = 0,05</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Resultado esperado
+<span class="screen-reader-only">Dica</span>Resultados esperados (abra depois de fazer)
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<ul>
-<li><strong>99,99%</strong> das reads mapeadas, 98,9% em pares na orientação correta.</li>
-<li>Cobertura média de <strong>~24×</strong>.</li>
-<li><strong>~6.400 bases sem nenhuma read</strong>, quase todas em um único bloco. Veja a Parte 5.</li>
-<li>Tempo na máquina virtual: indexação ~5 s, mapeamento ~20 s.</li>
-</ul>
-</div>
-</div>
-</div>
-<p><strong>Pergunta:</strong> existem regiões do ancestral sem nenhuma read? O que poderiam ser?</p>
-</section>
-<section id="visualizando-o-alinhamento" class="level2" data-number="4.2">
-<h2 data-number="4.2" class="anchored" data-anchor-id="visualizando-o-alinhamento"><span class="header-section-number">4.2</span> Visualizando o alinhamento</h2>
-<p>O <code>samtools tview</code> mostra as reads alinhadas no terminal. Navegue com as setas, pressione <code>g</code> para ir a uma posição (por exemplo, <code>NC_012967.1:4202391</code>) e <code>q</code> para sair:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> tview evoluida.bam rel606.fasta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Pontos (<code>.</code> e <code>,</code>) são bases iguais à referência; letras são diferenças.</p>
-<hr>
-</section>
-</section>
-<section id="parte-3-chamada-de-variantes" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Parte 3 – Chamada de variantes</h1>
-<p>O <code>bcftools mpileup</code> resume, para cada posição, as bases observadas nas reads; o <code>bcftools call</code> decide se há uma variante. Como bactérias são <strong>haploides</strong>, usamos <code>--ploidy 1</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> mpileup <span class="at">-Ou</span> <span class="at">-f</span> rel606.fasta evoluida.bam <span class="dt">\</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="ex">bcftools</span> call <span class="at">--ploidy</span> 1 <span class="at">-mv</span> <span class="at">-Oz</span> <span class="at">-o</span> variantes_brutas.vcf.gz</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> index variantes_brutas.vcf.gz</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># quantas variantes?</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> variantes_brutas.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>-m</code>: modelo de chamada multialélico;</li>
-<li><code>-v</code>: grava só as posições variantes;</li>
-<li><code>-Oz</code>: saída em VCF compactado.</li>
-</ul>
-<section id="o-formato-vcf" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="o-formato-vcf"><span class="header-section-number">5.1</span> O formato VCF</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> variantes_brutas.vcf.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Valores medidos na máquina virtual (LacI, de 300 a 1000 min):</p>
 <table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
 <thead>
 <tr class="header">
-<th>Coluna</th>
-<th>Conteúdo</th>
+<th>Alteração</th>
+<th>Período (min)</th>
+<th>Oscila?</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>CHROM, POS</td>
-<td>cromossomo e posição</td>
+<td>original</td>
+<td>~125</td>
+<td>sim</td>
 </tr>
 <tr class="even">
-<td>REF, ALT</td>
-<td>base da referência e base alternativa</td>
+<td><code>protein half life</code> = 2</td>
+<td>~40</td>
+<td>sim</td>
 </tr>
 <tr class="odd">
-<td>QUAL</td>
-<td>confiança na variante (escala Phred: 30 = 1 erro em 1.000)</td>
+<td><code>protein half life</code> = 20</td>
+<td>~190</td>
+<td>sim</td>
 </tr>
 <tr class="even">
-<td>INFO</td>
-<td>informações extras, como <code>DP</code> (profundidade: número de reads na posição)</td>
+<td><code>mRNA half life</code> = 8</td>
+<td>~210</td>
+<td>sim</td>
+</tr>
+<tr class="odd">
+<td><code>tps_active</code> = 0,05</td>
+<td>~89 (amplitude 12× menor)</td>
+<td>sim</td>
+</tr>
+<tr class="even">
+<td><code>n</code> = 1</td>
+<td>—</td>
+<td><strong>não</strong></td>
+</tr>
+<tr class="odd">
+<td><code>tps_repr</code> = 0,05</td>
+<td>—</td>
+<td><strong>não</strong></td>
 </tr>
 </tbody>
 </table>
+<ul>
+<li>A <strong>estabilidade das proteínas</strong> é o principal determinante do período: o relógio “anda” na velocidade em que os repressores são degradados.</li>
+<li>Sem <strong>cooperatividade</strong> (<code>n</code> = 1), a repressão é gradual demais e o sistema vai para um estado estacionário.</li>
+<li>Um promotor que <strong>vaza</strong> muito (<code>tps_repr</code> alto) também destrói a oscilação. Por isso Elowitz e Leibler usaram promotores fortemente reprimíveis e proteínas com marcação para degradação rápida.</li>
+</ul>
+</div>
+</div>
+</div>
+<p><strong>Desafio:</strong> use <strong>Tasks → Parameter Scan</strong> para variar <code>protein half life</code> de 2 a 20 (10 intervalos) automaticamente, com o <em>Time Course</em> como subtarefa, e gere um único gráfico.</p>
+<hr>
 </section>
-<section id="filtragem" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="filtragem"><span class="header-section-number">5.2</span> Filtragem</h2>
-<p>Variantes com pouca cobertura ou baixa qualidade podem ser erros de sequenciamento ou de mapeamento.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-i</span> <span class="st">'QUAL&gt;=30 &amp;&amp; INFO/DP&gt;=10'</span> variantes_brutas.vcf.gz <span class="at">-Ov</span> <span class="at">-o</span> variantes_filtradas.vcf</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-vc</span> <span class="st">"^#"</span> variantes_filtradas.vcf</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> <span class="at">-v</span> snps variantes_filtradas.vcf <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>     <span class="co"># SNPs</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> <span class="at">-v</span> indels variantes_filtradas.vcf <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># inserções/deleções</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="parte-5-ruído-simulação-estocástica" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 🧪 Parte 5 — Ruído: simulação estocástica</h1>
+<section id="objetivo-4" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="objetivo-4"><span class="header-section-number">6.1</span> Objetivo</h2>
+<p>Comparar a simulação determinística (equações diferenciais, que descrevem a média de muitas células) com a estocástica (algoritmo de Gillespie, que descreve <strong>uma</strong> célula, molécula a molécula).</p>
+</section>
+<section id="por-que-isso-importa" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="por-que-isso-importa"><span class="header-section-number">6.2</span> Por que isso importa?</h2>
+<p>O modelo trabalha com <strong>número de moléculas</strong> por célula (dezenas de mRNAs e alguns milhares de proteínas). Com tão poucas moléculas, cada evento de transcrição ou degradação é aleatório. No experimento original, células irmãs oscilavam com períodos diferentes e perdiam a sincronia.</p>
+</section>
+<section id="passos-4" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="passos-4"><span class="header-section-number">6.3</span> Passos</h2>
+<ol type="1">
+<li>Em <strong>Tasks → Time Course</strong>, mantenha <em>Duration</em> 1000 e <em>Intervals</em> 2000.</li>
+<li>Em <em>Method</em>, troque <em>Deterministic (LSODA)</em> por <strong>Stochastic (Direct method)</strong>.</li>
+<li>Rode 3 vezes e salve ou anote o período e a amplitude de cada execução.</li>
+<li>Compare com a simulação determinística.</li>
+</ol>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Resultado esperado
+<span class="screen-reader-only">Dica</span>Resultados esperados
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li>6 variantes brutas e <strong>5 após o filtro</strong>: <strong>4 SNPs e 1 indel</strong>.</li>
-<li>O indel é uma unidade a mais (<code>CCCTAA</code>) em uma repetição em tandem (posição 4.530.767), um tipo de mutação comum porque a DNA polimerase “escorrega” em sequências repetidas.</li>
-<li>Todas as variantes têm QUAL ~225 e estão presentes em 100% das reads (coluna <code>DP4</code>: 0 reads com a base da referência), como esperado para um clone haploide.</li>
+<li>Determinística: período ~125 min, oscilações idênticas para sempre.</li>
+<li>Estocástica: períodos de ~128 a ~144 min e amplitudes diferentes a cada execução (nos testes, de ~4.000 a ~5.000 moléculas de LacI). Cada execução é uma “célula” diferente.</li>
 </ul>
 </div>
 </div>
 </div>
-<hr>
 </section>
-</section>
-<section id="parte-4-em-quais-genes-estão-as-mutações" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Parte 4 – Em quais genes estão as mutações?</h1>
-<p>Cruzamos as posições das variantes com as coordenadas dos genes (linhas <code>CDS</code> do GFF):</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'$3=="CDS"'</span> rel606.gff3 <span class="op">&gt;</span> cds.gff3</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-a</span> variantes_filtradas.vcf <span class="at">-b</span> cds.gff3 <span class="at">-wa</span> <span class="at">-wb</span> <span class="op">&gt;</span> variantes_em_genes.txt</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># posição, mudança, gene e produto</span></span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'{match($NF,/gene=[^;]+/); g=substr($NF,RSTART+5,RLENGTH-5);</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="st">             match($NF,/product=[^;]+/); p=substr($NF,RSTART+8,RLENGTH-8);</span></span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="st">             print $2"\t"$4"&gt;"$5"\t"g"\t"p}'</span> variantes_em_genes.txt <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="at">-k1,1n</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Resultado esperado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-<col style="width: 25%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Posição</th>
-<th>Mudança</th>
-<th>Gene</th>
-<th>Produto</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>3.931.002</td>
-<td>A&gt;C</td>
-<td><em>wzzE</em></td>
-<td>regulador do comprimento do polissacarídeo ECA (superfície celular)</td>
-</tr>
-<tr class="even">
-<td>4.141.441</td>
-<td>C&gt;T</td>
-<td><em>fabR</em></td>
-<td>repressor da síntese de ácidos graxos insaturados</td>
-</tr>
-<tr class="odd">
-<td>4.202.391</td>
-<td>T&gt;G</td>
-<td><em>iclR</em></td>
-<td>repressor do desvio do glioxilato (operon <em>aceBAK</em>)</td>
-</tr>
-</tbody>
-</table>
-<p>As outras duas variantes (920.514 e o indel) estão fora de genes codificadores.</p>
-<p>Mutações em <strong><em>iclR</em></strong> surgiram repetidamente no experimento de Lenski: ao desligar o repressor, a célula ativa o desvio do glioxilato e aproveita melhor o acetato que ela mesma secreta quando a glicose acaba.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-<section id="parte-5-deleções-grandes-onde-não-há-reads" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Parte 5 – Deleções grandes: onde não há reads?</h1>
-<p>O <code>bcftools</code> encontra mutações pontuais e indels pequenos, mas <strong>não</strong> encontra deleções de milhares de bases: nessas regiões simplesmente não há reads para analisar. Podemos achá-las procurando trechos do genoma com cobertura zero:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># trechos contínuos sem cobertura: início, fim e tamanho</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> depth <span class="at">-a</span> evoluida.bam <span class="dt">\</span></span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'$3==0 { if ($2 != fim+1) { if (n) print ini, fim, n; ini=$2; n=0 } n++; fim=$2 }</span></span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">         END { print ini, fim, n }'</span> <span class="dt">\</span></span>
-<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k3,3nr</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span> <span class="op">&gt;</span> sem_cobertura.txt</span>
-<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sem_cobertura.txt</span>
-<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># quais genes estão no maior trecho?</span></span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="va">ini</span> <span class="va">fim</span> <span class="va">n</span> <span class="op">&lt;</span> sem_cobertura.txt</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="at">-v</span> a=<span class="va">$ini</span> <span class="at">-v</span> b=<span class="va">$fim</span> <span class="st">'$3=="gene" &amp;&amp; $5&gt;=a &amp;&amp; $4&lt;=b'</span> rel606.gff3 <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-oE</span> <span class="st">"Name=[^;]+"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Confirme no <code>samtools tview</code> (tecla <code>g</code>, posição <code>NC_012967.1:3895000</code>): as reads param de repente e voltam ~6,4 kb depois.</p>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Resultado esperado
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Há uma <strong>deleção de ~6,4 kb</strong> (posições ~3.895.000–3.901.400) que remove o operon da <strong>ribose</strong>: <em>rbsD</em>, <em>rbsA</em>, <em>rbsC</em>, <em>rbsB</em>, <em>rbsK</em> e <em>rbsR</em> (o <em>mdtD</em> aparece na lista porque começa dentro do trecho deletado).</p>
-<p>Essa é uma das descobertas mais famosas do experimento de Lenski: a deleção do operon <em>rbs</em> aconteceu de forma <strong>independente nas 12 populações</strong> nas primeiras 2.000 gerações (Cooper <em>et al.</em>, 2001). Como não há ribose no meio, manter os genes não traz vantagem, e a deleção é facilitada por um elemento de inserção (IS<em>150</em>) vizinho. É um exemplo clássico de <strong>evolução paralela</strong>.</p>
-</div>
-</div>
-</div>
-<hr>
-</section>
-<section id="perguntas-para-discussão" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Perguntas para discussão</h1>
+<section id="perguntas" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="perguntas"><span class="header-section-number">6.4</span> Perguntas</h2>
 <ol type="1">
-<li>Quantas mutações o clone acumulou? Sabendo que ele foi isolado após milhares de gerações, isso é muito ou pouco? (No LTEE, a maioria das populações acumula poucas dezenas de mutações em 20.000 gerações; algumas se tornaram <strong>hipermutadoras</strong> e acumularam centenas.)</li>
-<li>Variantes <strong>fora</strong> de genes (intergênicas) podem ter efeito? Pense em promotores e na regulação vista na Prática 7.</li>
-<li>Escolha uma mutação em um gene e pesquise sua função no <a href="https://ecocyc.org">EcoCyc</a>. Ela poderia trazer vantagem em um meio com pouca glicose?</li>
-<li>Por que usamos <code>--ploidy 1</code>? O que mudaria em um organismo diploide, como a levedura?</li>
-<li>Compare com a Prática 3: a montagem <em>de novo</em> teria detectado essas mutações? Em que situação a montagem seria melhor do que o mapeamento?</li>
+<li>Por que cada simulação estocástica dá um resultado diferente, se os parâmetros são os mesmos?</li>
+<li>Reduza <code>translation efficiency</code> para 2 (menos proteínas por mRNA) e rode a simulação estocástica. O ruído aumenta ou diminui? Por quê?</li>
+<li>Se você observasse 100 células ao microscópio, o que aconteceria com a sincronia entre elas ao longo do tempo?</li>
 </ol>
+
+
 </section>
-<section id="referências" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Referências</h1>
-<ul>
-<li>Lenski RE et al.&nbsp;(1991). Long-term experimental evolution in <em>Escherichia coli</em>. I. Adaptation and divergence during 2,000 generations. <em>American Naturalist</em> 138:1315–1341.</li>
-<li>Cooper VS, Schneider D, Blot M, Lenski RE (2001). Mechanisms causing rapid and parallel losses of ribose catabolism in evolving populations of <em>Escherichia coli</em> B. <em>Journal of Bacteriology</em> 183:2834–2841.</li>
-<li>Tenaillon O et al.&nbsp;(2016). Tempo and mode of genome evolution in a 50,000-generation experiment. <em>Nature</em> 536:165–170.</li>
-<li>Li H (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. <em>arXiv</em>:1303.3997.</li>
-<li>Danecek P et al.&nbsp;(2021). Twelve years of SAMtools and BCFtools. <em>GigaScience</em> 10(2):giab008.</li>
-<li>Data Carpentry: <a href="https://datacarpentry.org/wrangling-genomics/">Data Wrangling and Processing for Genomics</a> (usa dados do mesmo experimento).</li>
-</ul>
-
-
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
@@ -1508,8 +1520,8 @@ document.addEventListener('DOMContentLoaded', function () {
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../roteiros/pratica12.html" class="pagination-link" aria-label="Aula Prática 12 – CellDesigner e COPASI">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 12 – CellDesigner e COPASI</span>
+      <a href="../roteiros/pratica12.html" class="pagination-link" aria-label="Aula Prática 12 – Identificação de Genes de Virulência em Bactérias">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

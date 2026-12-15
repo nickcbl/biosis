@@ -485,31 +485,31 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -521,13 +521,13 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -628,7 +628,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <ul class="collapse">
   <li><a href="#nocaute-de-um-gene" id="toc-nocaute-de-um-gene" class="nav-link" data-scroll-target="#nocaute-de-um-gene"><span class="header-section-number">6.1</span> Nocaute de um gene</a></li>
   <li><a href="#varredura-de-todos-os-genes" id="toc-varredura-de-todos-os-genes" class="nav-link" data-scroll-target="#varredura-de-todos-os-genes"><span class="header-section-number">6.2</span> Varredura de todos os genes</a></li>
-  <li><a href="#ligação-com-a-prática-10" id="toc-ligação-com-a-prática-10" class="nav-link" data-scroll-target="#ligação-com-a-prática-10"><span class="header-section-number">6.3</span> Ligação com a Prática 10</a></li>
+  <li><a href="#ligação-com-a-prática-12" id="toc-ligação-com-a-prática-12" class="nav-link" data-scroll-target="#ligação-com-a-prática-12"><span class="header-section-number">6.3</span> Ligação com a Prática 12</a></li>
   </ul></li>
   <li><a href="#parte-5-flexibilidade-da-rede-fva" id="toc-parte-5-flexibilidade-da-rede-fva" class="nav-link" data-scroll-target="#parte-5-flexibilidade-da-rede-fva"><span class="header-section-number">7</span> Parte 5 – Flexibilidade da rede (FVA)</a></li>
   <li><a href="#perguntas-para-discussão" id="toc-perguntas-para-discussão" class="nav-link" data-scroll-target="#perguntas-para-discussão"><span class="header-section-number">8</span> Perguntas para discussão</a></li>
@@ -659,7 +659,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -672,7 +672,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section id="introdução" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
-<p>Nas práticas anteriores, estudamos redes a partir de <strong>dados</strong> (coexpressão, interação proteína-proteína). Nesta prática, vamos <strong>simular</strong> uma rede: o metabolismo central de <em>Escherichia coli</em>.</p>
+<p>Nas Práticas 9 a 12, estudamos redes a partir de <strong>dados</strong> (coexpressão, interação proteína-proteína). Na Prática 13, simulamos a dinâmica de uma rede regulatória pequena, com equações cinéticas. Nesta prática, vamos modelar uma rede muito maior, o metabolismo central de <em>Escherichia coli</em>, com uma abordagem que dispensa a cinética.</p>
 <p>Um modelo metabólico em escala genômica reúne todas as reações químicas que a célula consegue fazer, os metabólitos envolvidos e os genes que codificam as enzimas. A <strong>Análise de Balanço de Fluxos</strong> (<em>Flux Balance Analysis</em>, <strong>FBA</strong>) usa esse modelo para prever como os fluxos se distribuem na rede, sem precisar conhecer nenhum parâmetro cinético.</p>
 <p>A FBA parte de três ideias:</p>
 <ol type="1">
@@ -705,7 +705,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <li>Entender como um modelo metabólico é representado (reações, metabólitos, genes).</li>
 <li>Prever o crescimento de <em>E. coli</em> em diferentes condições (aerobiose × anaerobiose, glicose).</li>
 <li>Identificar genes essenciais por nocaute <em>in silico</em>.</li>
-<li>Relacionar os resultados com os genes centrais encontrados na Prática 10.</li>
+<li>Relacionar os resultados com os genes centrais encontrados na Prática 12.</li>
 </ul>
 </section>
 </section>
@@ -894,9 +894,9 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <p><strong>Exercício:</strong> repita a varredura em anaerobiose. Surgem novos genes essenciais? Quais e por quê?</p>
 </section>
-<section id="ligação-com-a-prática-10" class="level2" data-number="6.3">
-<h2 data-number="6.3" class="anchored" data-anchor-id="ligação-com-a-prática-10"><span class="header-section-number">6.3</span> Ligação com a Prática 10</h2>
-<p>Na Prática 10, genes do ciclo de Krebs (<em>gltA</em>, <em>sucA</em>, <em>sdhA</em>…) apareceram como <em>hubs</em> da rede de interação de proteínas. Será que eles também são centrais para o <strong>fluxo</strong> metabólico?</p>
+<section id="ligação-com-a-prática-12" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="ligação-com-a-prática-12"><span class="header-section-number">6.3</span> Ligação com a Prática 12</h2>
+<p>Na Prática 12, genes do ciclo de Krebs (<em>gltA</em>, <em>sucA</em>, <em>sdhA</em>…) apareceram como <em>hubs</em> da rede de interação de proteínas. Será que eles também são centrais para o <strong>fluxo</strong> metabólico?</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> nome <span class="kw">in</span> [<span class="st">"gltA"</span>, <span class="st">"sucA"</span>, <span class="st">"sdhA"</span>, <span class="st">"pfkA"</span>, <span class="st">"zwf"</span>, <span class="st">"pykF"</span>]:</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>    gene <span class="op">=</span> [g <span class="cf">for</span> g <span class="kw">in</span> modelo.genes <span class="cf">if</span> g.name <span class="op">==</span> nome][<span class="dv">0</span>]</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">with</span> modelo:</span>
@@ -977,9 +977,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="perguntas-para-discussão" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Perguntas para discussão</h1>
 <ol type="1">
-<li>A FBA não usa nenhuma constante cinética. Que tipo de pergunta ela consegue responder e qual não consegue? Compare com o modelo do repressilador (Prática 12).</li>
+<li>A FBA não usa nenhuma constante cinética. Que tipo de pergunta ela consegue responder e qual não consegue? Compare com o modelo do repressilador (Prática 13).</li>
 <li>A FBA supõe que a célula maximiza o crescimento. Em que situações essa suposição pode falhar?</li>
-<li>Na Prática 6, as células tratadas com 10-HDA induziram genes de captação de ferro. Como você representaria a falta de ferro em um modelo metabólico?</li>
+<li>Na Prática 8, o 10-HDA reprimiu os genes de captação de ferro (regulon Fur). Como você representaria uma mudança na disponibilidade de ferro em um modelo metabólico?</li>
 </ol>
 </section>
 <section id="referências" class="level1" data-number="9">
@@ -1473,8 +1473,8 @@ document.addEventListener('DOMContentLoaded', function () {
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../roteiros/pratica13.html" class="pagination-link" aria-label="Aula Prática 13 – Chamada de Variantes: Evolução Experimental de *E. coli*">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span>
+      <a href="../roteiros/pratica13.html" class="pagination-link" aria-label="Aula Prática 13 – CellDesigner e COPASI">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 13 – CellDesigner e COPASI</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

@@ -8,7 +8,7 @@
 
 <meta name="author" content="Nicholas Barroso">
 
-<title>Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento – CI0932 - Biologia de Sistemas</title>
+<title>Aula Prática 6 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -234,12 +234,14 @@ document.addEventListener('DOMContentLoaded', function () {
 <link href="../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
-<meta property="og:title" content="Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento – CI0932 - Biologia de Sistemas">
+<meta property="og:title" content="Aula Prática 6 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas">
+<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="900">
 <meta property="og:image:width" content="1600">
-<meta name="twitter:title" content="Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento – CI0932 - Biologia de Sistemas">
+<meta name="twitter:title" content="Aula Prática 6 – Chamada de Variantes: Evolução Experimental de E. coli – CI0932 - Biologia de Sistemas">
+<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -296,7 +298,7 @@ document.addEventListener('DOMContentLoaded', function () {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alternar barra lateral" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica6.html">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica6.html">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -483,31 +485,31 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica6.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -519,13 +521,13 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -612,78 +614,37 @@ document.addEventListener('DOMContentLoaded', function () {
   <ul>
   <li><a href="#introdução" id="toc-introdução" class="nav-link active" data-scroll-target="#introdução"><span class="header-section-number">1</span> Introdução</a>
   <ul class="collapse">
-  <li><a href="#visão-geral" id="toc-visão-geral" class="nav-link" data-scroll-target="#visão-geral"><span class="header-section-number">1.1</span> Visão Geral</a>
+  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos"><span class="header-section-number">1.1</span> Objetivos</a></li>
+  </ul></li>
+  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">2</span> Arquivos de Entrada</a></li>
+  <li><a href="#parte-1-preparação" id="toc-parte-1-preparação" class="nav-link" data-scroll-target="#parte-1-preparação"><span class="header-section-number">3</span> Parte 1 – Preparação</a>
   <ul class="collapse">
-  <li><a href="#contexto-biológico" id="toc-contexto-biológico" class="nav-link" data-scroll-target="#contexto-biológico"><span class="header-section-number">1.1.1</span> Contexto Biológico</a></li>
-  <li><a href="#pipeline-proposto" id="toc-pipeline-proposto" class="nav-link" data-scroll-target="#pipeline-proposto"><span class="header-section-number">1.1.2</span> Pipeline Proposto</a></li>
+  <li><a href="#indexar-a-referência" id="toc-indexar-a-referência" class="nav-link" data-scroll-target="#indexar-a-referência"><span class="header-section-number">3.1</span> Indexar a referência</a></li>
+  <li><a href="#limpar-as-reads" id="toc-limpar-as-reads" class="nav-link" data-scroll-target="#limpar-as-reads"><span class="header-section-number">3.2</span> Limpar as reads</a></li>
   </ul></li>
-  </ul></li>
-  <li><a href="#fluxograma-do-pipeline-rna-seq" id="toc-fluxograma-do-pipeline-rna-seq" class="nav-link" data-scroll-target="#fluxograma-do-pipeline-rna-seq"><span class="header-section-number">2</span> Fluxograma do Pipeline RNA-seq</a>
+  <li><a href="#parte-2-mapeamento" id="toc-parte-2-mapeamento" class="nav-link" data-scroll-target="#parte-2-mapeamento"><span class="header-section-number">4</span> Parte 2 – Mapeamento</a>
   <ul class="collapse">
-  <li><a href="#detalhamento-do-fluxograma" id="toc-detalhamento-do-fluxograma" class="nav-link" data-scroll-target="#detalhamento-do-fluxograma"><span class="header-section-number">2.1</span> Detalhamento do Fluxograma</a>
+  <li><a href="#estatísticas-do-mapeamento" id="toc-estatísticas-do-mapeamento" class="nav-link" data-scroll-target="#estatísticas-do-mapeamento"><span class="header-section-number">4.1</span> Estatísticas do mapeamento</a></li>
+  <li><a href="#visualizando-o-alinhamento" id="toc-visualizando-o-alinhamento" class="nav-link" data-scroll-target="#visualizando-o-alinhamento"><span class="header-section-number">4.2</span> Visualizando o alinhamento</a></li>
+  </ul></li>
+  <li><a href="#parte-3-chamada-de-variantes" id="toc-parte-3-chamada-de-variantes" class="nav-link" data-scroll-target="#parte-3-chamada-de-variantes"><span class="header-section-number">5</span> Parte 3 – Chamada de variantes</a>
   <ul class="collapse">
-  <li><a href="#entrada-dos-dados" id="toc-entrada-dos-dados" class="nav-link" data-scroll-target="#entrada-dos-dados"><span class="header-section-number">2.1.1</span> 1. <strong>Entrada dos Dados</strong></a></li>
-  <li><a href="#controle-de-qualidade-fastqc" id="toc-controle-de-qualidade-fastqc" class="nav-link" data-scroll-target="#controle-de-qualidade-fastqc"><span class="header-section-number">2.1.2</span> 2. <strong>Controle de Qualidade (FastQC)</strong></a></li>
-  <li><a href="#mapeamento-hisat2" id="toc-mapeamento-hisat2" class="nav-link" data-scroll-target="#mapeamento-hisat2"><span class="header-section-number">2.1.3</span> 3. <strong>Mapeamento (HISAT2)</strong></a></li>
-  <li><a href="#pós-processamento-samtools" id="toc-pós-processamento-samtools" class="nav-link" data-scroll-target="#pós-processamento-samtools"><span class="header-section-number">2.1.4</span> 4. <strong>Pós-processamento (SAMtools)</strong></a></li>
-  <li><a href="#saída-e-próximos-passos" id="toc-saída-e-próximos-passos" class="nav-link" data-scroll-target="#saída-e-próximos-passos"><span class="header-section-number">2.1.5</span> 5. <strong>Saída e Próximos Passos</strong></a></li>
+  <li><a href="#o-formato-vcf" id="toc-o-formato-vcf" class="nav-link" data-scroll-target="#o-formato-vcf"><span class="header-section-number">5.1</span> O formato VCF</a></li>
+  <li><a href="#filtragem" id="toc-filtragem" class="nav-link" data-scroll-target="#filtragem"><span class="header-section-number">5.2</span> Filtragem</a></li>
   </ul></li>
-  <li><a href="#pontos-de-decisão-no-pipeline" id="toc-pontos-de-decisão-no-pipeline" class="nav-link" data-scroll-target="#pontos-de-decisão-no-pipeline"><span class="header-section-number">2.2</span> Pontos de Decisão no Pipeline</a></li>
-  <li><a href="#comandos-em-ordem-de-execução" id="toc-comandos-em-ordem-de-execução" class="nav-link" data-scroll-target="#comandos-em-ordem-de-execução"><span class="header-section-number">2.3</span> Comandos em Ordem de Execução</a></li>
-  <li><a href="#objetivos" id="toc-objetivos" class="nav-link" data-scroll-target="#objetivos"><span class="header-section-number">2.4</span> <strong>Objetivos</strong></a></li>
-  <li><a href="#ferramentas" id="toc-ferramentas" class="nav-link" data-scroll-target="#ferramentas"><span class="header-section-number">2.5</span> <strong>Ferramentas</strong></a></li>
-  <li><a href="#pré-requisitos" id="toc-pré-requisitos" class="nav-link" data-scroll-target="#pré-requisitos"><span class="header-section-number">2.6</span> <strong>Pré-requisitos</strong></a></li>
-  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">2.7</span> <strong>Arquivos de Entrada</strong></a></li>
-  <li><a href="#parte-1-controle-de-qualidade" id="toc-parte-1-controle-de-qualidade" class="nav-link" data-scroll-target="#parte-1-controle-de-qualidade"><span class="header-section-number">2.8</span> <strong>Parte 1 – Controle de Qualidade</strong></a>
-  <ul class="collapse">
-  <li><a href="#objetivo-da-etapa" id="toc-objetivo-da-etapa" class="nav-link" data-scroll-target="#objetivo-da-etapa"><span class="header-section-number">2.8.1</span> <strong>Objetivo da etapa</strong></a></li>
-  <li><a href="#comando" id="toc-comando" class="nav-link" data-scroll-target="#comando"><span class="header-section-number">2.8.2</span> <strong>Comando</strong></a></li>
-  <li><a href="#explicação-detalhada-do-comando" id="toc-explicação-detalhada-do-comando" class="nav-link" data-scroll-target="#explicação-detalhada-do-comando"><span class="header-section-number">2.8.3</span> <strong>Explicação detalhada do comando</strong></a></li>
-  <li><a href="#o-que-é-gerado" id="toc-o-que-é-gerado" class="nav-link" data-scroll-target="#o-que-é-gerado"><span class="header-section-number">2.8.4</span> <strong>O que é gerado</strong></a></li>
-  <li><a href="#interpretação-dos-resultados" id="toc-interpretação-dos-resultados" class="nav-link" data-scroll-target="#interpretação-dos-resultados"><span class="header-section-number">2.8.5</span> <strong>Interpretação dos resultados</strong></a></li>
-  <li><a href="#ação-pós-qc-remoção-de-adaptadores-trimmomatic" id="toc-ação-pós-qc-remoção-de-adaptadores-trimmomatic" class="nav-link" data-scroll-target="#ação-pós-qc-remoção-de-adaptadores-trimmomatic"><span class="header-section-number">2.8.6</span> <strong>Ação pós-QC: remoção de adaptadores (Trimmomatic)</strong></a></li>
-  </ul></li>
-  <li><a href="#parte-2-mapeamento-alinhamento-com-hisat2" id="toc-parte-2-mapeamento-alinhamento-com-hisat2" class="nav-link" data-scroll-target="#parte-2-mapeamento-alinhamento-com-hisat2"><span class="header-section-number">2.9</span> <strong>Parte 2 – Mapeamento (Alinhamento) com HISAT2</strong></a>
-  <ul class="collapse">
-  <li><a href="#objetivo-da-etapa-1" id="toc-objetivo-da-etapa-1" class="nav-link" data-scroll-target="#objetivo-da-etapa-1"><span class="header-section-number">2.9.1</span> <strong>Objetivo da etapa</strong></a></li>
-  <li><a href="#passo-2.1-construir-o-índice-do-genoma-uma-única-vez" id="toc-passo-2.1-construir-o-índice-do-genoma-uma-única-vez" class="nav-link" data-scroll-target="#passo-2.1-construir-o-índice-do-genoma-uma-única-vez"><span class="header-section-number">2.9.2</span> <strong>Passo 2.1 – Construir o índice do genoma (uma única vez)</strong></a></li>
-  <li><a href="#passo-2.2-comando-de-mapeamento" id="toc-passo-2.2-comando-de-mapeamento" class="nav-link" data-scroll-target="#passo-2.2-comando-de-mapeamento"><span class="header-section-number">2.9.3</span> <strong>Passo 2.2 – Comando de mapeamento</strong></a></li>
-  <li><a href="#explicação-detalhada-dos-parâmetros" id="toc-explicação-detalhada-dos-parâmetros" class="nav-link" data-scroll-target="#explicação-detalhada-dos-parâmetros"><span class="header-section-number">2.9.4</span> <strong>Explicação detalhada dos parâmetros</strong></a></li>
-  <li><a href="#parâmetros-adicionais-recomendados-opcionais" id="toc-parâmetros-adicionais-recomendados-opcionais" class="nav-link" data-scroll-target="#parâmetros-adicionais-recomendados-opcionais"><span class="header-section-number">2.9.5</span> <strong>Parâmetros adicionais recomendados (opcionais)</strong></a></li>
-  <li><a href="#comando-completo-recomendado" id="toc-comando-completo-recomendado" class="nav-link" data-scroll-target="#comando-completo-recomendado"><span class="header-section-number">2.9.6</span> <strong>Comando completo recomendado</strong></a></li>
-  <li><a href="#saída-esperada" id="toc-saída-esperada" class="nav-link" data-scroll-target="#saída-esperada"><span class="header-section-number">2.9.7</span> <strong>Saída esperada</strong></a></li>
-  </ul></li>
-  <li><a href="#parte-3-conversão-e-ordenação-com-samtools" id="toc-parte-3-conversão-e-ordenação-com-samtools" class="nav-link" data-scroll-target="#parte-3-conversão-e-ordenação-com-samtools"><span class="header-section-number">2.10</span> <strong>Parte 3 – Conversão e Ordenação com SAMtools</strong></a>
-  <ul class="collapse">
-  <li><a href="#objetivo-da-etapa-2" id="toc-objetivo-da-etapa-2" class="nav-link" data-scroll-target="#objetivo-da-etapa-2"><span class="header-section-number">2.10.1</span> <strong>Objetivo da etapa</strong></a></li>
-  <li><a href="#passo-3.1-converter-sam-para-bam" id="toc-passo-3.1-converter-sam-para-bam" class="nav-link" data-scroll-target="#passo-3.1-converter-sam-para-bam"><span class="header-section-number">2.10.2</span> <strong>Passo 3.1 – Converter SAM para BAM</strong></a></li>
-  <li><a href="#passo-3.2-ordenar-o-arquivo-bam-por-coordenadas" id="toc-passo-3.2-ordenar-o-arquivo-bam-por-coordenadas" class="nav-link" data-scroll-target="#passo-3.2-ordenar-o-arquivo-bam-por-coordenadas"><span class="header-section-number">2.10.3</span> <strong>Passo 3.2 – Ordenar o arquivo BAM por coordenadas</strong></a></li>
-  <li><a href="#passo-3.3-opcional-mas-altamente-recomendado-indexar-o-bam-ordenado" id="toc-passo-3.3-opcional-mas-altamente-recomendado-indexar-o-bam-ordenado" class="nav-link" data-scroll-target="#passo-3.3-opcional-mas-altamente-recomendado-indexar-o-bam-ordenado"><span class="header-section-number">2.10.4</span> <strong>Passo 3.3 (Opcional, mas altamente recomendado) – Indexar o BAM ordenado</strong></a></li>
-  <li><a href="#passo-3.4-opcional-estatísticas-do-alinhamento" id="toc-passo-3.4-opcional-estatísticas-do-alinhamento" class="nav-link" data-scroll-target="#passo-3.4-opcional-estatísticas-do-alinhamento"><span class="header-section-number">2.10.5</span> <strong>Passo 3.4 (Opcional) – Estatísticas do alinhamento</strong></a></li>
-  <li><a href="#fluxo-completo-da-parte-3-em-um-único-comando-usando-pipes" id="toc-fluxo-completo-da-parte-3-em-um-único-comando-usando-pipes" class="nav-link" data-scroll-target="#fluxo-completo-da-parte-3-em-um-único-comando-usando-pipes"><span class="header-section-number">2.10.6</span> <strong>Fluxo completo da Parte 3 em um único comando (usando pipes)</strong></a></li>
-  </ul></li>
-  <li><a href="#entrega-taxa-de-alinhamento" id="toc-entrega-taxa-de-alinhamento" class="nav-link" data-scroll-target="#entrega-taxa-de-alinhamento"><span class="header-section-number">2.11</span> <strong>Entrega – Taxa de Alinhamento</strong></a>
-  <ul class="collapse">
-  <li><a href="#definição" id="toc-definição" class="nav-link" data-scroll-target="#definição"><span class="header-section-number">2.11.1</span> <strong>Definição</strong></a></li>
-  <li><a href="#como-obter-essa-taxa" id="toc-como-obter-essa-taxa" class="nav-link" data-scroll-target="#como-obter-essa-taxa"><span class="header-section-number">2.11.2</span> <strong>Como obter essa taxa</strong></a></li>
-  <li><a href="#interpretação-da-taxa-de-alinhamento" id="toc-interpretação-da-taxa-de-alinhamento" class="nav-link" data-scroll-target="#interpretação-da-taxa-de-alinhamento"><span class="header-section-number">2.11.3</span> <strong>Interpretação da Taxa de Alinhamento</strong></a></li>
-  <li><a href="#o-que-fazer-se-a-taxa-for-baixa" id="toc-o-que-fazer-se-a-taxa-for-baixa" class="nav-link" data-scroll-target="#o-que-fazer-se-a-taxa-for-baixa"><span class="header-section-number">2.11.4</span> <strong>O que fazer se a taxa for baixa?</strong></a></li>
-  </ul></li>
-  <li><a href="#estrutura-de-diretórios-recomendada-para-o-projeto" id="toc-estrutura-de-diretórios-recomendada-para-o-projeto" class="nav-link" data-scroll-target="#estrutura-de-diretórios-recomendada-para-o-projeto"><span class="header-section-number">2.12</span> <strong>Estrutura de Diretórios Recomendada para o Projeto</strong></a></li>
-  <li><a href="#comandos-completos-em-um-único-script-exemplo" id="toc-comandos-completos-em-um-único-script-exemplo" class="nav-link" data-scroll-target="#comandos-completos-em-um-único-script-exemplo"><span class="header-section-number">2.13</span> <strong>Comandos Completos em Um Único Script (Exemplo)</strong></a></li>
-  <li><a href="#resumo-dos-conceitos-chave" id="toc-resumo-dos-conceitos-chave" class="nav-link" data-scroll-target="#resumo-dos-conceitos-chave"><span class="header-section-number">2.14</span> <strong>Resumo dos Conceitos-Chave</strong></a></li>
-  <li><a href="#perguntas-frequentes-faq" id="toc-perguntas-frequentes-faq" class="nav-link" data-scroll-target="#perguntas-frequentes-faq"><span class="header-section-number">2.15</span> <strong>Perguntas Frequentes (FAQ)</strong></a></li>
-  <li><a href="#pós-alinhamento" id="toc-pós-alinhamento" class="nav-link" data-scroll-target="#pós-alinhamento"><span class="header-section-number">2.16</span> <strong>Pós-Alinhamento</strong></a></li>
-  </ul></li>
+  <li><a href="#parte-4-em-quais-genes-estão-as-mutações" id="toc-parte-4-em-quais-genes-estão-as-mutações" class="nav-link" data-scroll-target="#parte-4-em-quais-genes-estão-as-mutações"><span class="header-section-number">6</span> Parte 4 – Em quais genes estão as mutações?</a></li>
+  <li><a href="#parte-5-deleções-grandes-onde-não-há-reads" id="toc-parte-5-deleções-grandes-onde-não-há-reads" class="nav-link" data-scroll-target="#parte-5-deleções-grandes-onde-não-há-reads"><span class="header-section-number">7</span> Parte 5 – Deleções grandes: onde não há reads?</a></li>
+  <li><a href="#perguntas-para-discussão" id="toc-perguntas-para-discussão" class="nav-link" data-scroll-target="#perguntas-para-discussão"><span class="header-section-number">8</span> Perguntas para discussão</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências"><span class="header-section-number">9</span> Referências</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica6.html">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Caminho"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../roteiros/input/input.html">Roteiros</a></li><li class="breadcrumb-item"><a href="../roteiros/pratica6.html">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</h1>
+<h1 class="title">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></h1>
 </div>
 
 
@@ -701,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -714,181 +675,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <section id="introdução" class="level1" data-number="1">
 <h1 data-number="1"><span class="header-section-number">1</span> Introdução</h1>
-<section id="visão-geral" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="visão-geral"><span class="header-section-number">1.1</span> Visão Geral</h2>
-<p>O sequenciamento de RNA (RNA-seq) é uma técnica fundamental em biologia molecular que permite a análise quantitativa e qualitativa do transcriptoma de uma amostra biológica. Este pipeline guia o usuário através das etapas essenciais do processamento de dados de RNA-seq, desde as sequências brutas (<em>raw reads</em>) até a obtenção de arquivos de alinhamento prontos para análises downstream.</p>
-<section id="contexto-biológico" class="level3" data-number="1.1.1">
-<h3 data-number="1.1.1" class="anchored" data-anchor-id="contexto-biológico"><span class="header-section-number">1.1.1</span> Contexto Biológico</h3>
-<p>O RNA-seq permite:</p>
-<ul>
-<li><strong>Quantificar a expressão gênica</strong> em diferentes condições experimentais</li>
-<li><strong>Identificar variantes de splicing</strong> e isoformas de transcritos</li>
-<li><strong>Detectar mutações</strong> e fusões gênicas</li>
-<li><strong>Caracterizar o transcriptoma</strong> completo de um organismo</li>
-</ul>
-</section>
-<section id="pipeline-proposto" class="level3" data-number="1.1.2">
-<h3 data-number="1.1.2" class="anchored" data-anchor-id="pipeline-proposto"><span class="header-section-number">1.1.2</span> Pipeline Proposto</h3>
-<p>Esta aula tem três etapas principais:</p>
-<ol type="1">
-<li><strong>Controle de Qualidade (QC)</strong> - Avaliação da integridade dos dados brutos</li>
-<li><strong>Mapeamento (Alignment)</strong> - Posicionamento das reads no genoma de referência</li>
-<li><strong>Pós-processamento</strong> - Conversão e organização dos arquivos de alinhamento</li>
-</ol>
-<p>O sucesso é mensurado primariamente pela <strong>taxa de alinhamento</strong>, que indica a proporção de <em>reads</em> que puderam ser corretamente posicionadas no genoma.</p>
-<hr>
-</section>
-</section>
-</section>
-<section id="fluxograma-do-pipeline-rna-seq" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> Fluxograma do Pipeline RNA-seq</h1>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart TD
-    A[Início] --&gt; B[Arquivos FASTQ&lt;br&gt;sample_R1.fastq.gz&lt;br&gt;sample_R2.fastq.gz]
-    
-    B --&gt; C[Etapa 1: Controle de Qualidade&lt;br&gt;FastQC]
-    C --&gt; D[Relatórios HTML/ZIP]
-    D --&gt; E{Qualidade aceitável?}
-    
-    E --&gt;|Não| F[Realizar Trimming&lt;br&gt;Trimmomatic/Cutadapt]
-    F --&gt; B
-    
-    E --&gt;|Sim| G[Etapa 2: Mapeamento&lt;br&gt;HISAT2]
-    
-    G --&gt; H[Arquivo SAM&lt;br&gt;sample.sam]
-    H --&gt; I[Etapa 3: Pós-processamento&lt;br&gt;SAMtools]
-    
-    I --&gt; J[Converter SAM → BAM&lt;br&gt;samtools view]
-    J --&gt; K[Ordenar BAM&lt;br&gt;samtools sort]
-    K --&gt; L[Indexar BAM&lt;br&gt;samtools index]
-    K --&gt; M[Estatísticas&lt;br&gt;samtools flagstat]
-    
-    L --&gt; N[Arquivos BAM ordenados&lt;br&gt;e indexados]
-    M --&gt; O[Taxa de Alinhamento]
-    
-    N --&gt; P[Próximas análises&lt;br&gt;Quantificação/DE]
-    O --&gt; P
-    
-    %% Estilos
-    classDef inicio fill:#2ecc71,stroke:#27ae60,color:white
-    classDef processo fill:#3498db,stroke:#2980b9,color:white
-    classDef decisao fill:#f39c12,stroke:#e67e22,color:white
-    classDef resultado fill:#e74c3c,stroke:#c0392b,color:white
-    classDef final fill:#2c3e50,stroke:#2c3e50,color:white    
-    
-    class A inicio
-    class B,C,D,G,H,I,J,K,L,M,N,O,P processo
-    class E decisao
-    class F resultado
-    class P final
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<section id="detalhamento-do-fluxograma" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="detalhamento-do-fluxograma"><span class="header-section-number">2.1</span> Detalhamento do Fluxograma</h2>
-<section id="entrada-dos-dados" class="level3" data-number="2.1.1">
-<h3 data-number="2.1.1" class="anchored" data-anchor-id="entrada-dos-dados"><span class="header-section-number">2.1.1</span> 1. <strong>Entrada dos Dados</strong></h3>
-<ul>
-<li>Arquivos FASTQ no formato paired-end (R1 e R2)</li>
-<li>Arquivos de índice do genoma para HISAT2</li>
-</ul>
-</section>
-<section id="controle-de-qualidade-fastqc" class="level3" data-number="2.1.2">
-<h3 data-number="2.1.2" class="anchored" data-anchor-id="controle-de-qualidade-fastqc"><span class="header-section-number">2.1.2</span> 2. <strong>Controle de Qualidade (FastQC)</strong></h3>
-<ul>
-<li><strong>Decisão crítica</strong>: O fluxo se bifurca com base na qualidade</li>
-<li><strong>Em caso de problemas</strong>: Realiza trimming e retorna ao início</li>
-<li><strong>Em caso de aprovação</strong>: Prossegue para o mapeamento</li>
-</ul>
-</section>
-<section id="mapeamento-hisat2" class="level3" data-number="2.1.3">
-<h3 data-number="2.1.3" class="anchored" data-anchor-id="mapeamento-hisat2"><span class="header-section-number">2.1.3</span> 3. <strong>Mapeamento (HISAT2)</strong></h3>
-<ul>
-<li>Alinhamento das reads contra o genoma de referência</li>
-<li>Geração do arquivo SAM com informações de alinhamento</li>
-</ul>
-</section>
-<section id="pós-processamento-samtools" class="level3" data-number="2.1.4">
-<h3 data-number="2.1.4" class="anchored" data-anchor-id="pós-processamento-samtools"><span class="header-section-number">2.1.4</span> 4. <strong>Pós-processamento (SAMtools)</strong></h3>
-<ul>
-<li><strong>Conversão</strong>: SAM → BAM (formato binário compactado)</li>
-<li><strong>Ordenação</strong>: Por coordenadas genômicas (essencial para downstream)</li>
-<li><strong>Indexação</strong>: Criação do índice .bai para acesso rápido</li>
-<li><strong>Estatísticas</strong>: Geração da taxa de alinhamento</li>
-</ul>
-</section>
-<section id="saída-e-próximos-passos" class="level3" data-number="2.1.5">
-<h3 data-number="2.1.5" class="anchored" data-anchor-id="saída-e-próximos-passos"><span class="header-section-number">2.1.5</span> 5. <strong>Saída e Próximos Passos</strong></h3>
-<ul>
-<li>Arquivos BAM prontos para visualização (IGV)</li>
-<li>Taxa de alinhamento como métrica de sucesso</li>
-<li>Base para análises downstream (quantificação, expressão diferencial)</li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="pontos-de-decisão-no-pipeline" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="pontos-de-decisão-no-pipeline"><span class="header-section-number">2.2</span> Pontos de Decisão no Pipeline</h2>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 28%">
-<col style="width: 31%">
-<col style="width: 18%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Ponto</th>
-<th>Decisão</th>
-<th>Critério</th>
-<th>Ação</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>Controle de Qualidade</strong></td>
-<td>Continuar ou Trim</td>
-<td>✅ <strong>PASS</strong> em módulos críticos</td>
-<td>Prosseguir com mapeamento</td>
-</tr>
-<tr class="even">
-<td></td>
-<td></td>
-<td>❌ <strong>FAIL</strong> em qualidade/adaptadores</td>
-<td>Realizar trimming</td>
-</tr>
-<tr class="odd">
-<td><strong>Taxa de Alinhamento</strong></td>
-<td>Pipeline bem-sucedido</td>
-<td>&gt; 80%</td>
-<td>Excelente - prosseguir para análises</td>
-</tr>
-<tr class="even">
-<td></td>
-<td></td>
-<td>60-80%</td>
-<td>Aceitável - considerar otimizações</td>
-</tr>
-<tr class="odd">
-<td></td>
-<td></td>
-<td>&lt; 60%</td>
-<td>Investigar e repetir etapas</td>
-</tr>
-</tbody>
-</table>
-<hr>
-</section>
-<section id="comandos-em-ordem-de-execução" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="comandos-em-ordem-de-execução"><span class="header-section-number">2.3</span> Comandos em Ordem de Execução</h2>
+<p>Em 1988, Richard Lenski iniciou o <strong>Experimento de Evolução de Longo Prazo</strong> (<em>Long-Term Evolution Experiment</em>, LTEE): 12 populações de <em>Escherichia coli</em>, todas derivadas de um mesmo ancestral (a linhagem <strong>REL606</strong>), são transferidas todos os dias para meio fresco com pouca glicose. Hoje são mais de 80.000 gerações. Amostras são congeladas a cada 500 gerações, formando um “registro fóssil” vivo.</p>
+<p>As reads que você montou na <strong>Prática 3</strong> (SRA SRR2584857) são de um clone <strong>evoluído</strong> desse experimento. Nesta prática, em vez de montar o genoma, vamos <strong>mapear</strong> as reads no genoma do ancestral e procurar as <strong>mutações</strong> que surgiram durante a evolução.</p>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
 <div>
@@ -896,95 +684,63 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
-    A[fastqc *.fastq.gz] --&gt; B[hisat2 -x genome&lt;br&gt;-1 R1.fastq -2 R2.fastq&lt;br&gt;-S sample.sam]
-    B --&gt; C[samtools view -bS&lt;br&gt;sample.sam &gt; sample.bam]
-    C --&gt; D[samtools sort&lt;br&gt;sample.bam -o sample_sorted.bam]
-    D --&gt; E[samtools index&lt;br&gt;sample_sorted.bam]
-    D --&gt; F[samtools flagstat&lt;br&gt;sample_sorted.bam]
-
-    %% Estilos
-    classDef inicio fill:#2ecc71,stroke:#27ae60,color:white
-    classDef processo fill:#3498db,stroke:#2980b9,color:white
-    classDef decisao fill:#f39c12,stroke:#e67e22,color:white
-    classDef resultado fill:#e74c3c,stroke:#c0392b,color:white
-    classDef final fill:#2c3e50,stroke:#2c3e50,color:white
-
-    class A inicio
-    class B,C,D,E,F processo
+    A[Reads do clone&lt;br&gt;evoluído] --&gt; B[Limpeza&lt;br&gt;Trimmomatic]
+    R[Genoma do ancestral&lt;br&gt;REL606] --&gt; C
+    B --&gt; C[Mapeamento&lt;br&gt;BWA-MEM]
+    C --&gt; D[BAM ordenado&lt;br&gt;samtools]
+    D --&gt; E[Chamada de variantes&lt;br&gt;bcftools]
+    E --&gt; F[Filtragem]
+    F --&gt; G[Em quais genes?&lt;br&gt;bedtools]
 </pre>
 </div>
 <p></p></figure><p></p>
 </div>
 </div>
 </div>
-<p>Este fluxograma representa visualmente todo o processo descrito no roteiro, destacando as etapas principais, os pontos de decisão e o fluxo de dados entre as ferramentas. A estrutura facilita a compreensão do pipeline como um todo e auxilia na identificação de possíveis gargalos ou problemas no processo.</p>
-</section>
-<section id="objetivos" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="objetivos"><span class="header-section-number">2.4</span> <strong>Objetivos</strong></h2>
-<ul>
-<li><strong>Compreender o pipeline de RNA-seq:</strong>
-<ul>
-<li>Entender o fluxo de trabalho desde as <em>raw reads</em> (sequências brutas) até o arquivo de alinhamento.</li>
-<li>Diferenciar as etapas de <strong>Controle de Qualidade (QC)</strong>, <strong>Mapeamento (Alignment)</strong> e <strong>Pós-processamento</strong>.</li>
-<li>Interpretar métricas de qualidade e eficiência do alinhamento.</li>
-</ul></li>
-<li><strong>Executar na prática:</strong>
-<ul>
-<li>Utilizar o <strong>FastQC</strong> para avaliar a qualidade das sequências.</li>
-<li>Utilizar o <strong>HISAT2</strong> para mapear reads contra um genoma de referência.</li>
-<li>Utilizar o <strong>SAMtools</strong> para converter e ordenar arquivos SAM/BAM.</li>
-</ul></li>
-<li><strong>Gerar e interpretar a taxa de alinhamento</strong> como principal indicador de sucesso do experimento.</li>
-</ul>
-<hr>
-</section>
-<section id="ferramentas" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="ferramentas"><span class="header-section-number">2.5</span> <strong>Ferramentas</strong></h2>
+<p>Montagem × mapeamento:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 24%">
-<col style="width: 34%">
-<col style="width: 42%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Ferramenta</th>
-<th>Versão sugerida</th>
-<th>Função no pipeline</th>
+<th></th>
+<th>Montagem (Prática 3)</th>
+<th>Mapeamento (esta prática)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>FastQC</strong></td>
-<td>v0.11.9+</td>
-<td>Análise de qualidade das sequências em formato FASTQ. Gera relatório HTML com estatísticas como qualidade por base, conteúdo GC, níveis de duplicação, presença de adaptadores, etc.</td>
+<td>Precisa de referência?</td>
+<td>Não</td>
+<td>Sim</td>
 </tr>
 <tr class="even">
-<td><strong>HISAT2</strong></td>
-<td>v2.2.1+</td>
-<td>Alinhador de reads de RNA-seq que utiliza índices baseados em grafos (FM-index) para mapeamento rápido e preciso contra um genoma de referência, inclusive com suporte a <em>splicing</em> (íntrons).</td>
+<td>Pergunta</td>
+<td>Qual é a sequência do genoma?</td>
+<td>O que mudou em relação à referência?</td>
 </tr>
 <tr class="odd">
-<td><strong>SAMtools</strong></td>
-<td>v1.10+</td>
-<td>Conjunto de utilitários para manipulação de arquivos SAM/BAM/CRAM. Usado para visualização, conversão, ordenação, indexação e extração de estatísticas de alinhamento.</td>
+<td>Detecta</td>
+<td>Genes e regiões novas</td>
+<td>Mutações pontuais, pequenas inserções e deleções</td>
 </tr>
 </tbody>
 </table>
-<hr>
+<section id="objetivos" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="objetivos"><span class="header-section-number">1.1</span> Objetivos</h2>
+<ul>
+<li>Mapear reads de sequenciamento em um genoma de referência com o BWA.</li>
+<li>Identificar SNPs e indels com o bcftools.</li>
+<li>Filtrar variantes por qualidade e profundidade.</li>
+<li>Localizar as mutações nos genes e discutir seu possível efeito.</li>
+</ul>
 </section>
-<section id="pré-requisitos" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="pré-requisitos"><span class="header-section-number">2.6</span> <strong>Pré-requisitos</strong></h2>
-<p>Antes de começar, certifique-se de que:</p>
-<ol type="1">
-<li>Os softwares estão instalados e acessíveis no <code>$PATH</code> (na máquina virtual, o ambiente <code>biosistemas</code> já é ativado ao abrir o terminal).</li>
-<li>Você possui os arquivos FASTQ de entrada e o genoma de referência (veja abaixo).</li>
-<li>Você construiu o índice do genoma para o HISAT2 (Parte 2, Passo 2.1).</li>
-</ol>
 </section>
-<section id="arquivos-de-entrada" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="arquivos-de-entrada"><span class="header-section-number">2.7</span> <strong>Arquivos de Entrada</strong></h2>
-<p>Os dados vêm de um experimento real de RNA-seq com <em>Escherichia coli</em> K-12 MG1655 (<a href="https://www.ebi.ac.uk/ena/browser/view/PRJNA1067568">PRJNA1067568</a>). As bactérias foram cultivadas sem tratamento (<strong>Control</strong>) e com ácido 10-hidroxi-2-decenoico (10-HDA, um ácido graxo da geleia real com ação antibacteriana) em duas concentrações: <strong>2 mM</strong> e <strong>13 mM</strong>. São 3 réplicas por condição, sequenciadas em Illumina NovaSeq, <em>paired-end</em> 2 × 150 pb, com biblioteca fita-específica (<em>reverse stranded</em>). Para caber no tempo da aula, cada amostra foi reduzida a <strong>200 mil pares de reads</strong>.</p>
+<section id="arquivos-de-entrada" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> Arquivos de Entrada</h1>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -995,485 +751,282 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Na máquina virtual, tudo está em <code>~/pratica06/</code>:</p>
-<pre><code>pratica06/
-├── dados/                      # 9 amostras x 2 arquivos (R1 e R2)
-│   ├── Control_1_R1.fastq.gz   Control_1_R2.fastq.gz
-│   ├── ...                     (Control_1-3, HDA2mM_1-3, HDA13mM_1-3)
-│   └── amostras.tsv            # amostra, condição e acesso no SRA
-├── ecoli_MG1655_genoma.fasta   # genoma de referência (NC_000913.3)
-├── ecoli_MG1655.gtf            # anotação dos genes (usada na Prática 7)
-├── adapters.fa                 # adaptadores Illumina (para o Trimmomatic)
-└── resultados_prontos/aln/     # os 9 BAMs finais, para conferir ou usar se algo der erro</code></pre>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica06</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> dados/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Na máquina virtual, os arquivos desta prática estão em <code>~/pratica06/</code>:</p>
+<ul>
+<li><code>ecoli_R1.fastq.gz</code> e <code>ecoli_R2.fastq.gz</code>: as mesmas reads da Prática 3 (clone evoluído do LTEE, SRR2584857);</li>
+<li><code>adapters.fa</code>: adaptadores Illumina;</li>
+<li><code>rel606.fasta</code>: genoma do <strong>ancestral</strong> <em>E. coli</em> B REL606 (NCBI <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012967.1">NC_012967.1</a>, 4,63 Mb);</li>
+<li><code>rel606.gff3</code>: anotação dos genes do REL606.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica06</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
-<p>Nos comandos abaixo, usamos a amostra <code>Control_1</code> como exemplo. Depois, repita para as demais (ou use o script completo no final).</p>
 <hr>
 </section>
-<section id="parte-1-controle-de-qualidade" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="parte-1-controle-de-qualidade"><span class="header-section-number">2.8</span> <strong>Parte 1 – Controle de Qualidade</strong></h2>
-<section id="objetivo-da-etapa" class="level3" data-number="2.8.1">
-<h3 data-number="2.8.1" class="anchored" data-anchor-id="objetivo-da-etapa"><span class="header-section-number">2.8.1</span> <strong>Objetivo da etapa</strong></h3>
-<p>Avaliar a qualidade bruta dos dados de sequenciamento para identificar problemas como:</p>
-<ul>
-<li>Baixa qualidade de base nas extremidades.</li>
-<li>Presença de adaptadores (contaminação).</li>
-<li>Conteúdo GC anômalo.</li>
-<li>Sequências super-representadas (<em>Overrepresented sequences</em>).</li>
-</ul>
+<section id="parte-1-preparação" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Parte 1 – Preparação</h1>
+<section id="indexar-a-referência" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="indexar-a-referência"><span class="header-section-number">3.1</span> Indexar a referência</h2>
+<p>O BWA precisa de um índice do genoma para encontrar rapidamente onde cada read se alinha.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bwa</span> index rel606.fasta</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> faidx rel606.fasta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="comando" class="level3" data-number="2.8.2">
-<h3 data-number="2.8.2" class="anchored" data-anchor-id="comando"><span class="header-section-number">2.8.2</span> <strong>Comando</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> qc</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 dados/<span class="pp">*</span>.fastq.gz <span class="at">-o</span> qc/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="explicação-detalhada-do-comando" class="level3" data-number="2.8.3">
-<h3 data-number="2.8.3" class="anchored" data-anchor-id="explicação-detalhada-do-comando"><span class="header-section-number">2.8.3</span> <strong>Explicação detalhada do comando</strong></h3>
-<ul>
-<li><p><code>fastqc</code>: chama o programa.</p></li>
-<li><p><code>dados/*.fastq.gz</code>: o curinga <code>*</code> seleciona todos os arquivos da pasta <code>dados/</code> que terminam com <code>.fastq.gz</code> (18 arquivos). Para analisar apenas um par:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> dados/Control_1_R1.fastq.gz dados/Control_1_R2.fastq.gz <span class="at">-o</span> qc/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div></li>
-<li><p><code>-t 2</code>: analisa 2 arquivos em paralelo (cada <em>thread</em> usa ~250 MB de RAM).</p></li>
-<li><p><code>-o qc/</code>: pasta de saída.</p></li>
-</ul>
-</section>
-<section id="o-que-é-gerado" class="level3" data-number="2.8.4">
-<h3 data-number="2.8.4" class="anchored" data-anchor-id="o-que-é-gerado"><span class="header-section-number">2.8.4</span> <strong>O que é gerado</strong></h3>
-<p>Para cada arquivo de entrada, o FastQC gera: - Um arquivo <code>.html</code> – relatório interativo que pode ser aberto em qualquer navegador. - Um arquivo <code>.zip</code> – contém os dados brutos do relatório em formato texto/gráficos.</p>
-</section>
-<section id="interpretação-dos-resultados" class="level3" data-number="2.8.5">
-<h3 data-number="2.8.5" class="anchored" data-anchor-id="interpretação-dos-resultados"><span class="header-section-number">2.8.5</span> <strong>Interpretação dos resultados</strong></h3>
-<ul>
-<li><strong>Status por módulo</strong>:
-<ul>
-<li>✅ <strong>Verde (PASS)</strong> – tudo ok.</li>
-<li>⚠️ <strong>Amarelo (WARN)</strong> – possível problema.</li>
-<li>❌ <strong>Vermelho (FAIL)</strong> – falha crítica.</li>
-</ul></li>
-<li><strong>Módulos mais importantes</strong>:
-<ol type="1">
-<li><strong>Per base sequence quality</strong> – verifique se a mediana da qualidade (boxplot) não cai abaixo de 20 (Q20 = 99% de acurácia) ao longo das bases.</li>
-<li><strong>Per base GC content</strong> – deve seguir uma distribuição normal. Picos ou desvios indicam contaminação.</li>
-<li><strong>Adapter Content</strong> – se houver alta presença de adaptadores, será necessário realizar um <em>trimming</em> (corte) antes do alinhamento.</li>
-<li><strong>Overrepresented sequences</strong> – podem indicar contaminação por rRNA ou adaptadores.</li>
-</ol></li>
-</ul>
-</section>
-<section id="ação-pós-qc-remoção-de-adaptadores-trimmomatic" class="level3" data-number="2.8.6">
-<h3 data-number="2.8.6" class="anchored" data-anchor-id="ação-pós-qc-remoção-de-adaptadores-trimmomatic"><span class="header-section-number">2.8.6</span> <strong>Ação pós-QC: remoção de adaptadores (Trimmomatic)</strong></h3>
-<ul>
-<li>Se os relatórios mostrarem problemas, é recomendado usar ferramentas como <code>Trimmomatic</code>, <code>Cutadapt</code> ou <code>fastp</code> para remover adaptadores e bases de baixa qualidade <strong>antes</strong> de prosseguir para o mapeamento.</li>
-<li><strong>Nestes dados</strong>, o módulo <em>Adapter Content</em> mostra adaptadores em boa parte das reads: muitos fragmentos de RNA são mais curtos que 150 pb, e o sequenciador “lê através” do fragmento até o adaptador. Essas reads não alinham bem no genoma.</li>
-</ul>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> trim</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">trimmomatic</span> PE <span class="at">-threads</span> 4 <span class="dt">\</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    dados/Control_1_R1.fastq.gz dados/Control_1_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    trim/Control_1_R1.fastq.gz trim/Control_1_R1_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    trim/Control_1_R2.fastq.gz trim/Control_1_R2_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Exercício:</strong> mapeie a amostra <code>Control_1</code> com as reads <strong>brutas</strong> (<code>dados/</code>) e com as reads <strong>trimadas</strong> (<code>trim/</code>) e compare a taxa de alinhamento. Nos testes, ela passou de ~71% para ~99%.</p>
+<section id="limpar-as-reads" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="limpar-as-reads"><span class="header-section-number">3.2</span> Limpar as reads</h2>
+<p>Usamos os mesmos parâmetros da Prática 3:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">trimmomatic</span> PE <span class="at">-threads</span> 4 ecoli_R1.fastq.gz ecoli_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    trim_R1.fastq.gz trim_R1_unpaired.fastq.gz <span class="dt">\</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    trim_R2.fastq.gz trim_R2_unpaired.fastq.gz <span class="dt">\</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
-<section id="parte-2-mapeamento-alinhamento-com-hisat2" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="parte-2-mapeamento-alinhamento-com-hisat2"><span class="header-section-number">2.9</span> <strong>Parte 2 – Mapeamento (Alinhamento) com HISAT2</strong></h2>
-<section id="objetivo-da-etapa-1" class="level3" data-number="2.9.1">
-<h3 data-number="2.9.1" class="anchored" data-anchor-id="objetivo-da-etapa-1"><span class="header-section-number">2.9.1</span> <strong>Objetivo da etapa</strong></h3>
-<p>Alinhar as reads de RNA-seq (provenientes de transcritos) contra um genoma de referência. O HISAT2 é otimizado para mapeamento de <em>reads</em> com <em>splicing</em>, identificando íntrons (junções éxon-éxon) com alta precisão.</p>
-</section>
-<section id="passo-2.1-construir-o-índice-do-genoma-uma-única-vez" class="level3" data-number="2.9.2">
-<h3 data-number="2.9.2" class="anchored" data-anchor-id="passo-2.1-construir-o-índice-do-genoma-uma-única-vez"><span class="header-section-number">2.9.2</span> <strong>Passo 2.1 – Construir o índice do genoma (uma única vez)</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">hisat2-build</span> <span class="at">-p</span> 2 ecoli_MG1655_genoma.fasta genome</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="parte-2-mapeamento" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Parte 2 – Mapeamento</h1>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bwa</span> mem <span class="at">-t</span> 4 <span class="at">-R</span> <span class="st">'@RG\tID:evoluida\tSM:evoluida'</span> rel606.fasta trim_R1.fastq.gz trim_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="ex">samtools</span> sort <span class="at">-@</span> 2 <span class="at">-m</span> 500M <span class="at">-o</span> evoluida.bam <span class="at">-</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> index evoluida.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Gera os arquivos <code>genome.1.ht2</code> a <code>genome.8.ht2</code>. Para o genoma de <em>E. coli</em> (4,6 Mb), leva poucos segundos e usa ~100 MB de RAM.</li>
+<li><code>-R</code>: adiciona um <em>read group</em>, com o nome da amostra (<code>SM</code>), que aparece no VCF.</li>
+<li>A saída do BWA (SAM) vai direto para o <code>samtools sort</code> pelo <em>pipe</em> (<code>|</code>), sem gravar um arquivo SAM intermediário.</li>
 </ul>
-</section>
-<section id="passo-2.2-comando-de-mapeamento" class="level3" data-number="2.9.3">
-<h3 data-number="2.9.3" class="anchored" data-anchor-id="passo-2.2-comando-de-mapeamento"><span class="header-section-number">2.9.3</span> <strong>Passo 2.2 – Comando de mapeamento</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> aln</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">hisat2</span> <span class="dt">\</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>-x genome <span class="dt">\</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>-1 trim/Control_1_R1.fastq.gz <span class="dt">\</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>-2 trim/Control_1_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>-S aln/Control_1.sam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="explicação-detalhada-dos-parâmetros" class="level3" data-number="2.9.4">
-<h3 data-number="2.9.4" class="anchored" data-anchor-id="explicação-detalhada-dos-parâmetros"><span class="header-section-number">2.9.4</span> <strong>Explicação detalhada dos parâmetros</strong></h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Parâmetro</th>
-<th>Descrição</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>-x genome</code></td>
-<td>Prefixo do índice do genoma (os arquivos devem estar no diretório atual ou no caminho especificado). Ex: se os índices são <code>genome.1.ht2</code>, <code>genome.2.ht2</code>, etc., use apenas <code>genome</code>.</td>
-</tr>
-<tr class="even">
-<td><code>-1 trim/Control_1_R1.fastq.gz</code></td>
-<td>Arquivo contendo as <strong>reads forward</strong> (R1) do sequenciamento paired-end.</td>
-</tr>
-<tr class="odd">
-<td><code>-2 trim/Control_1_R2.fastq.gz</code></td>
-<td>Arquivo contendo as <strong>reads reverse</strong> (R2).</td>
-</tr>
-<tr class="even">
-<td><code>-S aln/Control_1.sam</code></td>
-<td>Nome do arquivo de saída no formato SAM (Sequence Alignment/Map). Se não especificado, a saída vai para o terminal (stdout).</td>
-</tr>
-</tbody>
-</table>
-</section>
-<section id="parâmetros-adicionais-recomendados-opcionais" class="level3" data-number="2.9.5">
-<h3 data-number="2.9.5" class="anchored" data-anchor-id="parâmetros-adicionais-recomendados-opcionais"><span class="header-section-number">2.9.5</span> <strong>Parâmetros adicionais recomendados (opcionais)</strong></h3>
-<ul>
-<li><code>-p 4</code> – utiliza 4 threads (paralelização) para acelerar o processo.</li>
-<li><code>--dta</code> – gera alinhamentos no formato compatível com o stringtie (para montagem de transcritos).</li>
-<li><code>--rna-strandness RF</code> – define a orientação do kit de biblioteca (comum para Illumina TruSeq Stranded). <strong>É o caso destes dados.</strong></li>
-<li><code>-k 1</code> – relata apenas um alinhamento por read (mais rápido e adequado para quantificação com ferramentas como featureCounts).</li>
-<li><code>--summary-file aln/Control_1_hisat2_summary.txt</code> – salva um resumo das estatísticas de mapeamento em um arquivo de texto.</li>
-</ul>
-</section>
-<section id="comando-completo-recomendado" class="level3" data-number="2.9.6">
-<h3 data-number="2.9.6" class="anchored" data-anchor-id="comando-completo-recomendado"><span class="header-section-number">2.9.6</span> <strong>Comando completo recomendado</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">hisat2</span> <span class="at">-x</span> genome <span class="at">-1</span> trim/Control_1_R1.fastq.gz <span class="at">-2</span> trim/Control_1_R2.fastq.gz <span class="at">-S</span> aln/Control_1.sam <span class="at">-p</span> 4 <span class="at">--rna-strandness</span> RF <span class="at">--summary-file</span> aln/Control_1_hisat2_summary.txt</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="saída-esperada" class="level3" data-number="2.9.7">
-<h3 data-number="2.9.7" class="anchored" data-anchor-id="saída-esperada"><span class="header-section-number">2.9.7</span> <strong>Saída esperada</strong></h3>
-<ul>
-<li>Arquivo <code>aln/Control_1.sam</code> (texto, grande) contendo cabeçalho e alinhamentos.</li>
-<li>Mensagem no terminal (ou no arquivo de sumário) com estatísticas, como:
-<ul>
-<li>Total de reads processadas.</li>
-<li>Reads com alinhamento único (unique alignments).</li>
-<li>Reads com múltiplos alinhamentos (multi-mapping).</li>
-<li>Taxa global de alinhamento (overall alignment rate).</li>
-</ul></li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="parte-3-conversão-e-ordenação-com-samtools" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="parte-3-conversão-e-ordenação-com-samtools"><span class="header-section-number">2.10</span> <strong>Parte 3 – Conversão e Ordenação com SAMtools</strong></h2>
-<section id="objetivo-da-etapa-2" class="level3" data-number="2.10.1">
-<h3 data-number="2.10.1" class="anchored" data-anchor-id="objetivo-da-etapa-2"><span class="header-section-number">2.10.1</span> <strong>Objetivo da etapa</strong></h3>
-<ul>
-<li>Converter o arquivo SAM (texto) para BAM (binário, compactado) para economizar espaço.</li>
-<li>Ordenar o arquivo BAM por coordenadas genômicas (cromossomo e posição) – etapa essencial para análises downstream (ex: visualização no IGV, quantificação de genes).</li>
-</ul>
-</section>
-<section id="passo-3.1-converter-sam-para-bam" class="level3" data-number="2.10.2">
-<h3 data-number="2.10.2" class="anchored" data-anchor-id="passo-3.1-converter-sam-para-bam"><span class="header-section-number">2.10.2</span> <strong>Passo 3.1 – Converter SAM para BAM</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> view <span class="at">-bS</span> aln/Control_1.sam <span class="op">&gt;</span> aln/Control_1.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>view</code>: subcomando para visualização/conversão.</li>
-<li><code>-b</code>: especifica saída em formato BAM.</li>
-<li><code>-S</code>: indica que a entrada é SAM (geralmente inferido, mas mantido por clareza).</li>
-<li><code>aln/Control_1.sam</code>: arquivo de entrada.</li>
-<li><code>&gt; aln/Control_1.bam</code>: redireciona a saída para um arquivo BAM.</li>
-</ul>
-</section>
-<section id="passo-3.2-ordenar-o-arquivo-bam-por-coordenadas" class="level3" data-number="2.10.3">
-<h3 data-number="2.10.3" class="anchored" data-anchor-id="passo-3.2-ordenar-o-arquivo-bam-por-coordenadas"><span class="header-section-number">2.10.3</span> <strong>Passo 3.2 – Ordenar o arquivo BAM por coordenadas</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> sort <span class="at">-@</span> 2 <span class="at">-m</span> 500M aln/Control_1.bam <span class="at">-o</span> aln/Control_1_sorted.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>sort</code>: subcomando que ordena por cromossomo e posição inicial.</li>
-<li><code>aln/Control_1.bam</code>: arquivo de entrada não ordenado.</li>
-<li><code>-o aln/Control_1_sorted.bam</code>: especifica o nome do arquivo de saída ordenado.</li>
-<li><code>-@ 2 -m 500M</code>: usa 2 threads extras e até 500 MB de memória por thread (evita estourar a RAM da máquina virtual).</li>
-</ul>
-</section>
-<section id="passo-3.3-opcional-mas-altamente-recomendado-indexar-o-bam-ordenado" class="level3" data-number="2.10.4">
-<h3 data-number="2.10.4" class="anchored" data-anchor-id="passo-3.3-opcional-mas-altamente-recomendado-indexar-o-bam-ordenado"><span class="header-section-number">2.10.4</span> <strong>Passo 3.3 (Opcional, mas altamente recomendado) – Indexar o BAM ordenado</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> index aln/Control_1_sorted.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Cria um arquivo <code>aln/Control_1_sorted.bam.bai</code> (índice) que permite acesso rápido a regiões específicas do genoma (ex: visualização no IGV).</li>
-</ul>
-</section>
-<section id="passo-3.4-opcional-estatísticas-do-alinhamento" class="level3" data-number="2.10.5">
-<h3 data-number="2.10.5" class="anchored" data-anchor-id="passo-3.4-opcional-estatísticas-do-alinhamento"><span class="header-section-number">2.10.5</span> <strong>Passo 3.4 (Opcional) – Estatísticas do alinhamento</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> flagstat aln/Control_1_sorted.bam <span class="op">&gt;</span> aln/Control_1_flagstat.txt</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li><code>flagstat</code>: gera estatísticas resumidas do arquivo BAM (total de reads, mapeadas, pareadas, etc.)</li>
-</ul>
-</section>
-<section id="fluxo-completo-da-parte-3-em-um-único-comando-usando-pipes" class="level3" data-number="2.10.6">
-<h3 data-number="2.10.6" class="anchored" data-anchor-id="fluxo-completo-da-parte-3-em-um-único-comando-usando-pipes"><span class="header-section-number">2.10.6</span> <strong>Fluxo completo da Parte 3 em um único comando (usando pipes)</strong></h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> view <span class="at">-bS</span> aln/Control_1.sam <span class="kw">|</span> <span class="ex">samtools</span> sort <span class="at">-o</span> aln/Control_1_sorted.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<ul>
-<li>Isso evita criar um arquivo BAM intermediário não ordenado.</li>
-</ul>
-<hr>
-</section>
-</section>
-<section id="entrega-taxa-de-alinhamento" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="entrega-taxa-de-alinhamento"><span class="header-section-number">2.11</span> <strong>Entrega – Taxa de Alinhamento</strong></h2>
-<section id="definição" class="level3" data-number="2.11.1">
-<h3 data-number="2.11.1" class="anchored" data-anchor-id="definição"><span class="header-section-number">2.11.1</span> <strong>Definição</strong></h3>
-<p>A <strong>taxa de alinhamento (overall alignment rate)</strong> é a porcentagem de reads que foram mapeadas com sucesso contra o genoma de referência. É uma métrica fundamental para avaliar a qualidade do experimento e a eficácia do alinhador.</p>
-</section>
-<section id="como-obter-essa-taxa" class="level3" data-number="2.11.2">
-<h3 data-number="2.11.2" class="anchored" data-anchor-id="como-obter-essa-taxa"><span class="header-section-number">2.11.2</span> <strong>Como obter essa taxa</strong></h3>
-<section id="método-1-a-partir-da-saída-do-hisat2" class="level4" data-number="2.11.2.1">
-<h4 data-number="2.11.2.1" class="anchored" data-anchor-id="método-1-a-partir-da-saída-do-hisat2"><span class="header-section-number">2.11.2.1</span> <strong>Método 1: A partir da saída do HISAT2</strong></h4>
-<p>Quando você executa o HISAT2, ele imprime no terminal (ou no arquivo de sumário com <code>--summary-file</code>) algo como:</p>
-<pre><code>10000000 reads; of these:
-  10000000 (100.00%) were paired; of these:
-    9500000 (95.00%) aligned concordantly 0 times
-    400000 (4.00%) aligned concordantly exactly 1 time
-    100000 (1.00%) aligned concordantly &gt;1 times
-    ---
-    9500000 pairs aligned concordantly 0 times; of these:
-      200000 (2.11%) aligned discordantly 1 time
-    ---
-    9300000 pairs aligned 0 times concordantly or discordantly; of these:
-      18600000 mates make up the pairs; of these:
-        17000000 (91.40%) aligned 0 times
-        1500000 (8.06%) aligned exactly 1 time
-        100000 (0.54%) aligned &gt;1 times
-95.00% overall alignment rate</code></pre>
-<ul>
-<li><strong>Overall alignment rate</strong> = (reads mapeadas) / (total de reads) * 100.</li>
-</ul>
-</section>
-<section id="método-2-usando-o-samtools-flagstat" class="level4" data-number="2.11.2.2">
-<h4 data-number="2.11.2.2" class="anchored" data-anchor-id="método-2-usando-o-samtools-flagstat"><span class="header-section-number">2.11.2.2</span> <strong>Método 2: Usando o SAMtools flagstat</strong></h4>
-<p>Execute:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> flagstat aln/Control_1_sorted.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>A saída inclui:</p>
-<pre><code>10000000 + 0 in total (QC-passed reads + QC-failed reads)
-9500000 + 0 mapped (95.00%)
-...</code></pre>
-<ul>
-<li>O valor de <code>mapped</code> já fornece a taxa de alinhamento.</li>
-</ul>
-</section>
-<section id="método-3-usando-o-samtools-stats" class="level4" data-number="2.11.2.3">
-<h4 data-number="2.11.2.3" class="anchored" data-anchor-id="método-3-usando-o-samtools-stats"><span class="header-section-number">2.11.2.3</span> <strong>Método 3: Usando o SAMtools stats</strong></h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> stats aln/Control_1_sorted.bam <span class="kw">|</span> <span class="fu">grep</span> ^SN <span class="kw">|</span> <span class="fu">cut</span> <span class="at">-f</span> 2-</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Isso exibe várias estatísticas, incluindo a taxa de mapeamento.</p>
-</section>
-</section>
-<section id="interpretação-da-taxa-de-alinhamento" class="level3" data-number="2.11.3">
-<h3 data-number="2.11.3" class="anchored" data-anchor-id="interpretação-da-taxa-de-alinhamento"><span class="header-section-number">2.11.3</span> <strong>Interpretação da Taxa de Alinhamento</strong></h3>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 40%">
-<col style="width: 60%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Taxa (%)</th>
-<th>Interpretação</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><strong>&gt; 80%</strong></td>
-<td>Excelente – experimento bem-sucedido, boa qualidade de biblioteca e alinhamento.</td>
-</tr>
-<tr class="even">
-<td><strong>60 – 80%</strong></td>
-<td>Aceitável – pode haver contaminação, baixa qualidade ou alto conteúdo de rRNA.</td>
-</tr>
-<tr class="odd">
-<td><strong>&lt; 60%</strong></td>
-<td>Precisa de investigação – possível problema na biblioteca, referência incorreta, ou necessidade de trimming.</td>
-</tr>
-</tbody>
-</table>
+<section id="estatísticas-do-mapeamento" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="estatísticas-do-mapeamento"><span class="header-section-number">4.1</span> Estatísticas do mapeamento</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> flagstat evoluida.bam</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># cobertura média e número de bases sem nenhuma read</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> depth <span class="at">-a</span> evoluida.bam <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'{s+=$3; if($3==0) z++} END {printf "cobertura média %.1fx; bases sem cobertura: %d\n", s/NR, z}'</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Dica</span>Resultados esperados nestes dados
+<span class="screen-reader-only">Dica</span>Resultado esperado
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li><strong>Sem trimagem:</strong> ~69–73% de alinhamento. A culpa não é da referência: ~35% das reads têm adaptador, porque muitos fragmentos de RNA são menores que 150 pb.</li>
-<li><strong>Com trimagem:</strong> ~99% dos pares sobrevivem e <strong>~99% de alinhamento</strong>.</li>
-<li>No <code>featureCounts</code> (Prática 7), ~170 mil pares por amostra são atribuídos a genes.</li>
+<li><strong>99,99%</strong> das reads mapeadas, 98,9% em pares na orientação correta.</li>
+<li>Cobertura média de <strong>~24×</strong>.</li>
+<li><strong>~6.400 bases sem nenhuma read</strong>, quase todas em um único bloco. Veja a Parte 5.</li>
+<li>Tempo na máquina virtual: indexação ~5 s, mapeamento ~20 s.</li>
 </ul>
 </div>
 </div>
 </div>
+<p><strong>Pergunta:</strong> existem regiões do ancestral sem nenhuma read? O que poderiam ser?</p>
 </section>
-<section id="o-que-fazer-se-a-taxa-for-baixa" class="level3" data-number="2.11.4">
-<h3 data-number="2.11.4" class="anchored" data-anchor-id="o-que-fazer-se-a-taxa-for-baixa"><span class="header-section-number">2.11.4</span> <strong>O que fazer se a taxa for baixa?</strong></h3>
+<section id="visualizando-o-alinhamento" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="visualizando-o-alinhamento"><span class="header-section-number">4.2</span> Visualizando o alinhamento</h2>
+<p>O <code>samtools tview</code> mostra as reads alinhadas no terminal. Navegue com as setas, pressione <code>g</code> para ir a uma posição (por exemplo, <code>NC_012967.1:4202391</code>) e <code>q</code> para sair:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> tview evoluida.bam rel606.fasta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Pontos (<code>.</code> e <code>,</code>) são bases iguais à referência; letras são diferenças.</p>
+<hr>
+</section>
+</section>
+<section id="parte-3-chamada-de-variantes" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Parte 3 – Chamada de variantes</h1>
+<p>O <code>bcftools mpileup</code> resume, para cada posição, as bases observadas nas reads; o <code>bcftools call</code> decide se há uma variante. Como bactérias são <strong>haploides</strong>, usamos <code>--ploidy 1</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> mpileup <span class="at">-Ou</span> <span class="at">-f</span> rel606.fasta evoluida.bam <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">|</span> <span class="ex">bcftools</span> call <span class="at">--ploidy</span> 1 <span class="at">-mv</span> <span class="at">-Oz</span> <span class="at">-o</span> variantes_brutas.vcf.gz</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> index variantes_brutas.vcf.gz</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="co"># quantas variantes?</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> variantes_brutas.vcf.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <ul>
-<li>Verificar relatórios do FastQC para identificar problemas de qualidade.</li>
-<li>Realizar <em>trimming</em> de adaptadores e bases de baixa qualidade.</li>
-<li>Verificar se o índice do genoma corresponde à espécie correta e à versão do genoma.</li>
-<li>Tentar um alinhador alternativo (ex: STAR) se o HISAT2 não estiver performando bem.</li>
+<li><code>-m</code>: modelo de chamada multialélico;</li>
+<li><code>-v</code>: grava só as posições variantes;</li>
+<li><code>-Oz</code>: saída em VCF compactado.</li>
 </ul>
-<hr>
-</section>
-</section>
-<section id="estrutura-de-diretórios-recomendada-para-o-projeto" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="estrutura-de-diretórios-recomendada-para-o-projeto"><span class="header-section-number">2.12</span> <strong>Estrutura de Diretórios Recomendada para o Projeto</strong></h2>
-<pre><code>projeto_rnaseq/
-├── data/
-│   ├── raw/
-│   │   ├── sample_R1.fastq.gz
-│   │   └── sample_R2.fastq.gz
-│   └── reference/
-│       ├── genome.1.ht2
-│       ├── genome.2.ht2
-│       └── ...
-├── results/
-│   ├── qc/
-│   │   ├── sample_R1_fastqc.html
-│   │   ├── sample_R1_fastqc.zip
-│   │   ├── sample_R2_fastqc.html
-│   │   └── sample_R2_fastqc.zip
-│   ├── alignment/
-│   │   ├── sample.sam
-│   │   ├── sample.bam
-│   │   ├── sample_sorted.bam
-│   │   ├── sample_sorted.bam.bai
-│   │   ├── sample_hisat2_summary.txt
-│   │   └── sample_flagstat.txt
-│   └── logs/
-│       └── hisat2.log
-└── scripts/
-    ├── 01_qc.sh
-    ├── 02_align.sh
-    └── 03_process.sh</code></pre>
-<hr>
-</section>
-<section id="comandos-completos-em-um-único-script-exemplo" class="level2" data-number="2.13">
-<h2 data-number="2.13" class="anchored" data-anchor-id="comandos-completos-em-um-único-script-exemplo"><span class="header-section-number">2.13</span> <strong>Comandos Completos em Um Único Script (Exemplo)</strong></h2>
-<p>O script abaixo processa as 9 amostras, uma de cada vez. Salve-o como <code>pipeline_rnaseq.sh</code> dentro de <code>~/pratica06</code> e execute com <code>bash pipeline_rnaseq.sh</code>. Na máquina virtual (4 núcleos, 6 GB de RAM), ele leva cerca de 10 minutos.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Pipeline de RNA-seq: QC -&gt; trimagem -&gt; mapeamento -&gt; BAM ordenado</span></span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a><span class="bu">set</span> <span class="at">-e</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="va">THREADS</span><span class="op">=</span>4</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> qc trim aln</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Índice do genoma (só precisa ser feito uma vez)</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="bu">[</span> <span class="ot">-f</span> genome.1.ht2 <span class="bu">]</span> <span class="kw">||</span> <span class="ex">hisat2-build</span> <span class="at">-p</span> 2 ecoli_MG1655_genoma.fasta genome</span>
-<span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> R1 <span class="kw">in</span> dados/<span class="pp">*</span>_R1.fastq.gz<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>    <span class="va">R2</span><span class="op">=</span><span class="va">${R1</span><span class="op">/</span><span class="ss">_R1</span><span class="op">/</span>_R2<span class="va">}</span></span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a>    <span class="va">SAMPLE</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="va">$R1</span> _R1.fastq.gz<span class="va">)</span></span>
-<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"=== </span><span class="va">$SAMPLE</span><span class="st"> ==="</span></span>
-<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Etapa 1: Controle de qualidade</span></span>
-<span id="cb19-16"><a href="#cb19-16" aria-hidden="true" tabindex="-1"></a>    <span class="ex">fastqc</span> <span class="at">-t</span> 2 <span class="at">-q</span> <span class="va">$R1</span> <span class="va">$R2</span> <span class="at">-o</span> qc/</span>
-<span id="cb19-17"><a href="#cb19-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-18"><a href="#cb19-18" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Etapa 2: Trimagem de adaptadores e bases de baixa qualidade</span></span>
-<span id="cb19-19"><a href="#cb19-19" aria-hidden="true" tabindex="-1"></a>    <span class="ex">trimmomatic</span> PE <span class="at">-threads</span> <span class="va">$THREADS</span> <span class="va">$R1</span> <span class="va">$R2</span> <span class="dt">\</span></span>
-<span id="cb19-20"><a href="#cb19-20" aria-hidden="true" tabindex="-1"></a>        trim/<span class="va">${SAMPLE}</span>_R1.fastq.gz trim/<span class="va">${SAMPLE}</span>_R1_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb19-21"><a href="#cb19-21" aria-hidden="true" tabindex="-1"></a>        trim/<span class="va">${SAMPLE}</span>_R2.fastq.gz trim/<span class="va">${SAMPLE}</span>_R2_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb19-22"><a href="#cb19-22" aria-hidden="true" tabindex="-1"></a>        ILLUMINACLIP:adapters.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36 <span class="dt">\</span></span>
-<span id="cb19-23"><a href="#cb19-23" aria-hidden="true" tabindex="-1"></a>        <span class="dv">2</span><span class="op">&gt;</span> trim/<span class="va">${SAMPLE}</span>_trimmomatic.log</span>
-<span id="cb19-24"><a href="#cb19-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-25"><a href="#cb19-25" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Etapa 3: Mapeamento com HISAT2</span></span>
-<span id="cb19-26"><a href="#cb19-26" aria-hidden="true" tabindex="-1"></a>    <span class="ex">hisat2</span> <span class="at">-p</span> <span class="va">$THREADS</span> <span class="at">--rna-strandness</span> RF <span class="at">-x</span> genome <span class="dt">\</span></span>
-<span id="cb19-27"><a href="#cb19-27" aria-hidden="true" tabindex="-1"></a>        <span class="at">-1</span> trim/<span class="va">${SAMPLE}</span>_R1.fastq.gz <span class="at">-2</span> trim/<span class="va">${SAMPLE}</span>_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb19-28"><a href="#cb19-28" aria-hidden="true" tabindex="-1"></a>        <span class="at">-S</span> aln/<span class="va">${SAMPLE}</span>.sam <span class="at">--summary-file</span> aln/<span class="va">${SAMPLE}</span>_hisat2_summary.txt</span>
-<span id="cb19-29"><a href="#cb19-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-30"><a href="#cb19-30" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Etapa 4: SAM -&gt; BAM ordenado + índice + estatísticas</span></span>
-<span id="cb19-31"><a href="#cb19-31" aria-hidden="true" tabindex="-1"></a>    <span class="ex">samtools</span> view <span class="at">-b</span> aln/<span class="va">${SAMPLE}</span>.sam <span class="kw">|</span> <span class="ex">samtools</span> sort <span class="at">-@</span> 2 <span class="at">-m</span> 500M <span class="at">-o</span> aln/<span class="va">${SAMPLE}</span>_sorted.bam</span>
-<span id="cb19-32"><a href="#cb19-32" aria-hidden="true" tabindex="-1"></a>    <span class="ex">samtools</span> index aln/<span class="va">${SAMPLE}</span>_sorted.bam</span>
-<span id="cb19-33"><a href="#cb19-33" aria-hidden="true" tabindex="-1"></a>    <span class="ex">samtools</span> flagstat aln/<span class="va">${SAMPLE}</span>_sorted.bam <span class="op">&gt;</span> aln/<span class="va">${SAMPLE}</span>_flagstat.txt</span>
-<span id="cb19-34"><a href="#cb19-34" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rm</span> aln/<span class="va">${SAMPLE}</span>.sam   <span class="co"># o SAM é grande e não é mais necessário</span></span>
-<span id="cb19-35"><a href="#cb19-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-36"><a href="#cb19-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">tail</span> <span class="at">-1</span> aln/<span class="va">${SAMPLE}</span>_hisat2_summary.txt</span>
-<span id="cb19-37"><a href="#cb19-37" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span>
-<span id="cb19-38"><a href="#cb19-38" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Pipeline concluído! BAMs em aln/"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Os BAMs ordenados (<code>aln/*_sorted.bam</code>) são a entrada da Prática 7.</p>
-<hr>
-</section>
-<section id="resumo-dos-conceitos-chave" class="level2" data-number="2.14">
-<h2 data-number="2.14" class="anchored" data-anchor-id="resumo-dos-conceitos-chave"><span class="header-section-number">2.14</span> <strong>Resumo dos Conceitos-Chave</strong></h2>
+<section id="o-formato-vcf" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="o-formato-vcf"><span class="header-section-number">5.1</span> O formato VCF</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> variantes_brutas.vcf.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 47%">
-<col style="width: 52%">
+<col style="width: 50%">
+<col style="width: 50%">
 </colgroup>
 <thead>
 <tr class="header">
-<th>Conceito</th>
-<th>Descrição</th>
+<th>Coluna</th>
+<th>Conteúdo</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><strong>Raw reads</strong></td>
-<td>Sequências diretamente do sequenciador (FASTQ).</td>
+<td>CHROM, POS</td>
+<td>cromossomo e posição</td>
 </tr>
 <tr class="even">
-<td><strong>QC</strong></td>
-<td>Avaliação de qualidade para evitar vieses.</td>
+<td>REF, ALT</td>
+<td>base da referência e base alternativa</td>
 </tr>
 <tr class="odd">
-<td><strong>Alinhamento (Mapping)</strong></td>
-<td>Posicionamento das reads no genoma de referência.</td>
+<td>QUAL</td>
+<td>confiança na variante (escala Phred: 30 = 1 erro em 1.000)</td>
 </tr>
 <tr class="even">
-<td><strong>SAM/BAM</strong></td>
-<td>Formatos para armazenar alinhamentos (texto vs binário).</td>
-</tr>
-<tr class="odd">
-<td><strong>Ordenação (Sorting)</strong></td>
-<td>Organização por coordenadas genômicas para downstream.</td>
-</tr>
-<tr class="even">
-<td><strong>Taxa de alinhamento</strong></td>
-<td>Porcentagem de reads mapeadas – principal métrica de sucesso.</td>
+<td>INFO</td>
+<td>informações extras, como <code>DP</code> (profundidade: número de reads na posição)</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="filtragem" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="filtragem"><span class="header-section-number">5.2</span> Filtragem</h2>
+<p>Variantes com pouca cobertura ou baixa qualidade podem ser erros de sequenciamento ou de mapeamento.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-i</span> <span class="st">'QUAL&gt;=30 &amp;&amp; INFO/DP&gt;=10'</span> variantes_brutas.vcf.gz <span class="at">-Ov</span> <span class="at">-o</span> variantes_filtradas.vcf</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-vc</span> <span class="st">"^#"</span> variantes_filtradas.vcf</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> <span class="at">-v</span> snps variantes_filtradas.vcf <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>     <span class="co"># SNPs</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">bcftools</span> view <span class="at">-H</span> <span class="at">-v</span> indels variantes_filtradas.vcf <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span>   <span class="co"># inserções/deleções</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>6 variantes brutas e <strong>5 após o filtro</strong>: <strong>4 SNPs e 1 indel</strong>.</li>
+<li>O indel é uma unidade a mais (<code>CCCTAA</code>) em uma repetição em tandem (posição 4.530.767), um tipo de mutação comum porque a DNA polimerase “escorrega” em sequências repetidas.</li>
+<li>Todas as variantes têm QUAL ~225 e estão presentes em 100% das reads (coluna <code>DP4</code>: 0 reads com a base da referência), como esperado para um clone haploide.</li>
+</ul>
+</div>
+</div>
+</div>
 <hr>
 </section>
-<section id="perguntas-frequentes-faq" class="level2" data-number="2.15">
-<h2 data-number="2.15" class="anchored" data-anchor-id="perguntas-frequentes-faq"><span class="header-section-number">2.15</span> <strong>Perguntas Frequentes (FAQ)</strong></h2>
-<p><strong>1. Por que usar HISAT2 em vez de Bowtie2 ou STAR?</strong></p>
-<ul>
-<li>HISAT2 é mais rápido que STAR e mais sensível que Bowtie2 para dados de RNA-seq com <em>splicing</em>. É uma excelente escolha para iniciantes.</li>
-</ul>
-<p><strong>2. O que é um arquivo de índice?</strong></p>
-<ul>
-<li>É uma estrutura de dados que permite ao alinhador buscar rapidamente correspondências entre as reads e o genoma, sem precisar varrer o genoma inteiro a cada read.</li>
-</ul>
-<p><strong>3. Qual a diferença entre single-end e paired-end?</strong></p>
-<ul>
-<li><strong>Single-end (SE)</strong>: apenas uma read por fragmento (R1). Comando: <code>-U</code> em vez de <code>-1</code> e <code>-2</code>.</li>
-<li><strong>Paired-end (PE)</strong>: duas reads por fragmento (R1 e R2), oferecendo mais informações para mapeamento e detecção de variantes.</li>
-</ul>
-<p><strong>4. Posso deletar o arquivo SAM após gerar o BAM?</strong></p>
-<ul>
-<li>Sim, o BAM ocupa menos espaço e contém as mesmas informações. Você pode deletar o SAM para economizar espaço.</li>
-<li>Para armazenamento a longo prazo, mantenha apenas o BAM ordenado e indexado e transforme este arquivo em um arquivo CRAM (mais compacto) se desejar.</li>
-</ul>
+</section>
+<section id="parte-4-em-quais-genes-estão-as-mutações" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Parte 4 – Em quais genes estão as mutações?</h1>
+<p>Cruzamos as posições das variantes com as coordenadas dos genes (linhas <code>CDS</code> do GFF):</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'$3=="CDS"'</span> rel606.gff3 <span class="op">&gt;</span> cds.gff3</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="ex">bedtools</span> intersect <span class="at">-a</span> variantes_filtradas.vcf <span class="at">-b</span> cds.gff3 <span class="at">-wa</span> <span class="at">-wb</span> <span class="op">&gt;</span> variantes_em_genes.txt</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="co"># posição, mudança, gene e produto</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="st">'{match($NF,/gene=[^;]+/); g=substr($NF,RSTART+5,RLENGTH-5);</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="st">             match($NF,/product=[^;]+/); p=substr($NF,RSTART+8,RLENGTH-8);</span></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="st">             print $2"\t"$4"&gt;"$5"\t"g"\t"p}'</span> variantes_em_genes.txt <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-u</span> <span class="at">-k1,1n</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Posição</th>
+<th>Mudança</th>
+<th>Gene</th>
+<th>Produto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>3.931.002</td>
+<td>A&gt;C</td>
+<td><em>wzzE</em></td>
+<td>regulador do comprimento do polissacarídeo ECA (superfície celular)</td>
+</tr>
+<tr class="even">
+<td>4.141.441</td>
+<td>C&gt;T</td>
+<td><em>fabR</em></td>
+<td>repressor da síntese de ácidos graxos insaturados</td>
+</tr>
+<tr class="odd">
+<td>4.202.391</td>
+<td>T&gt;G</td>
+<td><em>iclR</em></td>
+<td>repressor do desvio do glioxilato (operon <em>aceBAK</em>)</td>
+</tr>
+</tbody>
+</table>
+<p>As outras duas variantes (920.514 e o indel) estão fora de genes codificadores.</p>
+<p>Mutações em <strong><em>iclR</em></strong> surgiram repetidamente no experimento de Lenski: ao desligar o repressor, a célula ativa o desvio do glioxilato e aproveita melhor o acetato que ela mesma secreta quando a glicose acaba.</p>
+</div>
+</div>
+</div>
 <hr>
 </section>
-<section id="pós-alinhamento" class="level2" data-number="2.16">
-<h2 data-number="2.16" class="anchored" data-anchor-id="pós-alinhamento"><span class="header-section-number">2.16</span> <strong>Pós-Alinhamento</strong></h2>
-<p>Após obter a taxa de alinhamento, o pipeline de RNA-seq pode continuar com:</p>
+<section id="parte-5-deleções-grandes-onde-não-há-reads" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Parte 5 – Deleções grandes: onde não há reads?</h1>
+<p>O <code>bcftools</code> encontra mutações pontuais e indels pequenos, mas <strong>não</strong> encontra deleções de milhares de bases: nessas regiões simplesmente não há reads para analisar. Podemos achá-las procurando trechos do genoma com cobertura zero:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># trechos contínuos sem cobertura: início, fim e tamanho</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="ex">samtools</span> depth <span class="at">-a</span> evoluida.bam <span class="dt">\</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">awk</span> <span class="st">'$3==0 { if ($2 != fim+1) { if (n) print ini, fim, n; ini=$2; n=0 } n++; fim=$2 }</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="st">         END { print ini, fim, n }'</span> <span class="dt">\</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="kw">|</span> <span class="fu">sort</span> <span class="at">-k3,3nr</span> <span class="kw">|</span> <span class="fu">head</span> <span class="at">-5</span> <span class="op">&gt;</span> sem_cobertura.txt</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> sem_cobertura.txt</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a><span class="co"># quais genes estão no maior trecho?</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a><span class="bu">read</span> <span class="va">ini</span> <span class="va">fim</span> <span class="va">n</span> <span class="op">&lt;</span> sem_cobertura.txt</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a><span class="fu">awk</span> <span class="at">-F</span><span class="st">'\t'</span> <span class="at">-v</span> a=<span class="va">$ini</span> <span class="at">-v</span> b=<span class="va">$fim</span> <span class="st">'$3=="gene" &amp;&amp; $5&gt;=a &amp;&amp; $4&lt;=b'</span> rel606.gff3 <span class="kw">|</span> <span class="fu">grep</span> <span class="at">-oE</span> <span class="st">"Name=[^;]+"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Confirme no <code>samtools tview</code> (tecla <code>g</code>, posição <code>NC_012967.1:3895000</code>): as reads param de repente e voltam ~6,4 kb depois.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Há uma <strong>deleção de ~6,4 kb</strong> (posições ~3.895.000–3.901.400) que remove o operon da <strong>ribose</strong>: <em>rbsD</em>, <em>rbsA</em>, <em>rbsC</em>, <em>rbsB</em>, <em>rbsK</em> e <em>rbsR</em> (o <em>mdtD</em> aparece na lista porque começa dentro do trecho deletado).</p>
+<p>Essa é uma das descobertas mais famosas do experimento de Lenski: a deleção do operon <em>rbs</em> aconteceu de forma <strong>independente nas 12 populações</strong> nas primeiras 2.000 gerações (Cooper <em>et al.</em>, 2001). Como não há ribose no meio, manter os genes não traz vantagem, e a deleção é facilitada por um elemento de inserção (IS<em>150</em>) vizinho. É um exemplo clássico de <strong>evolução paralela</strong>.</p>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="perguntas-para-discussão" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Perguntas para discussão</h1>
+<ol type="1">
+<li>Quantas mutações o clone acumulou? Sabendo que ele foi isolado após milhares de gerações, isso é muito ou pouco? (No LTEE, a maioria das populações acumula poucas dezenas de mutações em 20.000 gerações; algumas se tornaram <strong>hipermutadoras</strong> e acumularam centenas.)</li>
+<li>Variantes <strong>fora</strong> de genes (intergênicas) podem ter efeito? Pense em promotores e na regulação gênica, que será explorada na Prática 8.</li>
+<li>Escolha uma mutação em um gene e pesquise sua função no <a href="https://ecocyc.org">EcoCyc</a>. Ela poderia trazer vantagem em um meio com pouca glicose?</li>
+<li>Por que usamos <code>--ploidy 1</code>? O que mudaria em um organismo diploide, como a levedura?</li>
+<li>Compare com a Prática 3: a montagem <em>de novo</em> teria detectado essas mutações? Em que situação a montagem seria melhor do que o mapeamento?</li>
+</ol>
+</section>
+<section id="referências" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Referências</h1>
 <ul>
-<li><strong>Quantificação de genes</strong>: usar <code>featureCounts</code> ou <code>HTSeq-count</code> para contar reads por gene.</li>
-<li><strong>Detecção de expressão diferencial</strong>: usar <code>DESeq2</code> ou <code>edgeR</code> (no R/Bioconductor).</li>
-<li><strong>Montagem de transcritos</strong>: usar <code>StringTie</code> para montar novos transcritos.</li>
-<li><strong>Análise de variantes</strong>: usar <code>bcftools</code> para chamada de variantes.</li>
+<li>Lenski RE et al.&nbsp;(1991). Long-term experimental evolution in <em>Escherichia coli</em>. I. Adaptation and divergence during 2,000 generations. <em>American Naturalist</em> 138:1315–1341.</li>
+<li>Cooper VS, Schneider D, Blot M, Lenski RE (2001). Mechanisms causing rapid and parallel losses of ribose catabolism in evolving populations of <em>Escherichia coli</em> B. <em>Journal of Bacteriology</em> 183:2834–2841.</li>
+<li>Tenaillon O et al.&nbsp;(2016). Tempo and mode of genome evolution in a 50,000-generation experiment. <em>Nature</em> 536:165–170.</li>
+<li>Li H (2013). Aligning sequence reads, clone sequences and assembly contigs with BWA-MEM. <em>arXiv</em>:1303.3997.</li>
+<li>Danecek P et al.&nbsp;(2021). Twelve years of SAMtools and BCFtools. <em>GigaScience</em> 10(2):giab008.</li>
+<li>Data Carpentry: <a href="https://datacarpentry.org/wrangling-genomics/">Data Wrangling and Processing for Genomics</a> (usa dados do mesmo experimento).</li>
 </ul>
 
 
-</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
@@ -1960,8 +1513,8 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../roteiros/pratica7.html" class="pagination-link" aria-label="Aula Prática 7 – Quantificação e Normalização de RNA-seq">
-        <span class="nav-page-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../roteiros/pratica7.html" class="pagination-link" aria-label="Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento">
+        <span class="nav-page-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

@@ -447,31 +447,31 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -483,13 +483,13 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -622,7 +622,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Todos os arquivos de entrada, inclusive os bancos de dados (BUSCO, BLAST, Pfam, Swiss-Prot e STRING), já estão na pasta pessoal do usuário <code>biosis</code>, em uma pasta por prática: <code>~/pratica01</code>, <code>~/pratica02</code>, …, <code>~/pratica12</code>. As práticas funcionam <strong>sem internet</strong>, exceto as etapas que usam sites (STRING e UniProt na web).</p>
+<p>Todos os arquivos de entrada, inclusive os bancos de dados (BUSCO, BLAST, Pfam, Swiss-Prot e STRING), já estão na pasta pessoal do usuário <code>biosis</code>, em uma pasta por prática: <code>~/pratica01</code>, <code>~/pratica02</code>, …, <code>~/pratica14</code>. As práticas funcionam <strong>sem internet</strong>, exceto as etapas que usam sites (STRING e UniProt na web).</p>
 <p>Ao abrir o terminal, o ambiente conda <code>biosistemas</code> já é ativado automaticamente.</p>
 </div>
 </div>
@@ -670,9 +670,17 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><code>resultados_prontos/</code>: saídas do BLAST e do <code>hmmscan</code> do proteoma predito.</li>
 </ul>
 </section>
-<section id="prática-6-rna-seq-controle-de-qualidade-e-mapeamento" class="level2">
-<h2 class="anchored" data-anchor-id="prática-6-rna-seq-controle-de-qualidade-e-mapeamento">Prática 6 – RNA-seq: Controle de Qualidade e Mapeamento</h2>
+<section id="prática-6-chamada-de-variantes" class="level2">
+<h2 class="anchored" data-anchor-id="prática-6-chamada-de-variantes">Prática 6 – Chamada de Variantes</h2>
 <p>Pasta na VM: <code>~/pratica06</code></p>
+<ul>
+<li><code>ecoli_R1.fastq.gz</code>, <code>ecoli_R2.fastq.gz</code> e <code>adapters.fa</code>: as mesmas reads da Prática 3 (clone evoluído do experimento de Lenski).</li>
+<li><code>rel606.fasta</code> e <code>rel606.gff3</code>: genoma e anotação do ancestral <em>E. coli</em> B REL606 (NC_012967.1).</li>
+</ul>
+</section>
+<section id="prática-7-rna-seq-controle-de-qualidade-e-mapeamento" class="level2">
+<h2 class="anchored" data-anchor-id="prática-7-rna-seq-controle-de-qualidade-e-mapeamento">Prática 7 – RNA-seq: Controle de Qualidade e Mapeamento</h2>
+<p>Pasta na VM: <code>~/pratica07</code></p>
 <ul>
 <li><code>dados/</code>: RNA-seq de <em>E. coli</em> K-12 MG1655 (<a href="https://www.ebi.ac.uk/ena/browser/view/PRJNA1067568">PRJNA1067568</a>). São 3 condições (Control, 10-HDA 2 mM e 10-HDA 13 mM) com 3 réplicas cada, Illumina NovaSeq 2 × 150 pb, biblioteca <em>reverse stranded</em>, 200 mil pares por amostra. A tabela <code>amostras.tsv</code> liga cada amostra ao seu acesso no SRA.</li>
 <li><code>ecoli_MG1655_genoma.fasta</code>: genoma de referência (NC_000913.3).</li>
@@ -681,30 +689,38 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><code>resultados_prontos/aln/</code>: os 9 BAMs finais.</li>
 </ul>
 </section>
-<section id="prática-7-quantificação-e-normalização-de-rna-seq" class="level2">
-<h2 class="anchored" data-anchor-id="prática-7-quantificação-e-normalização-de-rna-seq">Prática 7 – Quantificação e Normalização de RNA-seq</h2>
-<p>Pasta na VM: <code>~/pratica07</code> (inclui <code>bams/</code> com os 9 BAMs já gerados pelo pipeline da Prática 6)</p>
+<section id="prática-8-quantificação-e-normalização-de-rna-seq" class="level2">
+<h2 class="anchored" data-anchor-id="prática-8-quantificação-e-normalização-de-rna-seq">Prática 8 – Quantificação e Normalização de RNA-seq</h2>
+<p>Pasta na VM: <code>~/pratica08</code> (inclui <code>bams/</code> com os 9 BAMs já gerados pelo pipeline da Prática 7)</p>
 <ul>
 <li><code>bams/</code>, <code>ecoli_MG1655.gtf</code> e <code>amostras.tsv</code>.</li>
 <li><code>rede_regulatoria_ecoli.csv</code>: rede regulatória de <em>E. coli</em> (regulador → gene alvo, 8.325 interações), compilada do RegulonDB pelo projeto PRECISE.</li>
 <li><code>resultados_prontos/counts.txt</code>: a matriz de contagens do featureCounts.</li>
 </ul>
 </section>
-<section id="práticas-8-e-9-redes-de-coexpressão-wgcna" class="level2">
-<h2 class="anchored" data-anchor-id="práticas-8-e-9-redes-de-coexpressão-wgcna">Práticas 8 e 9 – Redes de Coexpressão (WGCNA)</h2>
-<p>Pastas na VM: <code>~/pratica08</code> e <code>~/pratica09</code></p>
+<section id="práticas-9-e-10-redes-de-coexpressão-wgcna" class="level2">
+<h2 class="anchored" data-anchor-id="práticas-9-e-10-redes-de-coexpressão-wgcna">Práticas 9 e 10 – Redes de Coexpressão (WGCNA)</h2>
+<p>Pastas na VM: <code>~/pratica09</code> e <code>~/pratica10</code></p>
 <ul>
 <li><code>expressao_normalizada.txt</code>: matriz <strong>simulada</strong> de expressão normalizada (log2) com 2.960 genes humanos × 24 amostras (Control, Virulent e Time0, com 8 réplicas cada). A matriz tem módulos de coexpressão baseados em vias reais (MSigDB Hallmark): resposta a interferon, ciclo celular, fosforilação oxidativa, inflamação, hipóxia, UPR e colesterol.</li>
 <li><code>fenotipos_amostras.txt</code>: grupo de cada amostra (e variáveis 0/1), para correlacionar módulos com fenótipos.</li>
 <li><code>gabarito_modulos.tsv</code>: o módulo verdadeiro de cada gene na simulação, para avaliar o WGCNA no fim da prática.</li>
 </ul>
 </section>
-<section id="prática-10-genes-de-virulência-em-bactérias-pipeline-integrado" class="level2">
-<h2 class="anchored" data-anchor-id="prática-10-genes-de-virulência-em-bactérias-pipeline-integrado">Prática 10 – Genes de Virulência em Bactérias (pipeline integrado)</h2>
-<p>Pasta na VM: <code>~/pratica10</code>. Contém:</p>
+<section id="prática-11-redes-ppi-com-string-e-cytoscape" class="level2">
+<h2 class="anchored" data-anchor-id="prática-11-redes-ppi-com-string-e-cytoscape">Prática 11 – Redes PPI com STRING e Cytoscape</h2>
+<p>Pasta na VM: <code>~/pratica11</code></p>
+<ul>
+<li><code>genes_modulo_interferon.txt</code>: 50 genes <em>hub</em> do maior módulo da matriz das Práticas 9 e 10.</li>
+<li><code>rede_modulo_interferon.tsv</code>: rede STRING desses genes (<em>Homo sapiens</em>, <em>score</em> ≥ 0,4), no formato da exportação “short tabular text output”. Use quando não houver internet.</li>
+</ul>
+</section>
+<section id="prática-12-genes-de-virulência-em-bactérias-pipeline-integrado" class="level2">
+<h2 class="anchored" data-anchor-id="prática-12-genes-de-virulência-em-bactérias-pipeline-integrado">Prática 12 – Genes de Virulência em Bactérias (pipeline integrado)</h2>
+<p>Pasta na VM: <code>~/pratica12</code>. Contém:</p>
 <ul>
 <li><code>data/raw_reads/</code>: as reads de genoma da Prática 3.</li>
-<li><code>data/rnaseq/</code>: as 9 amostras de RNA-seq da Prática 6.</li>
+<li><code>data/rnaseq/</code>: as 9 amostras de RNA-seq da Prática 7.</li>
 <li><code>db/</code>: Swiss-Prot de Enterobacterales para o DIAMOND, BUSCO <code>bacteria_odb10</code> e arquivos do STRING para <em>E. coli</em>.</li>
 <li><code>scripts/</code>: os scripts do roteiro, prontos para executar.</li>
 <li><code>resultados_prontos/</code>: saídas de cada etapa do pipeline (montagem, BUSCO, Prokka, DIAMOND, contagens e integração).</li>
@@ -712,28 +728,12 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><code>virulence_genes_ecoli.txt</code>: 55 genes de virulência/aptidão de <em>E. coli</em> (adesão, motilidade, efluxo, toxina, ferro, estresse, regulação, LPS e biofilme), com os acessos Swiss-Prot.</li>
 </ul>
 </section>
-<section id="prática-11-redes-ppi-com-string-e-cytoscape" class="level2">
-<h2 class="anchored" data-anchor-id="prática-11-redes-ppi-com-string-e-cytoscape">Prática 11 – Redes PPI com STRING e Cytoscape</h2>
-<p>Pasta na VM: <code>~/pratica11</code></p>
-<ul>
-<li><code>genes_modulo_interferon.txt</code>: 50 genes <em>hub</em> do maior módulo da matriz das Práticas 8 e 9.</li>
-<li><code>rede_modulo_interferon.tsv</code>: rede STRING desses genes (<em>Homo sapiens</em>, <em>score</em> ≥ 0,4), no formato da exportação “short tabular text output”. Use quando não houver internet.</li>
-</ul>
-</section>
-<section id="prática-12-celldesigner-e-copasi" class="level2">
-<h2 class="anchored" data-anchor-id="prática-12-celldesigner-e-copasi">Prática 12 – CellDesigner e COPASI</h2>
-<p>Pasta na VM: <code>~/pratica12</code></p>
+<section id="prática-13-celldesigner-e-copasi" class="level2">
+<h2 class="anchored" data-anchor-id="prática-13-celldesigner-e-copasi">Prática 13 – CellDesigner e COPASI</h2>
+<p>Pasta na VM: <code>~/pratica13</code></p>
 <ul>
 <li><code>parametros_repressilator.txt</code>: parâmetros cinéticos do repressilador.</li>
 <li><code>repressilator.xml</code>: modelo SBML do repressilador (BioModels BIOMD0000000012, Elowitz &amp; Leibler 2000).</li>
-</ul>
-</section>
-<section id="prática-13-chamada-de-variantes" class="level2">
-<h2 class="anchored" data-anchor-id="prática-13-chamada-de-variantes">Prática 13 – Chamada de Variantes</h2>
-<p>Pasta na VM: <code>~/pratica13</code></p>
-<ul>
-<li><code>ecoli_R1.fastq.gz</code>, <code>ecoli_R2.fastq.gz</code> e <code>adapters.fa</code>: as mesmas reads da Prática 3 (clone evoluído do experimento de Lenski).</li>
-<li><code>rel606.fasta</code> e <code>rel606.gff3</code>: genoma e anotação do ancestral <em>E. coli</em> B REL606 (NC_012967.1).</li>
 </ul>
 </section>
 <section id="prática-14-modelagem-metabólica-fba" class="level2">
@@ -761,7 +761,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <td>Público</td>
 </tr>
 <tr class="even">
-<td>RNA-seq (<code>pratica06/dados</code>)</td>
+<td>RNA-seq (<code>pratica07/dados</code>)</td>
 <td><a href="https://www.ebi.ac.uk/ena/browser/view/PRJNA1067568">ENA PRJNA1067568</a></td>
 <td>Público</td>
 </tr>

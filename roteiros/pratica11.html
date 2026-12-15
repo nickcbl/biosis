@@ -450,31 +450,31 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -486,13 +486,13 @@ document.addEventListener('DOMContentLoaded', function () {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -614,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -815,7 +815,7 @@ class K,L,M,N,O,P teal
 <div class="callout-body-container callout-body">
 <p>Na máquina virtual, os arquivos desta prática estão em <code>~/pratica11/</code>:</p>
 <ul>
-<li><code>genes_modulo_interferon.txt</code>: os 50 genes de maior conectividade (<em>hubs</em>) do módulo “interferon”, o maior módulo da matriz <code>expressao_normalizada.txt</code> usada nas Práticas 8 e 9. Um gene por linha, em formato <em>Gene Symbol</em>.</li>
+<li><code>genes_modulo_interferon.txt</code>: os 50 genes de maior conectividade (<em>hubs</em>) do módulo “interferon”, o maior módulo da matriz <code>expressao_normalizada.txt</code> usada nas Práticas 9 e 10. Um gene por linha, em formato <em>Gene Symbol</em>.</li>
 <li><code>rede_modulo_interferon.tsv</code>: rede STRING (<em>Homo sapiens</em>, <em>score</em> ≥ 0,4) desses genes, no mesmo formato da exportação <strong>“as short tabular text output”</strong>. Use este arquivo se não houver internet ou se o site do STRING estiver fora do ar: ele substitui as etapas 2.1 a 2.3 e pode ser importado direto no Cytoscape (seção 3).</li>
 </ul>
 <p>O plugin <strong>CytoHubba</strong> já está instalado no Cytoscape da máquina virtual.</p>
@@ -824,7 +824,7 @@ class K,L,M,N,O,P teal
 </section>
 <section id="preparação-e-seleção-dos-genes" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Preparação e Seleção dos Genes</h1>
-<p><strong>Atividade:</strong> Selecionar genes do módulo encontrado na prática anterior. Se você não tiver os resultados da Prática 9, use o arquivo <code>genes_modulo_interferon.txt</code>.</p>
+<p><strong>Atividade:</strong> Selecionar genes do módulo encontrado na prática anterior. Se você não tiver os resultados da Prática 10, use o arquivo <code>genes_modulo_interferon.txt</code>.</p>
 <p><strong>Procedimento:</strong></p>
 <ol type="1">
 <li>Acessar os resultados da análise de módulo realizada na prática anterior (ex.: resultados do WGCNA ou MCODE).</li>
@@ -946,7 +946,7 @@ class K,L,M,N,O,P teal
 <li><strong>Degree:</strong> STAT1 (31 vizinhos), CXCL10 (30), IRF1 (24), seguidos de GBP2, RSAD2, TNFSF10, IFIT3, OAS2, IRF7 e MX1 (20 cada).</li>
 <li><strong>Betweenness:</strong> STAT1 e CXCL10 continuam no topo, mas <strong>CD86</strong> e <strong>CSF2RB</strong> sobem para 3º e 4º lugar: têm poucos vizinhos, mas são as “pontes” entre a parte da rede ligada à resposta antiviral e a parte ligada à ativação de células imunes.</li>
 </ul>
-<p>STAT1 é o fator de transcrição central da via do interferon (JAK-STAT), e IRF1 e IRF7 são reguladores dos genes estimulados por interferon. Os <em>hubs</em> da PPI coincidem com os <em>hubs</em> de coexpressão das Práticas 8 e 9.</p>
+<p>STAT1 é o fator de transcrição central da via do interferon (JAK-STAT), e IRF1 e IRF7 são reguladores dos genes estimulados por interferon. Os <em>hubs</em> da PPI coincidem com os <em>hubs</em> de coexpressão das Práticas 9 e 10.</p>
 <p>Se você baixou a rede direto do STRING, os números podem variar um pouco conforme a versão do banco e o <em>score</em> mínimo escolhido.</p>
 </div>
 </div>
@@ -1495,13 +1495,13 @@ class K,L,M,N,O,P teal
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="../roteiros/pratica10.html" class="pagination-link" aria-label="Aula Prática 10 – Identificação de Genes de Virulência em Bactérias">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span>
+      <a href="../roteiros/pratica10.html" class="pagination-link" aria-label="Aula Prática 10 – Redes de Coexpressão">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Aula Prática 10 – Redes de Coexpressão</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../roteiros/pratica12.html" class="pagination-link" aria-label="Aula Prática 12 – CellDesigner e COPASI">
-        <span class="nav-page-text">Aula Prática 12 – CellDesigner e COPASI</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../roteiros/pratica12.html" class="pagination-link" aria-label="Aula Prática 12 – Identificação de Genes de Virulência em Bactérias">
+        <span class="nav-page-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

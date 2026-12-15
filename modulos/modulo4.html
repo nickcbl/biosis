@@ -533,31 +533,31 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 6 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
+ <span class="menu-text">Aula Prática 6 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica7.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 7 – Quantificação e Normalização de RNA-seq</span></a>
+ <span class="menu-text">Aula Prática 7 – RNA-seq, Controle de Qualidade e Mapeamento</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica8.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 8 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 8 – Quantificação e Normalização de RNA-seq</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica9.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 9 – Redes de Coexpressão</span></a>
+ <span class="menu-text">Aula Prática 9 – Introdução ao WGCNA: Construção de Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica10.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 10 – Identificação de Genes de Virulência em Bactérias</span></a>
+ <span class="menu-text">Aula Prática 10 – Redes de Coexpressão</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -569,13 +569,13 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica12.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
+ <span class="menu-text">Aula Prática 12 – Identificação de Genes de Virulência em Bactérias</span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+ <span class="menu-text">Aula Prática 13 – CellDesigner e COPASI</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -756,7 +756,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -1054,7 +1054,7 @@ Nota
 </div>
 <p>A definição específica do estado varia conforme a abordagem de modelagem:</p>
 <ul>
-<li><strong>Modelos determinísticos</strong> (ex.: EDOs): o estado é um vetor de concentrações contínuas de todas as espécies bioquímicas relevantes (ex.: <a href="t">S</a>, <a href="t">P</a>).</li>
+<li><strong>Modelos determinísticos</strong> (ex.: EDOs): o estado é um vetor de concentrações contínuas de todas as espécies bioquímicas relevantes (ex.: [S](t), [P](t)).</li>
 <li><strong>Modelos estocásticos</strong> (ex.: Gillespie): o estado é a contagem discreta de moléculas de cada espécie (ex.: nX, nY), ou uma distribuição de probabilidade sobre possíveis contagens.</li>
 <li><strong>Modelos booleanos de redes gênicas</strong>: o estado é um vetor binário (ex.: {0,1}ⁿ), onde cada entrada indica se um gene está ativo (1) ou inativo (0).</li>
 </ul>
@@ -1333,8 +1333,8 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Questões de fixação</h1>
-<div class="quiz" data-quiz="1" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 4">
-<div class="quiz-questao" data-tipo="vf" data-k="cTEtMTow" data-multi="false" data-n="1">
+<div class="quiz" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-titulo="Questões do Módulo 4">
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtMTow" data-n="1">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1360,16 +1360,16 @@ Falso
 <div class="quiz-enunciado">
 <p>Classifique cada quantidade de um modelo de cinética enzimática:</p>
 <ul>
-<li>A constante de Avogadro: <span class="quiz-menu" data-k="cTEtMjowOjA=" data-j="0" data-opcoes="constante|parâmetro|variável"></span></li>
-<li>O V<sub>max</sub> de uma enzima purificada sob condições definidas: <span class="quiz-menu" data-k="cTEtMjoxOjE=" data-j="1" data-opcoes="constante|parâmetro|variável"></span></li>
-<li>A concentração de glicose na célula ao longo do tempo: <span class="quiz-menu" data-k="cTEtMjoyOjI=" data-j="2" data-opcoes="constante|parâmetro|variável"></span></li>
+<li>A constante de Avogadro: <span class="quiz-menu" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjowOjA=" data-j="0"></span></li>
+<li>O V<sub>max</sub> de uma enzima purificada sob condições definidas: <span class="quiz-menu" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjoxOjE=" data-j="1"></span></li>
+<li>A concentração de glicose na célula ao longo do tempo: <span class="quiz-menu" data-opcoes="constante|parâmetro|variável" data-k="cTEtMjoyOjI=" data-j="2"></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
 <p>Constantes são universais; parâmetros são fixos dentro de um modelo/contexto, mas mudam entre situações; variáveis mudam ao longo do tempo dentro do modelo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtMzow" data-multi="false" data-n="3">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtMzow" data-n="3">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1394,7 +1394,7 @@ estrutural, sem nenhuma dinâmica.
 <p>Redes booleanas são modelos <strong>discretos</strong>: tempo e estados assumem valores em conjuntos enumeráveis.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtNDox" data-multi="false" data-n="4">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNDox" data-n="4">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1429,7 +1429,7 @@ as concentrações oscilam com período regular.
 <strong>Questão 5</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Uma rede Erdös-Rényi não-direcionada, sem laços e sem arestas múltiplas, com <strong>10 vértices</strong> pode ter no máximo <span class="quiz-lacuna" data-k="cTEtNTowOjQ1" data-tamanho="5" data-j="0"></span> arestas.</p>
+<p>Uma rede Erdös-Rényi não-direcionada, sem laços e sem arestas múltiplas, com <strong>10 vértices</strong> pode ter no máximo <span class="quiz-lacuna" data-j="0" data-k="cTEtNTowOjQ1" data-tamanho="5"></span> arestas.</p>
 </div>
 <div class="quiz-dicas">
 <div class="quiz-dica-texto">
@@ -1440,7 +1440,7 @@ as concentrações oscilam com período regular.
 <p>10 × 9 / 2 = 45.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-k="cTEtNjow" data-multi="false" data-n="6">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNjow" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
