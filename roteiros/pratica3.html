@@ -524,6 +524,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -670,7 +682,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -786,13 +798,27 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="arquivos-de-entrada" class="level2" data-number="6">
 <h2 data-number="6" class="anchored" data-anchor-id="arquivos-de-entrada"><span class="header-section-number">6</span> Arquivos de entrada</h2>
 <p>Listo abaixo os arquivos necessários para a prática. Chamo atenção para a importância de manter os nomes dos arquivos consistentes com os comandos fornecidos. O nomes abaixo não necessariamente correspondem aos arquivos que você possui, <u>então ajuste conforme necessário</u>.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivos na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual, os arquivos estão em <code>~/pratica03/</code>:</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR022820_1.fastq.xz">SRR022820_1.fastq.xz</a>: arquivo FASTQ com reads 1 do par (forward);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR022820_2.fastq.xz">SRR022820_2.fastq.xz</a>: arquivo FASTQ com reads 2 do par (reverse);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR2584857_1.fastq.xz">SRR2584857_1.fastq.xz</a>: arquivo FASTQ com reads 1 do par (forward);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR2584857_2.fastq.xz">SRR2584857_2.fastq.xz</a>: arquivo FASTQ com reads 2 do par (reverse);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/adapters.fa">adapters.fa</a>: arquivo FASTA contendo sequências de adaptadores a serem removidos.</li>
+<li><code>ecoli_R1.fastq.gz</code> e <code>ecoli_R2.fastq.gz</code>: reads <em>paired-end</em> (2 × 101 pb, Illumina HiSeq) de <em>Escherichia coli</em> B REL606, linhagem do experimento de evolução de longo prazo de Richard Lenski (SRA <a href="https://www.ncbi.nlm.nih.gov/sra/SRR2584857">SRR2584857</a>). São 600 mil pares, cerca de 26x de cobertura do genoma de 4,6 Mb;</li>
+<li><code>adapters.fa</code>: sequências de adaptadores Illumina a serem removidos.</li>
+<li><code>resultados_prontos/</code>: as montagens do SPAdes (<code>spades_contigs.fasta</code>, <code>spades_scaffolds.fasta</code>) e do MEGAHIT (<code>megahit_contigs.fasta</code>) e o relatório do QUAST, para conferir os seus resultados ou continuar se algum programa der erro.</li>
 </ul>
+<p><strong>Guarde a sua montagem do SPAdes</strong> (<code>~/pratica03/montagem_spades/contigs.fasta</code>): ela será usada na Prática 4 (predição de genes) e na Prática 5 (anotação). Se você faltar a esta aula, as práticas seguintes usam a montagem pronta.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica03</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
 <hr>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -806,7 +832,7 @@ Importante
 <div class="callout-body-container callout-body">
 <p>Antes de começar a rodar os comandos no terminal, certifique-se de que todos os arquivos de entrada estão no diretório de trabalho atual. Use o comando <code>ls</code> para listar os arquivos e confirmar.</p>
 <p>No terminal ative o ambiente Conda com as ferramentas necessárias:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate biosistemas</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate biosistemas</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 </section>
@@ -815,7 +841,8 @@ Importante
 <section id="execução" class="level3" data-number="7.1">
 <h3 data-number="7.1" class="anchored" data-anchor-id="execução"><span class="header-section-number">7.1</span> Execução</h3>
 <p>Manual: <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/">FastQC Documentation</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> reads_R1.fastq.gz reads_R2.fastq.gz <span class="at">-o</span> fastqc_results/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> fastqc_results</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 ecoli_R1.fastq.gz ecoli_R2.fastq.gz <span class="at">-o</span> fastqc_results/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="interpretação-dos-relatórios" class="level3" data-number="7.2">
 <h3 data-number="7.2" class="anchored" data-anchor-id="interpretação-dos-relatórios"><span class="header-section-number">7.2</span> Interpretação dos Relatórios</h3>
@@ -836,19 +863,19 @@ Importante
 <h3 data-number="8.1" class="anchored" data-anchor-id="comando"><span class="header-section-number">8.1</span> Comando</h3>
 <p>Trimmomatic é uma ferramenta flexível para remover adaptadores e bases de baixa qualidade. O comando abaixo realiza a trimagem em dados paired-end, gerando arquivos de reads limpos e descartando reads curtas.</p>
 <p><strong>Manual</strong>: <a href="http://www.usadellab.org/cms/?page=trimmomatic">Trimmomatic Manual</a></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">trimmomatic</span> PE <span class="dt">\</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-threads</span> 4 <span class="dt">\</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>    reads_R1.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    reads_R2.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    forward_paired.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    forward_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    reverse_paired.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    reverse_unpaired.fastq.gz <span class="dt">\</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    ILLUMINACLIP:adapters.fa:2:30:10 <span class="dt">\</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    LEADING:3 <span class="dt">\</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    TRAILING:3 <span class="dt">\</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    SLIDINGWINDOW:4:15 <span class="dt">\</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    MINLEN:36</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">trimmomatic</span> PE <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-threads</span> 4 <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    ecoli_R1.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    ecoli_R2.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    forward_paired.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    forward_unpaired.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    reverse_paired.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    reverse_unpaired.fastq.gz <span class="dt">\</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    ILLUMINACLIP:adapters.fa:2:30:10 <span class="dt">\</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    LEADING:3 <span class="dt">\</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    TRAILING:3 <span class="dt">\</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    SLIDINGWINDOW:4:15 <span class="dt">\</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    MINLEN:36</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="explicação-dos-parâmetros" class="level3" data-number="8.2">
 <h3 data-number="8.2" class="anchored" data-anchor-id="explicação-dos-parâmetros"><span class="header-section-number">8.2</span> Explicação dos Parâmetros</h3>
@@ -899,20 +926,20 @@ Importante
 <p>Manual: <a href="https://github.com/ablab/spades">SPAdes GitHub</a></p>
 <section id="execução-1" class="level3" data-number="9.1">
 <h3 data-number="9.1" class="anchored" data-anchor-id="execução-1"><span class="header-section-number">9.1</span> Execução</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="dt">\</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-1</span> forward_paired.fastq.gz <span class="dt">\</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-2</span> reverse_paired.fastq.gz <span class="dt">\</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> montagem_spades <span class="dt">\</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--careful</span> <span class="dt">\</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 8 <span class="dt">\</span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 64</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="dt">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-1</span> forward_paired.fastq.gz <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-2</span> reverse_paired.fastq.gz <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> montagem_spades <span class="dt">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">--isolate</span> <span class="dt">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 4 <span class="dt">\</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 4</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="parâmetros-importantes" class="level3" data-number="9.2">
 <h3 data-number="9.2" class="anchored" data-anchor-id="parâmetros-importantes"><span class="header-section-number">9.2</span> Parâmetros Importantes</h3>
 <ul>
-<li><code>--careful</code>: Reduz erros em montagens de bactérias (modo mais rigoroso);</li>
-<li><code>-t 8</code>: Número de threads (ajuste conforme seu hardware);</li>
-<li><code>-m 64</code>: Limite de memória em GB.</li>
+<li><code>--isolate</code>: Modo recomendado no SPAdes 4 para genomas de isolados bacterianos com boa cobertura. (O antigo <code>--careful</code> reduz erros, mas é bem mais lento.)</li>
+<li><code>-t 4</code>: Número de threads (a máquina virtual tem 4 processadores);</li>
+<li><code>-m 4</code>: Limite de memória em GB. Nos testes na máquina virtual, o SPAdes usou no máximo ~1,4 GB e levou ~1,5 min com estes dados.</li>
 </ul>
 </section>
 <section id="saída-principal" class="level3" data-number="9.3">
@@ -926,21 +953,26 @@ Importante
 <p>Manual: <a href="https://masurca.readthedocs.io/en/latest/">Masurca Documentation</a></p>
 <section id="execução-2" class="level3" data-number="10.1">
 <h3 data-number="10.1" class="anchored" data-anchor-id="execução-2"><span class="header-section-number">10.1</span> Execução</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">masurca</span> <span class="dt">\</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> <span class="st">"forward_paired.fastq.gz,reverse_paired.fastq.gz"</span> <span class="dt">\</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> montagem_masurca <span class="dt">\</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 8</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>O MaSuRCA trabalha no diretório atual, então crie uma pasta para ele e execute o comando de dentro dela:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> montagem_masurca</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> montagem_masurca</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">masurca</span> <span class="dt">\</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-i</span> ../forward_paired.fastq.gz,../reverse_paired.fastq.gz <span class="dt">\</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 4</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Importante:</strong> Não use espaços após a vírgula na lista de arquivos!</p>
 </section>
 <section id="processo" class="level3" data-number="10.2">
 <h3 data-number="10.2" class="anchored" data-anchor-id="processo"><span class="header-section-number">10.2</span> Processo</h3>
-<p>O Masurca gera um script chamado <code>assemble.sh</code>. Execute-o para iniciar a montagem:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> montagem_masurca</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="ex">./assemble.sh</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p><strong>Importante:</strong> Não use espaços após a vírgula na lista de arquivos!</p>
+<p>Com a opção <code>-i</code>, o MaSuRCA cria automaticamente o arquivo de configuração (<code>config.txt</code>) e o script <code>assemble.sh</code>, e já executa a montagem. Nos testes na máquina virtual, levou ~6 minutos e usou no máximo ~1,7 GB de RAM.</p>
 </section>
 <section id="saída-principal-1" class="level3" data-number="10.3">
 <h3 data-number="10.3" class="anchored" data-anchor-id="saída-principal-1"><span class="header-section-number">10.3</span> Saída Principal</h3>
-<p>O arquivo de contigs está em: <code>montagem_masurca/CA/primary.genome.scf.fasta</code></p>
+<p>Ao final, o MaSuRCA tenta fechar <em>gaps</em> (etapa <em>Gap closing</em>). Com a memória da máquina virtual, essa última etapa pode falhar com a mensagem <code>Gap close failed, you can still use pre-gap close files under CA/9-terminator/</code>. Isso não é um problema: a montagem está pronta e os scaffolds estão em:</p>
+<ul>
+<li><code>montagem_masurca/CA/primary.genome.scf.fasta</code> (se o <em>gap closing</em> funcionar), ou</li>
+<li><code>montagem_masurca/CA/9-terminator/genome.scf.fasta</code> (montagem antes do <em>gap closing</em>).</li>
+</ul>
 <hr>
 </section>
 </section>
@@ -953,14 +985,14 @@ Importante
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-1</span> forward_paired.fastq.gz <span class="dt">\</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-2</span> reverse_paired.fastq.gz <span class="dt">\</span></span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> montagem_megahit <span class="dt">\</span></span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 8 <span class="dt">\</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 0.9</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 4 <span class="dt">\</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 0.5</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="parâmetros" class="level3" data-number="11.2">
 <h3 data-number="11.2" class="anchored" data-anchor-id="parâmetros"><span class="header-section-number">11.2</span> Parâmetros</h3>
 <ul>
-<li><code>-m 0.9</code>: Usa 90% da memória total disponível (ajuste conforme necessário);</li>
-<li><code>-t 8</code>: Número de threads.</li>
+<li><code>-m 0.5</code>: Usa até 50% da memória total disponível (na máquina virtual, ~3 GB). Nos testes, o MEGAHIT usou ~300 MB e levou ~1,5 min;</li>
+<li><code>-t 4</code>: Número de threads.</li>
 </ul>
 </section>
 <section id="saída-principal-2" class="level3" data-number="11.3">
@@ -978,7 +1010,7 @@ Importante
 <span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Tamanho total da montagem</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^&gt;"</span> montagem_spades/contigs.fasta <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-v</span> <span class="st">"^&gt;"</span> montagem_spades/contigs.fasta <span class="kw">|</span> <span class="fu">tr</span> <span class="at">-d</span> <span class="st">'\n'</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-c</span></span>
 <span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb9-10"><a href="#cb9-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Maior contig</span></span>
@@ -1023,10 +1055,10 @@ Importante
 <h3 data-number="13.1" class="anchored" data-anchor-id="execução-4"><span class="header-section-number">13.1</span> Execução</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="dt">\</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>    <span class="at">-o</span> quast_results <span class="dt">\</span></span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 8 <span class="dt">\</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>    <span class="at">-t</span> 4 <span class="dt">\</span></span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">-m</span> 500 <span class="dt">\</span></span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>    montagem_spades/contigs.fasta <span class="dt">\</span></span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    montagem_masurca/CA/primary.genome.scf.fasta <span class="dt">\</span></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    montagem_masurca/CA/9-terminator/genome.scf.fasta <span class="dt">\</span></span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>    montagem_megahit/final.contigs.fa <span class="dt">\</span></span>
 <span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">-l</span> <span class="st">"SPAdes,Masurca,MEGAHIT"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
@@ -1088,6 +1120,69 @@ Importante
 <li>Há diferenças significativas no conteúdo GC estimado?</li>
 <li>Qual montagem você consideraria a melhor e por quê?</li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultados esperados (abra depois de fazer)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Valores obtidos na máquina virtual (QUAST, contigs ≥ 500 pb):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Métrica</th>
+<th>SPAdes</th>
+<th>MEGAHIT</th>
+<th>MaSuRCA</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Nº de contigs</td>
+<td>105</td>
+<td>111</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>Maior contig</td>
+<td>187 kb</td>
+<td>327 kb</td>
+<td>—</td>
+</tr>
+<tr class="odd">
+<td>Tamanho total</td>
+<td>4,53 Mb</td>
+<td>4,54 Mb</td>
+<td>—</td>
+</tr>
+<tr class="even">
+<td>N50</td>
+<td>98.494</td>
+<td>87.435</td>
+<td>90.093</td>
+</tr>
+<tr class="odd">
+<td>GC (%)</td>
+<td>50,7</td>
+<td>50,7</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A limpeza mantém 95,4% dos pares de reads.</li>
+<li>As três montagens recuperam o genoma inteiro (~4,6 Mb) em ~100 pedaços. A montagem não fecha em um único cromossomo porque as reads curtas (101 pb) não atravessam as sequências repetidas, como os operons de rRNA e os elementos de inserção, que têm de 1 a 5 kb.</li>
+<li>O MEGAHIT produziu o maior contig e o SPAdes, o maior N50: “a melhor montagem” depende da métrica escolhida.</li>
+</ul>
+</div>
+</div>
+</div>
 <hr>
 </section>
 </section>

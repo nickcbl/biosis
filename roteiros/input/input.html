@@ -27,41 +27,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -521,6 +486,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -615,7 +592,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Publicação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">14 de dezembro de 2026</p>
+      <p class="date">15 de dezembro de 2026</p>
     </div>
   </div>
   
@@ -632,295 +609,140 @@ document.addEventListener('DOMContentLoaded', function () {
 <ol type="1">
 <li>Baixar e instalar o VirtualBox</li>
 <li>Baixar a imagem da máquina virtual abaixo</li>
-<li>Abrir o VirtualBox e IMPORTAR a máquina virtual</li>
+<li>Abrir o VirtualBox e IMPORTAR a máquina virtual (recomendado: 6 GB de RAM e 4 processadores)</li>
 </ol>
 <p><a href="https://ufcbr-my.sharepoint.com/:u:/g/personal/nicholas_ufc_br/IQAYNND7NpWbQrQJ10OcE1-hAcjHIzgyCaSuBEngeG5L-o8?e=0G0ypP">BioSisUbuntu.ova</a></p>
-<!-- # 📦 Arquivos de Entrada para Download -->
-<!-- ## 📂 AULA 1 – UNIX BÁSICO -->
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Importante</span>Na máquina virtual, você não precisa baixar nada
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Todos os arquivos de entrada, inclusive os bancos de dados (BUSCO, BLAST, Pfam, Swiss-Prot e STRING), já estão na pasta pessoal do usuário <code>biosis</code>, em uma pasta por prática: <code>~/pratica01</code>, <code>~/pratica02</code>, …, <code>~/pratica12</code>. As práticas funcionam <strong>sem internet</strong>, exceto as etapas que usam sites (STRING e UniProt na web).</p>
+<p>Ao abrir o terminal, o ambiente conda <code>biosistemas</code> já é ativado automaticamente.</p>
+</div>
+</div>
+<p>Abaixo está o conteúdo de cada pasta da máquina virtual.</p>
+<hr>
 </section>
-<section id="aula-1-unix-básico" class="level2">
-<h2 class="anchored" data-anchor-id="aula-1-unix-básico">AULA 1 – Unix Básico</h2>
+<section id="prática-1-unix-básico" class="level2">
+<h2 class="anchored" data-anchor-id="prática-1-unix-básico">Prática 1 – Unix Básico</h2>
+<p>Pasta na VM: <code>~/pratica01</code></p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/sequencias.fasta">sequencias.fasta</a>: Arquivo FASTA com 5 sequências de exemplo (<em>E. coli, B. subtilis, P. aeruginosa</em>).</li>
+<li><code>sequencias.fasta</code>: 5 sequências reais (promotor + início do gene) de <em>E. coli</em> (<em>lacZ</em>, <em>recA</em>), <em>B. subtilis</em> (<em>spo0A</em>, <em>comK</em>) e <em>P. aeruginosa</em> (<em>lasR</em>).</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📝 Visualizar conteúdo</b></summary>
-
-```fasta
->seq1|Escherichia coli|gene:lacZ
-ATGCGTACGTAGCTAGCTAGCATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCG
-ATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCG
->seq2|Escherichia coli|gene:recA
-ATGGATCCAGATTCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGA
->seq3|Bacillus subtilis|gene:spo0A
-ATGAGTGATCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
-TCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
-TCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
->seq4|Pseudomonas aeruginosa|gene:lasR
-ATGAATTCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGAT
-CGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGATCGATCG
->seq5|Bacillus subtilis|gene:comK
-ATGGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTAC
-GTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTA
-CGTACGTACGTACGTACGTACGTACGTACGTACGTACGT
-```
-</details>
- -->
-<hr>
-<!-- ## 📂 AULA 3 – MONTAGEM DE GENOMAS -->
 </section>
-<section id="aula-3-montagem-de-genomas" class="level2">
-<h2 class="anchored" data-anchor-id="aula-3-montagem-de-genomas">AULA 3 – Montagem de Genomas</h2>
+<section id="prática-2-lógica-de-programação" class="level2">
+<h2 class="anchored" data-anchor-id="prática-2-lógica-de-programação">Prática 2 – Lógica de Programação</h2>
+<p>Não usa arquivos de entrada.</p>
+</section>
+<section id="prática-3-montagem-de-genomas" class="level2">
+<h2 class="anchored" data-anchor-id="prática-3-montagem-de-genomas">Prática 3 – Montagem de Genomas</h2>
+<p>Pasta na VM: <code>~/pratica03</code> (arquivos <code>ecoli_R1.fastq.gz</code>, <code>ecoli_R2.fastq.gz</code> e <code>adapters.fa</code>)</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/adapters.fa">adapters.fa</a>: arquivo FASTA com sequências de adaptadores para remoção de contaminação em dados de sequenciamento.</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR022820_1.fastq.xz">SRR022820_1.fastq.xz</a>: arquivo FASTQ com reads 1 do par (forward);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR022820_2.fastq.xz">SRR022820_2.fastq.xz</a>: arquivo FASTQ com reads 2 do par (reverse);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR2584857_1.fastq.xz">SRR2584857_1.fastq.xz</a>: arquivo FASTQ com reads 1 do par (forward);</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR2584857_2.fastq.xz">SRR2584857_2.fastq.xz</a>: arquivo FASTQ com reads 2 do par (reverse);</li>
+<li><code>ecoli_R1.fastq.gz</code> e <code>ecoli_R2.fastq.gz</code> (SRR2584857): <em>E. coli</em> B REL606 (experimento de evolução de longo prazo de Lenski), Illumina HiSeq 2 × 101 pb, 600 mil pares (cobertura de ~26x).</li>
+<li><code>adapters.fa</code>: adaptadores Illumina para o Trimmomatic.</li>
+<li><code>resultados_prontos/</code>: montagens do SPAdes e do MEGAHIT e relatório do QUAST.</li>
 </ul>
-<hr>
-<!-- ## 📂 AULA 5 – ANOTAÇÃO FUNCIONAL -->
 </section>
-<section id="aula-5-anotação-funcional" class="level2">
-<h2 class="anchored" data-anchor-id="aula-5-anotação-funcional">AULA 5 – Anotação Funcional</h2>
+<section id="prática-4-predição-de-genes" class="level2">
+<h2 class="anchored" data-anchor-id="prática-4-predição-de-genes">Prática 4 – Predição de Genes</h2>
+<p>Pasta na VM: <code>~/pratica04</code> (inclui <code>busco_downloads/</code> com as linhagens <code>bacteria_odb10</code> e <code>fungi_odb10</code>)</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/virulence_genes.txt">virulence_genes.txt</a>: Banco de dados de genes de virulência (VFDB) para anotação funcional.</li>
+<li><code>montagem_pratica03.fasta</code>: a montagem do SPAdes da Prática 3 (contigs ≥ 500 pb), para quem não tiver a própria.</li>
+<li><code>ecoli.contigs.fasta</code>: genoma de <em>E. coli</em> K-12 MG1655 (4,6 Mb).</li>
+<li><code>saccharomyces.contigs.fasta</code>: genoma completo de <em>S. cerevisiae</em> S288C (16 cromossomos + mitocôndria, 12 Mb).</li>
+<li><code>saccharomyces.reduzido.fasta</code>: apenas os cromossomos I, III, VI e IX (1,26 Mb), para rodar o Augustus e o BUSCO em tempo de aula.</li>
+<li><code>resultados_prontos/</code>: saídas do BUSCO, do Prodigal e do Augustus.</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📝 Visualizar conteúdo</b></summary>
-
-```tsv
-gene    uniprot_id  function    category    organism
-lacI    P03023  Lactose operon repressor    Regulation  Escherichia coli
-recA    P0A7G6  DNA repair protein RecA Metabolism  Escherichia coli
-lasR    Q9I4B3  Transcriptional regulator LasR  Regulation  Pseudomonas aeruginosa
-spo0A   P06534  Stage 0 sporulation protein A   Regulation  Bacillus subtilis
-comK    P40728  Competence transcription factor Regulation  Bacillus subtilis
-toxA    P11439  Exotoxin A  Toxin   Pseudomonas aeruginosa
-algD    P19457  GDP-mannose 6-dehydrogenase Metabolism  Pseudomonas aeruginosa
-pilA    P04782  Type IV pilin   Adhesion    Pseudomonas aeruginosa
-ompA    P0A910  Outer membrane protein A    Adhesion    Escherichia coli
-hlyA    P08756  Hemolysin A Toxin   Escherichia coli
-```
-</details>
--->
-<hr>
-<!-- ## 📂 AULA 6 – RNA-SEQ -->
 </section>
-<section id="aula-6-rna-seq" class="level2">
-<h2 class="anchored" data-anchor-id="aula-6-rna-seq">AULA 6 – RNA-SEQ</h2>
+<section id="prática-5-anotação-funcional" class="level2">
+<h2 class="anchored" data-anchor-id="prática-5-anotação-funcional">Prática 5 – Anotação Funcional</h2>
+<p>Pasta na VM: <code>~/pratica05</code> (inclui <code>db/</code> com o banco BLAST <code>pdbaa</code> e o banco Pfam <code>Pfam-A.ecoli.hmm</code>)</p>
 <ul>
-<li><p><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR390728_1.fastq.xz">SRR390728_1.fastq.xz</a>: Arquivos FASTQ para o pipeline de RNA-seq (<em>paired-end</em>). (<em>Forward reads</em>).</p></li>
-<li><p><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/SRR390728_2.fastq.xz">SRR390728_2.fastq.xz</a>: Arquivos FASTQ para o pipeline de RNA-seq (<em>paired-end</em>). (<em>Reverse reads</em>).</p></li>
+<li><code>ecoli_proteinas_consulta.faa</code>: 12 proteínas de <em>E. coli</em> para consulta (RecA, LacI, OmpA, FimH, TolC, RpoS, CsgA, FliC, GadA, HlyE, OmpC, Crp).</li>
+<li><code>ecoli.protein.faa</code>: proteoma completo de <em>E. coli</em> K-12 (4.318 proteínas), para criar um banco BLAST próprio.</li>
+<li><code>proteinas_pratica04.faa</code>: proteínas preditas pelo Prodigal na montagem da Prática 3, para quem não tiver o próprio arquivo da Prática 4.</li>
+<li><code>resultados_prontos/</code>: saídas do BLAST e do <code>hmmscan</code> do proteoma predito.</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📊 Informações dos dados</b></summary>
-
-| Propriedade | Valor |
-|-------------|-------|
-| **Accession** | SRR390728 |
-| **Organismo** | Escherichia coli str. K-12 substr. MG1655 |
-| **Tipo** | RNA-seq |
-| **Layout** | Paired-end |
-| **Plataforma** | Illumina HiSeq 2000 |
-| **Tamanho aprox.** | ~200 MB (cada) |
-| **Referência** | [NCBI SRA](https://www.ncbi.nlm.nih.gov/sra/?term=SRR390728) |
-
-</details>
--->
-<hr>
-<!-- ## 📂 AULA 7 – QUANTIFICAÇÃO DE RNA-SEQ -->
 </section>
-<section id="aula-7-quantificação-de-rna-seq" class="level2">
-<h2 class="anchored" data-anchor-id="aula-7-quantificação-de-rna-seq">AULA 7 – Quantificação de RNA-Seq</h2>
+<section id="prática-6-rna-seq-controle-de-qualidade-e-mapeamento" class="level2">
+<h2 class="anchored" data-anchor-id="prática-6-rna-seq-controle-de-qualidade-e-mapeamento">Prática 6 – RNA-seq: Controle de Qualidade e Mapeamento</h2>
+<p>Pasta na VM: <code>~/pratica06</code></p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/Homo_sapiens.GRCh38.104.gtf.xz">Homo_sapiens.GRCh38.104.gtf.xz</a>: Arquivo de anotação do genoma humano (Ensembl release 104).</li>
+<li><code>dados/</code>: RNA-seq de <em>E. coli</em> K-12 MG1655 (<a href="https://www.ebi.ac.uk/ena/browser/view/PRJNA1067568">PRJNA1067568</a>). São 3 condições (Control, 10-HDA 2 mM e 10-HDA 13 mM) com 3 réplicas cada, Illumina NovaSeq 2 × 150 pb, biblioteca <em>reverse stranded</em>, 200 mil pares por amostra. A tabela <code>amostras.tsv</code> liga cada amostra ao seu acesso no SRA.</li>
+<li><code>ecoli_MG1655_genoma.fasta</code>: genoma de referência (NC_000913.3).</li>
+<li><code>ecoli_MG1655.gtf</code>: anotação NCBI RefSeq, com linhas <code>exon</code> para todos os genes.</li>
+<li><code>adapters.fa</code>: adaptadores Illumina para o Trimmomatic.</li>
+<li><code>resultados_prontos/aln/</code>: os 9 BAMs finais.</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📊 Informações do arquivo</b></summary>
-
-| Propriedade | Valor |
-|-------------|-------|
-| **Genoma** | Homo sapiens GRCh38 |
-| **Versão** | 104 |
-| **Fonte** | Ensembl |
-| **Tamanho** | ~150 MB (compactado) / ~1200 MB (descompactado) |
-| **Formato** | GTF (Gene Transfer Format) |
-
-</details>
- -->
-<p><strong>Comando para descompactar:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">unxz</span> Homo_sapiens.GRCh38.104.gtf.xz</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-<!-- ## 📂 AULA 8 – REDES DE COEXPRESSÃO (WGCNA) -->
 </section>
-<section id="aula-8-redes-de-coexpressão-wgcna" class="level2">
-<h2 class="anchored" data-anchor-id="aula-8-redes-de-coexpressão-wgcna">AULA 8 – Redes de Coexpressão (WGCNA)</h2>
+<section id="prática-7-quantificação-e-normalização-de-rna-seq" class="level2">
+<h2 class="anchored" data-anchor-id="prática-7-quantificação-e-normalização-de-rna-seq">Prática 7 – Quantificação e Normalização de RNA-seq</h2>
+<p>Pasta na VM: <code>~/pratica07</code> (inclui <code>bams/</code> com os 9 BAMs já gerados pelo pipeline da Prática 6)</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/expressao_normalizada.txt">expressao_normalizada.txt</a>: Matriz de expressão gênica normalizada (genes × amostras) para análise de coexpressão.</li>
+<li><code>bams/</code>, <code>ecoli_MG1655.gtf</code> e <code>amostras.tsv</code>.</li>
+<li><code>rede_regulatoria_ecoli.csv</code>: rede regulatória de <em>E. coli</em> (regulador → gene alvo, 8.325 interações), compilada do RegulonDB pelo projeto PRECISE.</li>
+<li><code>resultados_prontos/counts.txt</code>: a matriz de contagens do featureCounts.</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📝 Visualizar conteúdo (primeiras linhas)</b></summary>
-
-```tsv
-Gene    Control_1   Control_2   Control_3   Virulent_1  Virulent_2  Virulent_3  Time0_1 Time0_2 Time0_3
-BRCA1   245.6   234.1   256.3   12.4    15.6    11.2    567.8   589.2   545.3
-TP53    89.3    92.1    85.7    456.2   478.3   445.6   123.4   134.5   118.9
-EGFR    567.8   589.2   545.3   234.5   245.6   223.4   45.6    43.2    48.9
-MYC 432.1   445.6   421.3   789.2   801.5   776.4   234.5   245.6   223.4
-KRAS    45.2    43.1    47.8    123.4   134.5   118.9   567.8   589.2   545.3
-PTEN    123.4   134.5   118.9   567.8   589.2   545.3   234.5   245.6   223.4
-CDKN1A  67.8    65.4    69.2    345.6   356.7   334.5   78.9    76.5    80.1
-CCND1   234.5   245.6   223.4   67.8    65.4    69.2    456.7   467.8   445.6
-E2F1    345.6   356.7   334.5   78.9    76.5    80.1    123.4   134.5   118.9
-RB1 78.9    76.5    80.1    234.5   245.6   223.4   345.6   356.7   334.5
-AKT1    456.7   467.8   445.6   123.4   134.5   118.9   67.8    65.4    69.2
-PIK3CA  123.4   134.5   118.9   456.7   467.8   445.6   234.5   245.6   223.4
-MAPK1   567.8   589.2   545.3   345.6   356.7   334.5   78.9    76.5    80.1
-MAPK3   234.5   245.6   223.4   567.8   589.2   545.3   123.4   134.5   118.9
-JUN 345.6   356.7   334.5   234.5   245.6   223.4   456.7   467.8   445.6
-FOS 78.9    76.5    80.1    345.6   356.7   334.5   67.8    65.4    69.2
-SRC 456.7   467.8   445.6   78.9    76.5    80.1    234.5   245.6   223.4
-STAT3   123.4   134.5   118.9   567.8   589.2   545.3   345.6   356.7   334.5
-NFKB1   567.8   589.2   545.3   123.4   134.5   118.9   78.9    76.5    80.1
-TNF 234.5   245.6   223.4   456.7   467.8   445.6   234.5   245.6   223.4
-```
-</details>
--->
-<hr>
-<!-- ## 📂 AULA 11 – CELLDESIGNER E COPASI -->
 </section>
-<section id="aula-11-celldesigner-e-copasi" class="level2">
-<h2 class="anchored" data-anchor-id="aula-11-celldesigner-e-copasi">AULA 11 – CellDesigner E COPASI</h2>
-<section id="parametros_repressilator-txt" class="level3">
-<h3 class="anchored" data-anchor-id="parametros_repressilator-txt">parametros_repressilator.txt</h3>
+<section id="práticas-8-e-9-redes-de-coexpressão-wgcna" class="level2">
+<h2 class="anchored" data-anchor-id="práticas-8-e-9-redes-de-coexpressão-wgcna">Práticas 8 e 9 – Redes de Coexpressão (WGCNA)</h2>
+<p>Pastas na VM: <code>~/pratica08</code> e <code>~/pratica09</code></p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/parametros_repressilator.txt">parametros_repressilator.txt ⬇️</a>: Parâmetros cinéticos do repressilador para simulação no COPASI.</li>
+<li><code>expressao_normalizada.txt</code>: matriz <strong>simulada</strong> de expressão normalizada (log2) com 2.960 genes humanos × 24 amostras (Control, Virulent e Time0, com 8 réplicas cada). A matriz tem módulos de coexpressão baseados em vias reais (MSigDB Hallmark): resposta a interferon, ciclo celular, fosforilação oxidativa, inflamação, hipóxia, UPR e colesterol.</li>
+<li><code>fenotipos_amostras.txt</code>: grupo de cada amostra (e variáveis 0/1), para correlacionar módulos com fenótipos.</li>
+<li><code>gabarito_modulos.tsv</code>: o módulo verdadeiro de cada gene na simulação, para avaliar o WGCNA no fim da prática.</li>
 </ul>
-<!-- 
-<details>
-<summary><b>📝 Visualizar conteúdo</b></summary>
-
-```txt
-# ============================================================
-# PARÂMETROS DO REPRESSILADOR
-# Fonte: Elowitz & Leibler (2000) - Nature 403:335-338
-# ============================================================
-
-# TAXAS DE PRODUÇÃO (proteínas por segundo)
-alpha_lacI = 50.0
-alpha_tetR = 50.0
-alpha_cI    = 50.0
-
-# CONSTANTES DE DISSOCIAÇÃO (concentração)
-K_lacI = 100.0
-K_tetR = 100.0
-K_cI    = 100.0
-
-# COEFICIENTES DE HILL (cooperatividade)
-n_lacI = 2.0
-n_tetR = 2.0
-n_cI    = 2.0
-
-# TAXAS DE DEGRADAÇÃO (por segundo)
-delta_lacI = 0.05
-delta_tetR = 0.05
-delta_cI    = 0.05
-
-# TAXAS DE DEGRADAÇÃO DO mRNA (por segundo)
-delta_mRNA_lacI = 0.10
-delta_mRNA_tetR = 0.10
-delta_mRNA_cI    = 0.10
-
-# TAXAS DE TRADUÇÃO (por segundo)
-beta_lacI = 0.10
-beta_tetR = 0.10
-beta_cI    = 0.10
-
-# CONCENTRAÇÕES INICIAIS (moléculas por célula)
-LacI_initial = 10.0
-TetR_initial = 10.0
-CI_initial   = 10.0
-
-# mRNA CONCENTRAÇÕES INICIAIS (moléculas por célula)
-mRNA_lacI_initial = 1.0
-mRNA_tetR_initial = 1.0
-mRNA_cI_initial   = 1.0
-
-# TEMPO DE SIMULAÇÃO
-simulation_duration = 5000.0  # segundos
-simulation_steps    = 10000
-```
-</details>
--->
+</section>
+<section id="prática-10-genes-de-virulência-em-bactérias-pipeline-integrado" class="level2">
+<h2 class="anchored" data-anchor-id="prática-10-genes-de-virulência-em-bactérias-pipeline-integrado">Prática 10 – Genes de Virulência em Bactérias (pipeline integrado)</h2>
+<p>Pasta na VM: <code>~/pratica10</code>. Contém:</p>
+<ul>
+<li><code>data/raw_reads/</code>: as reads de genoma da Prática 3.</li>
+<li><code>data/rnaseq/</code>: as 9 amostras de RNA-seq da Prática 6.</li>
+<li><code>db/</code>: Swiss-Prot de Enterobacterales para o DIAMOND, BUSCO <code>bacteria_odb10</code> e arquivos do STRING para <em>E. coli</em>.</li>
+<li><code>scripts/</code>: os scripts do roteiro, prontos para executar.</li>
+<li><code>resultados_prontos/</code>: saídas de cada etapa do pipeline (montagem, BUSCO, Prokka, DIAMOND, contagens e integração).</li>
+<li><code>adapters.fa</code>.</li>
+<li><code>virulence_genes_ecoli.txt</code>: 55 genes de virulência/aptidão de <em>E. coli</em> (adesão, motilidade, efluxo, toxina, ferro, estresse, regulação, LPS e biofilme), com os acessos Swiss-Prot.</li>
+</ul>
+</section>
+<section id="prática-11-redes-ppi-com-string-e-cytoscape" class="level2">
+<h2 class="anchored" data-anchor-id="prática-11-redes-ppi-com-string-e-cytoscape">Prática 11 – Redes PPI com STRING e Cytoscape</h2>
+<p>Pasta na VM: <code>~/pratica11</code></p>
+<ul>
+<li><code>genes_modulo_interferon.txt</code>: 50 genes <em>hub</em> do maior módulo da matriz das Práticas 8 e 9.</li>
+<li><code>rede_modulo_interferon.tsv</code>: rede STRING desses genes (<em>Homo sapiens</em>, <em>score</em> ≥ 0,4), no formato da exportação “short tabular text output”. Use quando não houver internet.</li>
+</ul>
+</section>
+<section id="prática-12-celldesigner-e-copasi" class="level2">
+<h2 class="anchored" data-anchor-id="prática-12-celldesigner-e-copasi">Prática 12 – CellDesigner e COPASI</h2>
+<p>Pasta na VM: <code>~/pratica12</code></p>
+<ul>
+<li><code>parametros_repressilator.txt</code>: parâmetros cinéticos do repressilador.</li>
+<li><code>repressilator.xml</code>: modelo SBML do repressilador (BioModels BIOMD0000000012, Elowitz &amp; Leibler 2000).</li>
+</ul>
+</section>
+<section id="prática-13-chamada-de-variantes" class="level2">
+<h2 class="anchored" data-anchor-id="prática-13-chamada-de-variantes">Prática 13 – Chamada de Variantes</h2>
+<p>Pasta na VM: <code>~/pratica13</code></p>
+<ul>
+<li><code>ecoli_R1.fastq.gz</code>, <code>ecoli_R2.fastq.gz</code> e <code>adapters.fa</code>: as mesmas reads da Prática 3 (clone evoluído do experimento de Lenski).</li>
+<li><code>rel606.fasta</code> e <code>rel606.gff3</code>: genoma e anotação do ancestral <em>E. coli</em> B REL606 (NC_012967.1).</li>
+</ul>
+</section>
+<section id="prática-14-modelagem-metabólica-fba" class="level2">
+<h2 class="anchored" data-anchor-id="prática-14-modelagem-metabólica-fba">Prática 14 – Modelagem Metabólica (FBA)</h2>
+<p>Pasta na VM: <code>~/pratica14</code></p>
+<ul>
+<li><code>e_coli_core.json</code>: modelo metabólico do metabolismo central de <em>E. coli</em> (BiGG Models).</li>
+</ul>
 <hr>
-<!-- ## 📥 GUIA RÁPIDO DE DOWNLOAD -->
-</section>
-</section>
-<section id="guia-rápido-de-download" class="level2">
-<h2 class="anchored" data-anchor-id="guia-rápido-de-download">Guia Rápido de Download</h2>
-<section id="comando-para-baixar-todos-os-arquivos-de-uma-vez" class="level3">
-<h3 class="anchored" data-anchor-id="comando-para-baixar-todos-os-arquivos-de-uma-vez">Comando para baixar todos os arquivos de uma vez:</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">#!/bin/bash</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># download_all.sh</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Criar diretório</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> dados/<span class="dt">{fasta</span><span class="op">,</span><span class="dt">fastq</span><span class="op">,</span><span class="dt">anotacoes</span><span class="op">,</span><span class="dt">expressao}</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> aulas/aula11</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Download dos arquivos</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando sequencias.fasta..."</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/fasta/sequencias.fasta <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/sequencias.fasta</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando adapters.fa..."</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/anotacoes/adapters.fa <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/adapters.fa</span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando virulence_genes.txt..."</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/anotacoes/virulence_genes.txt <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/virulence_genes.txt</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando SRR390728_1.fastq.gz..."</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/fastq/SRR390728_1.fastq.gz <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/SRR390728_1.fastq.gz</span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando SRR390728_2.fastq.gz..."</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/fastq/SRR390728_2.fastq.gz <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/SRR390728_2.fastq.gz</span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando Homo_sapiens.GRCh38.104.gtf.xz..."</span></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/anotacoes/Homo_sapiens.GRCh38.104.gtf.xz <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/Homo_sapiens.GRCh38.104.gtf.xz</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando expressao_normalizada.txt..."</span></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> dados/expressao/expressao_normalizada.txt <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/expressao_normalizada.txt</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"Baixando parametros_repressilator.txt..."</span></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> <span class="at">-O</span> aulas/aula11/parametros_repressilator.txt <span class="pp">[</span><span class="ss">URL_BASE</span><span class="pp">]</span>/parametros_repressilator.txt</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a><span class="bu">echo</span> <span class="st">"✅ Download concluído!"</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-<!-- ## 🔧 INSTRUÇÕES DE DESCOMPACTAÇÃO -->
-</section>
-</section>
-<section id="instruções-de-descompactação" class="level2">
-<h2 class="anchored" data-anchor-id="instruções-de-descompactação">Instruções de Descompactação</h2>
-<section id="arquivos-.gz-fastq" class="level3">
-<h3 class="anchored" data-anchor-id="arquivos-.gz-fastq">Arquivos .gz (FASTQ)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Os arquivos .gz NÃO precisam ser descompactados para uso</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># As ferramentas (HISAT2, Trimmomatic) trabalham diretamente com .gz</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-<section id="arquivo-.xz-gtf" class="level3">
-<h3 class="anchored" data-anchor-id="arquivo-.xz-gtf">Arquivo .xz (GTF)</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Descompactar o arquivo GTF</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">unxz</span> Homo_sapiens.GRCh38.104.gtf.xz</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Resultado: Homo_sapiens.GRCh38.104.gtf</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<hr>
-<!-- ## 📚 REFERÊNCIAS -->
-</section>
 </section>
 <section id="referências" class="level2">
 <h2 class="anchored" data-anchor-id="referências">Referências</h2>
@@ -934,14 +756,54 @@ simulation_steps    = 10000
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>SRR390728_*.fastq.gz</code></td>
-<td><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR390728">NCBI SRA</a></td>
+<td><code>SRR2584857_*</code></td>
+<td><a href="https://www.ncbi.nlm.nih.gov/sra/?term=SRR2584857">NCBI SRA</a></td>
 <td>Público</td>
 </tr>
 <tr class="even">
-<td><code>Homo_sapiens.GRCh38.104.gtf.xz</code></td>
-<td><a href="https://ftp.ensembl.org/pub/release-104/gtf/homo_sapiens/">Ensembl</a></td>
-<td><a href="https://www.ensembl.org/info/about/legal/disclaimer.html">Ensembl License</a></td>
+<td>RNA-seq (<code>pratica06/dados</code>)</td>
+<td><a href="https://www.ebi.ac.uk/ena/browser/view/PRJNA1067568">ENA PRJNA1067568</a></td>
+<td>Público</td>
+</tr>
+<tr class="odd">
+<td><code>ecoli_MG1655*</code>, <code>ecoli.contigs.fasta</code>, <code>ecoli.protein.faa</code></td>
+<td><a href="https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000005845.2/">NCBI RefSeq GCF_000005845.2</a></td>
+<td>Público</td>
+</tr>
+<tr class="even">
+<td><code>saccharomyces*.fasta</code></td>
+<td>NCBI RefSeq (S288C)</td>
+<td>Público</td>
+</tr>
+<tr class="odd">
+<td><code>expressao_normalizada.txt</code></td>
+<td>Simulado a partir de <a href="https://www.gsea-msigdb.org/gsea/msigdb/human/collections.jsp#H">MSigDB Hallmark</a></td>
+<td>Uso educacional</td>
+</tr>
+<tr class="even">
+<td><code>rede_modulo_interferon.tsv</code></td>
+<td><a href="https://string-db.org">STRING v12</a></td>
+<td>CC BY 4.0</td>
+</tr>
+<tr class="odd">
+<td><code>repressilator.xml</code></td>
+<td><a href="https://www.ebi.ac.uk/biomodels/BIOMD0000000012">BioModels</a></td>
+<td>CC0</td>
+</tr>
+<tr class="even">
+<td><code>rel606.*</code></td>
+<td><a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_012967.1">NCBI RefSeq NC_012967.1</a></td>
+<td>Público</td>
+</tr>
+<tr class="odd">
+<td><code>e_coli_core.json</code></td>
+<td><a href="http://bigg.ucsd.edu/models/e_coli_core">BiGG Models</a></td>
+<td>Uso acadêmico</td>
+</tr>
+<tr class="even">
+<td><code>rede_regulatoria_ecoli.csv</code></td>
+<td><a href="https://github.com/SBRG/precise-db">PRECISE</a> (Sastry <em>et al.</em>, 2019), a partir do RegulonDB</td>
+<td>MIT</td>
 </tr>
 <tr class="odd">
 <td>Demais arquivos</td>
@@ -950,9 +812,6 @@ simulation_steps    = 10000
 </tr>
 </tbody>
 </table>
-<hr>
-<!-- **📌 Nota:** Substitua `[URL_BASE]` pelo endereço onde os arquivos estão hospedados. Se estiver usando este arquivo localmente, os links apontarão para a pasta `data/` relativa ao arquivo QMD. -->
-<p><strong>Nota:</strong> Substitua <code>[URL_BASE]</code> pelo endereço onde os arquivos estão hospedados. Se estiver usando este arquivo localmente, os links apontarão para a pasta <code>data/</code> relativa ao arquivo QMD.</p>
 
 
 </section>

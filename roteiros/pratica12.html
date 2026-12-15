@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
-<link href="../listas/ed1.html" rel="next">
+<link href="../roteiros/pratica13.html" rel="next">
 <link href="../roteiros/pratica11.html" rel="prev">
 <link href="../imagens/favicon-32.png" rel="icon" type="image/png">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
@@ -197,13 +197,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 <meta property="og:title" content="Aula Prática 12 – CellDesigner e COPASI – CI0932 - Biologia de Sistemas">
-<meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
 <meta property="og:image:height" content="900">
 <meta property="og:image:width" content="1600">
 <meta name="twitter:title" content="Aula Prática 12 – CellDesigner e COPASI – CI0932 - Biologia de Sistemas">
-<meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/imagens/social-preview.jpg">
 <meta name="twitter:card" content="summary_large_image">
 </head>
@@ -486,6 +484,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -562,36 +572,48 @@ document.addEventListener('DOMContentLoaded', function () {
     <h2 id="toc-title">Nesta página</h2>
    
   <ul>
-  <li><a href="#configuração-e-primeiro-modelo" id="toc-configuração-e-primeiro-modelo" class="nav-link active" data-scroll-target="#configuração-e-primeiro-modelo"><span class="header-section-number">1</span> 🧬 Configuração e primeiro modelo</a>
+  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link active" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">1</span> Arquivos de entrada</a></li>
+  <li><a href="#configuração-e-primeiro-modelo" id="toc-configuração-e-primeiro-modelo" class="nav-link" data-scroll-target="#configuração-e-primeiro-modelo"><span class="header-section-number">2</span> 🧬 Configuração e primeiro modelo</a>
   <ul class="collapse">
-  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">1.1</span> Objetivo</a></li>
-  <li><a href="#passos" id="toc-passos" class="nav-link" data-scroll-target="#passos"><span class="header-section-number">1.2</span> Passos</a></li>
+  <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">2.1</span> Objetivo</a></li>
+  <li><a href="#passos" id="toc-passos" class="nav-link" data-scroll-target="#passos"><span class="header-section-number">2.2</span> Passos</a></li>
   </ul></li>
-  <li><a href="#construção-do-repressilador" id="toc-construção-do-repressilador" class="nav-link" data-scroll-target="#construção-do-repressilador"><span class="header-section-number">2</span> 🧬 Construção do repressilador</a>
+  <li><a href="#construção-do-repressilador" id="toc-construção-do-repressilador" class="nav-link" data-scroll-target="#construção-do-repressilador"><span class="header-section-number">3</span> 🧬 Construção do repressilador</a>
   <ul class="collapse">
-  <li><a href="#objetivo-1" id="toc-objetivo-1" class="nav-link" data-scroll-target="#objetivo-1"><span class="header-section-number">2.1</span> Objetivo</a></li>
-  <li><a href="#passos-1" id="toc-passos-1" class="nav-link" data-scroll-target="#passos-1"><span class="header-section-number">2.2</span> Passos</a>
+  <li><a href="#objetivo-1" id="toc-objetivo-1" class="nav-link" data-scroll-target="#objetivo-1"><span class="header-section-number">3.1</span> Objetivo</a></li>
+  <li><a href="#passos-1" id="toc-passos-1" class="nav-link" data-scroll-target="#passos-1"><span class="header-section-number">3.2</span> Passos</a>
   <ul class="collapse">
-  <li><a href="#criar-espécies" id="toc-criar-espécies" class="nav-link" data-scroll-target="#criar-espécies"><span class="header-section-number">2.2.1</span> Criar espécies</a></li>
-  <li><a href="#criar-genes-transcriptional-regulation" id="toc-criar-genes-transcriptional-regulation" class="nav-link" data-scroll-target="#criar-genes-transcriptional-regulation"><span class="header-section-number">2.2.2</span> Criar genes (transcriptional regulation)</a></li>
-  <li><a href="#criar-interações" id="toc-criar-interações" class="nav-link" data-scroll-target="#criar-interações"><span class="header-section-number">2.2.3</span> Criar interações</a></li>
-  <li><a href="#produção" id="toc-produção" class="nav-link" data-scroll-target="#produção"><span class="header-section-number">2.2.4</span> Produção</a></li>
-  <li><a href="#exportar-sbml" id="toc-exportar-sbml" class="nav-link" data-scroll-target="#exportar-sbml"><span class="header-section-number">2.2.5</span> 5. Exportar SBML</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#prática-3-simulação-no-copasi" id="toc-prática-3-simulação-no-copasi" class="nav-link" data-scroll-target="#prática-3-simulação-no-copasi"><span class="header-section-number">3</span> ⚙️ Prática 3 — Simulação no COPASI</a>
-  <ul class="collapse">
-  <li><a href="#objetivo-2" id="toc-objetivo-2" class="nav-link" data-scroll-target="#objetivo-2"><span class="header-section-number">3.1</span> Objetivo</a></li>
-  <li><a href="#passos-2" id="toc-passos-2" class="nav-link" data-scroll-target="#passos-2"><span class="header-section-number">3.2</span> Passos</a>
-  <ul class="collapse">
-  <li><a href="#abrir-copasi" id="toc-abrir-copasi" class="nav-link" data-scroll-target="#abrir-copasi"><span class="header-section-number">3.2.1</span> 1. Abrir COPASI</a></li>
-  <li><a href="#criar-simulação" id="toc-criar-simulação" class="nav-link" data-scroll-target="#criar-simulação"><span class="header-section-number">3.2.2</span> 2. Criar simulação</a></li>
-  <li><a href="#rodar-simulação" id="toc-rodar-simulação" class="nav-link" data-scroll-target="#rodar-simulação"><span class="header-section-number">3.2.3</span> 3. Rodar simulação</a></li>
-  <li><a href="#plotar-resultados" id="toc-plotar-resultados" class="nav-link" data-scroll-target="#plotar-resultados"><span class="header-section-number">3.2.4</span> 4. Plotar resultados</a></li>
+  <li><a href="#criar-espécies" id="toc-criar-espécies" class="nav-link" data-scroll-target="#criar-espécies"><span class="header-section-number">3.2.1</span> Criar espécies</a></li>
+  <li><a href="#criar-genes-transcriptional-regulation" id="toc-criar-genes-transcriptional-regulation" class="nav-link" data-scroll-target="#criar-genes-transcriptional-regulation"><span class="header-section-number">3.2.2</span> Criar genes (transcriptional regulation)</a></li>
+  <li><a href="#criar-interações" id="toc-criar-interações" class="nav-link" data-scroll-target="#criar-interações"><span class="header-section-number">3.2.3</span> Criar interações</a></li>
+  <li><a href="#produção" id="toc-produção" class="nav-link" data-scroll-target="#produção"><span class="header-section-number">3.2.4</span> Produção</a></li>
+  <li><a href="#exportar-sbml" id="toc-exportar-sbml" class="nav-link" data-scroll-target="#exportar-sbml"><span class="header-section-number">3.2.5</span> 5. Exportar SBML</a></li>
   </ul></li>
   </ul></li>
-  <li><a href="#prática-4-ajuste-de-parâmetros" id="toc-prática-4-ajuste-de-parâmetros" class="nav-link" data-scroll-target="#prática-4-ajuste-de-parâmetros"><span class="header-section-number">4</span> 🧪 Prática 4 — Ajuste de parâmetros</a></li>
-  <li><a href="#prática-5-extensão-do-modelo" id="toc-prática-5-extensão-do-modelo" class="nav-link" data-scroll-target="#prática-5-extensão-do-modelo"><span class="header-section-number">5</span> 🧪 Prática 5 — Extensão do modelo</a></li>
+  <li><a href="#prática-3-simulação-no-copasi" id="toc-prática-3-simulação-no-copasi" class="nav-link" data-scroll-target="#prática-3-simulação-no-copasi"><span class="header-section-number">4</span> ⚙️ Prática 3 — Simulação no COPASI</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-2" id="toc-objetivo-2" class="nav-link" data-scroll-target="#objetivo-2"><span class="header-section-number">4.1</span> Objetivo</a></li>
+  <li><a href="#passos-2" id="toc-passos-2" class="nav-link" data-scroll-target="#passos-2"><span class="header-section-number">4.2</span> Passos</a>
+  <ul class="collapse">
+  <li><a href="#abrir-copasi" id="toc-abrir-copasi" class="nav-link" data-scroll-target="#abrir-copasi"><span class="header-section-number">4.2.1</span> 1. Abrir COPASI</a></li>
+  <li><a href="#criar-simulação" id="toc-criar-simulação" class="nav-link" data-scroll-target="#criar-simulação"><span class="header-section-number">4.2.2</span> 2. Criar simulação</a></li>
+  <li><a href="#rodar-simulação" id="toc-rodar-simulação" class="nav-link" data-scroll-target="#rodar-simulação"><span class="header-section-number">4.2.3</span> 3. Rodar simulação</a></li>
+  <li><a href="#plotar-resultados" id="toc-plotar-resultados" class="nav-link" data-scroll-target="#plotar-resultados"><span class="header-section-number">4.2.4</span> 4. Plotar resultados</a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#prática-4-ajuste-de-parâmetros" id="toc-prática-4-ajuste-de-parâmetros" class="nav-link" data-scroll-target="#prática-4-ajuste-de-parâmetros"><span class="header-section-number">5</span> 🧪 Prática 4 — Ajuste de parâmetros</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-3" id="toc-objetivo-3" class="nav-link" data-scroll-target="#objetivo-3"><span class="header-section-number">5.1</span> Objetivo</a></li>
+  <li><a href="#quais-parâmetros-podem-ser-alterados" id="toc-quais-parâmetros-podem-ser-alterados" class="nav-link" data-scroll-target="#quais-parâmetros-podem-ser-alterados"><span class="header-section-number">5.2</span> Quais parâmetros podem ser alterados?</a></li>
+  <li><a href="#passos-3" id="toc-passos-3" class="nav-link" data-scroll-target="#passos-3"><span class="header-section-number">5.3</span> Passos</a></li>
+  </ul></li>
+  <li><a href="#prática-5-ruído-simulação-estocástica" id="toc-prática-5-ruído-simulação-estocástica" class="nav-link" data-scroll-target="#prática-5-ruído-simulação-estocástica"><span class="header-section-number">6</span> 🧪 Prática 5 — Ruído: simulação estocástica</a>
+  <ul class="collapse">
+  <li><a href="#objetivo-4" id="toc-objetivo-4" class="nav-link" data-scroll-target="#objetivo-4"><span class="header-section-number">6.1</span> Objetivo</a></li>
+  <li><a href="#por-que-isso-importa" id="toc-por-que-isso-importa" class="nav-link" data-scroll-target="#por-que-isso-importa"><span class="header-section-number">6.2</span> Por que isso importa?</a></li>
+  <li><a href="#passos-4" id="toc-passos-4" class="nav-link" data-scroll-target="#passos-4"><span class="header-section-number">6.3</span> Passos</a></li>
+  <li><a href="#perguntas" id="toc-perguntas" class="nav-link" data-scroll-target="#perguntas"><span class="header-section-number">6.4</span> Perguntas</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -618,7 +640,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -629,14 +651,35 @@ document.addEventListener('DOMContentLoaded', function () {
 </header>
 
 
-<section id="configuração-e-primeiro-modelo" class="level1" data-number="1">
-<h1 data-number="1"><span class="header-section-number">1</span> 🧬 Configuração e primeiro modelo</h1>
-<section id="objetivo" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="objetivo"><span class="header-section-number">1.1</span> Objetivo</h2>
+<section id="arquivos-de-entrada" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Arquivos de entrada</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivos na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual, os arquivos desta prática estão em <code>~/pratica12/</code>:</p>
+<ul>
+<li><code>parametros_repressilator.txt</code>: parâmetros cinéticos do repressilador (Elowitz &amp; Leibler, 2000), para preencher no CellDesigner/COPASI.</li>
+<li><code>repressilator.xml</code>: modelo SBML pronto do repressilador (BioModels <a href="https://www.ebi.ac.uk/biomodels/BIOMD0000000012">BIOMD0000000012</a>). Use-o para seguir direto para o COPASI se a construção no CellDesigner não funcionar, ou para comparar com o seu modelo.</li>
+</ul>
+<p>Salve os seus arquivos (<code>repressilator.cel</code>, o SBML exportado etc.) também em <code>~/pratica12/</code>. Para não sobrescrever o modelo pronto, exporte o seu com outro nome, por exemplo <code>meu_repressilator.xml</code>.</p>
+</div>
+</div>
+</section>
+<section id="configuração-e-primeiro-modelo" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> 🧬 Configuração e primeiro modelo</h1>
+<section id="objetivo" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="objetivo"><span class="header-section-number">2.1</span> Objetivo</h2>
 <p>Aprender o fluxo CellDesigner → COPASI</p>
 </section>
-<section id="passos" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="passos"><span class="header-section-number">1.2</span> Passos</h2>
+<section id="passos" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="passos"><span class="header-section-number">2.2</span> Passos</h2>
 <ol type="1">
 <li>Instalar:
 <ul>
@@ -657,16 +700,16 @@ document.addEventListener('DOMContentLoaded', function () {
 <hr>
 </section>
 </section>
-<section id="construção-do-repressilador" class="level1" data-number="2">
-<h1 data-number="2"><span class="header-section-number">2</span> 🧬 Construção do repressilador</h1>
-<section id="objetivo-1" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="objetivo-1"><span class="header-section-number">2.1</span> Objetivo</h2>
+<section id="construção-do-repressilador" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> 🧬 Construção do repressilador</h1>
+<section id="objetivo-1" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="objetivo-1"><span class="header-section-number">3.1</span> Objetivo</h2>
 <p>Montar circuito genético visual</p>
 </section>
-<section id="passos-1" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="passos-1"><span class="header-section-number">2.2</span> Passos</h2>
-<section id="criar-espécies" class="level3" data-number="2.2.1">
-<h3 data-number="2.2.1" class="anchored" data-anchor-id="criar-espécies"><span class="header-section-number">2.2.1</span> Criar espécies</h3>
+<section id="passos-1" class="level2" data-number="3.2">
+<h2 data-number="3.2" class="anchored" data-anchor-id="passos-1"><span class="header-section-number">3.2</span> Passos</h2>
+<section id="criar-espécies" class="level3" data-number="3.2.1">
+<h3 data-number="3.2.1" class="anchored" data-anchor-id="criar-espécies"><span class="header-section-number">3.2.1</span> Criar espécies</h3>
 <p>Adicionar:</p>
 <ul>
 <li>LacI</li>
@@ -675,8 +718,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul>
 <hr>
 </section>
-<section id="criar-genes-transcriptional-regulation" class="level3" data-number="2.2.2">
-<h3 data-number="2.2.2" class="anchored" data-anchor-id="criar-genes-transcriptional-regulation"><span class="header-section-number">2.2.2</span> Criar genes (transcriptional regulation)</h3>
+<section id="criar-genes-transcriptional-regulation" class="level3" data-number="3.2.2">
+<h3 data-number="3.2.2" class="anchored" data-anchor-id="criar-genes-transcriptional-regulation"><span class="header-section-number">3.2.2</span> Criar genes (transcriptional regulation)</h3>
 <p>No CellDesigner:</p>
 <ul>
 <li>Add Gene</li>
@@ -689,8 +732,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul>
 <hr>
 </section>
-<section id="criar-interações" class="level3" data-number="2.2.3">
-<h3 data-number="2.2.3" class="anchored" data-anchor-id="criar-interações"><span class="header-section-number">2.2.3</span> Criar interações</h3>
+<section id="criar-interações" class="level3" data-number="3.2.3">
+<h3 data-number="3.2.3" class="anchored" data-anchor-id="criar-interações"><span class="header-section-number">3.2.3</span> Criar interações</h3>
 <p>Adicionar:</p>
 <ul>
 <li>LacI ┤ pLac</li>
@@ -703,8 +746,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul>
 <hr>
 </section>
-<section id="produção" class="level3" data-number="2.2.4">
-<h3 data-number="2.2.4" class="anchored" data-anchor-id="produção"><span class="header-section-number">2.2.4</span> Produção</h3>
+<section id="produção" class="level3" data-number="3.2.4">
+<h3 data-number="3.2.4" class="anchored" data-anchor-id="produção"><span class="header-section-number">3.2.4</span> Produção</h3>
 <p>Adicionar setas:</p>
 <ul>
 <li>pLac → LacI</li>
@@ -713,8 +756,8 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul>
 <hr>
 </section>
-<section id="exportar-sbml" class="level3" data-number="2.2.5">
-<h3 data-number="2.2.5" class="anchored" data-anchor-id="exportar-sbml"><span class="header-section-number">2.2.5</span> 5. Exportar SBML</h3>
+<section id="exportar-sbml" class="level3" data-number="3.2.5">
+<h3 data-number="3.2.5" class="anchored" data-anchor-id="exportar-sbml"><span class="header-section-number">3.2.5</span> 5. Exportar SBML</h3>
 <p>File → Export → SBML</p>
 <p>Salvar como:</p>
 <pre><code>repressilator.xml</code></pre>
@@ -722,22 +765,23 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 </section>
 </section>
-<section id="prática-3-simulação-no-copasi" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> ⚙️ Prática 3 — Simulação no COPASI</h1>
-<section id="objetivo-2" class="level2" data-number="3.1">
-<h2 data-number="3.1" class="anchored" data-anchor-id="objetivo-2"><span class="header-section-number">3.1</span> Objetivo</h2>
+<section id="prática-3-simulação-no-copasi" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> ⚙️ Prática 3 — Simulação no COPASI</h1>
+<section id="objetivo-2" class="level2" data-number="4.1">
+<h2 data-number="4.1" class="anchored" data-anchor-id="objetivo-2"><span class="header-section-number">4.1</span> Objetivo</h2>
 <p>Executar dinâmica oscilatória</p>
 <hr>
 </section>
-<section id="passos-2" class="level2" data-number="3.2">
-<h2 data-number="3.2" class="anchored" data-anchor-id="passos-2"><span class="header-section-number">3.2</span> Passos</h2>
-<section id="abrir-copasi" class="level3" data-number="3.2.1">
-<h3 data-number="3.2.1" class="anchored" data-anchor-id="abrir-copasi"><span class="header-section-number">3.2.1</span> 1. Abrir COPASI</h3>
-<p>File → Open Model → <code>repressilator.xml</code></p>
+<section id="passos-2" class="level2" data-number="4.2">
+<h2 data-number="4.2" class="anchored" data-anchor-id="passos-2"><span class="header-section-number">4.2</span> Passos</h2>
+<section id="abrir-copasi" class="level3" data-number="4.2.1">
+<h3 data-number="4.2.1" class="anchored" data-anchor-id="abrir-copasi"><span class="header-section-number">4.2.1</span> 1. Abrir COPASI</h3>
+<p>File → Import SBML… → <code>repressilator.xml</code> (ou o seu <code>meu_repressilator.xml</code>)</p>
+<p>Observação: arquivos SBML (<code>.xml</code>) são <strong>importados</strong>. O comando <em>Open</em> abre apenas arquivos do próprio COPASI (<code>.cps</code>).</p>
 <hr>
 </section>
-<section id="criar-simulação" class="level3" data-number="3.2.2">
-<h3 data-number="3.2.2" class="anchored" data-anchor-id="criar-simulação"><span class="header-section-number">3.2.2</span> 2. Criar simulação</h3>
+<section id="criar-simulação" class="level3" data-number="4.2.2">
+<h3 data-number="4.2.2" class="anchored" data-anchor-id="criar-simulação"><span class="header-section-number">4.2.2</span> 2. Criar simulação</h3>
 <ul>
 <li>Time Course</li>
 <li>Deterministic (ODE)</li>
@@ -746,16 +790,16 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul>
 <hr>
 </section>
-<section id="rodar-simulação" class="level3" data-number="3.2.3">
-<h3 data-number="3.2.3" class="anchored" data-anchor-id="rodar-simulação"><span class="header-section-number">3.2.3</span> 3. Rodar simulação</h3>
+<section id="rodar-simulação" class="level3" data-number="4.2.3">
+<h3 data-number="4.2.3" class="anchored" data-anchor-id="rodar-simulação"><span class="header-section-number">4.2.3</span> 3. Rodar simulação</h3>
 <p>Clique:</p>
 <ul>
 <li>Run</li>
 </ul>
 <hr>
 </section>
-<section id="plotar-resultados" class="level3" data-number="3.2.4">
-<h3 data-number="3.2.4" class="anchored" data-anchor-id="plotar-resultados"><span class="header-section-number">3.2.4</span> 4. Plotar resultados</h3>
+<section id="plotar-resultados" class="level3" data-number="4.2.4">
+<h3 data-number="4.2.4" class="anchored" data-anchor-id="plotar-resultados"><span class="header-section-number">4.2.4</span> 4. Plotar resultados</h3>
 <p>Selecionar:</p>
 <ul>
 <li>LacI</li>
@@ -767,47 +811,234 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 </section>
 </section>
-<section id="prática-4-ajuste-de-parâmetros" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> 🧪 Prática 4 — Ajuste de parâmetros</h1>
-<p>Alterar:</p>
+<section id="prática-4-ajuste-de-parâmetros" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> 🧪 Prática 4 — Ajuste de parâmetros</h1>
+<section id="objetivo-3" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="objetivo-3"><span class="header-section-number">5.1</span> Objetivo</h2>
+<p>Descobrir quais propriedades do circuito controlam o período e a existência da oscilação.</p>
+</section>
+<section id="quais-parâmetros-podem-ser-alterados" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="quais-parâmetros-podem-ser-alterados"><span class="header-section-number">5.2</span> Quais parâmetros podem ser alterados?</h2>
+<p>No COPASI, abra <strong>Model → Biochemical → Global Quantities</strong>. Alguns valores aparecem com o tipo <strong>assignment</strong>: eles são calculados a partir de outros e não podem ser editados diretamente (por exemplo, <code>alpha</code>, <code>beta</code>, <code>kd_prot</code>, <code>kd_mRNA</code>). Os parâmetros do tipo <strong>fixed</strong> são os “botões” do modelo:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Parâmetro</th>
-<th>Efeito</th>
+<th>Parâmetro no COPASI</th>
+<th>Significado</th>
+<th>Valor original</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>alpha</td>
-<td>força de expressão</td>
+<td><code>tps_active</code></td>
+<td>transcrição do promotor livre (transcritos/s)</td>
+<td>0,5</td>
 </tr>
 <tr class="even">
-<td>K</td>
-<td>sensibilidade</td>
+<td><code>tps_repr</code></td>
+<td>transcrição do promotor reprimido (“vazamento”)</td>
+<td>0,0005</td>
 </tr>
 <tr class="odd">
-<td>n</td>
-<td>cooperatividade</td>
+<td><code>KM</code></td>
+<td>nº de repressores para reprimir 50% do promotor</td>
+<td>40</td>
 </tr>
 <tr class="even">
-<td>delta</td>
-<td>estabilidade</td>
+<td><code>n</code></td>
+<td>coeficiente de Hill (cooperatividade da repressão)</td>
+<td>2</td>
+</tr>
+<tr class="odd">
+<td><code>translation efficiency</code></td>
+<td>proteínas produzidas por mRNA</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td><code>protein half life</code></td>
+<td>meia-vida das proteínas (min)</td>
+<td>10</td>
+</tr>
+<tr class="odd">
+<td><code>mRNA half life</code></td>
+<td>meia-vida dos mRNAs (min)</td>
+<td>2</td>
 </tr>
 </tbody>
 </table>
+</section>
+<section id="passos-3" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="passos-3"><span class="header-section-number">5.3</span> Passos</h2>
+<ol type="1">
+<li>Rode a simulação original (Time Course, <em>Duration</em> 1000, <em>Intervals</em> 2000) e meça o <strong>período</strong> (tempo entre dois picos de LacI) e a <strong>amplitude</strong>.</li>
+<li>Altere <strong>um parâmetro por vez</strong> em <em>Global Quantities</em> (coluna <em>Initial Value</em>), rode de novo e anote o resultado. Depois volte ao valor original.</li>
+<li>Preencha a tabela:</li>
+</ol>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Alteração</th>
+<th>Período (min)</th>
+<th>Oscila?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>original</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>protein half life</code> = 2</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>protein half life</code> = 20</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>mRNA half life</code> = 8</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>tps_active</code> = 0,05</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="even">
+<td><code>n</code> = 1</td>
+<td></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td><code>tps_repr</code> = 0,05</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultados esperados (abra depois de fazer)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Valores medidos na máquina virtual (LacI, de 300 a 1000 min):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Alteração</th>
+<th>Período (min)</th>
+<th>Oscila?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>original</td>
+<td>~125</td>
+<td>sim</td>
+</tr>
+<tr class="even">
+<td><code>protein half life</code> = 2</td>
+<td>~40</td>
+<td>sim</td>
+</tr>
+<tr class="odd">
+<td><code>protein half life</code> = 20</td>
+<td>~190</td>
+<td>sim</td>
+</tr>
+<tr class="even">
+<td><code>mRNA half life</code> = 8</td>
+<td>~210</td>
+<td>sim</td>
+</tr>
+<tr class="odd">
+<td><code>tps_active</code> = 0,05</td>
+<td>~89 (amplitude 12× menor)</td>
+<td>sim</td>
+</tr>
+<tr class="even">
+<td><code>n</code> = 1</td>
+<td>—</td>
+<td><strong>não</strong></td>
+</tr>
+<tr class="odd">
+<td><code>tps_repr</code> = 0,05</td>
+<td>—</td>
+<td><strong>não</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>A <strong>estabilidade das proteínas</strong> é o principal determinante do período: o relógio “anda” na velocidade em que os repressores são degradados.</li>
+<li>Sem <strong>cooperatividade</strong> (<code>n</code> = 1), a repressão é gradual demais e o sistema vai para um estado estacionário.</li>
+<li>Um promotor que <strong>vaza</strong> muito (<code>tps_repr</code> alto) também destrói a oscilação. Por isso Elowitz e Leibler usaram promotores fortemente reprimíveis e proteínas com marcação para degradação rápida.</li>
+</ul>
+</div>
+</div>
+</div>
+<p><strong>Desafio:</strong> use <strong>Tasks → Parameter Scan</strong> para variar <code>protein half life</code> de 2 a 20 (10 intervalos) automaticamente, com o <em>Time Course</em> como subtarefa, e gere um único gráfico.</p>
 <hr>
 </section>
-<section id="prática-5-extensão-do-modelo" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> 🧪 Prática 5 — Extensão do modelo</h1>
-<p>Adicionar:</p>
+</section>
+<section id="prática-5-ruído-simulação-estocástica" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> 🧪 Prática 5 — Ruído: simulação estocástica</h1>
+<section id="objetivo-4" class="level2" data-number="6.1">
+<h2 data-number="6.1" class="anchored" data-anchor-id="objetivo-4"><span class="header-section-number">6.1</span> Objetivo</h2>
+<p>Comparar a simulação determinística (equações diferenciais, que descrevem a média de muitas células) com a estocástica (algoritmo de Gillespie, que descreve <strong>uma</strong> célula, molécula a molécula).</p>
+</section>
+<section id="por-que-isso-importa" class="level2" data-number="6.2">
+<h2 data-number="6.2" class="anchored" data-anchor-id="por-que-isso-importa"><span class="header-section-number">6.2</span> Por que isso importa?</h2>
+<p>O modelo trabalha com <strong>número de moléculas</strong> por célula (dezenas de mRNAs e alguns milhares de proteínas). Com tão poucas moléculas, cada evento de transcrição ou degradação é aleatório. No experimento original, células irmãs oscilavam com períodos diferentes e perdiam a sincronia.</p>
+</section>
+<section id="passos-4" class="level2" data-number="6.3">
+<h2 data-number="6.3" class="anchored" data-anchor-id="passos-4"><span class="header-section-number">6.3</span> Passos</h2>
+<ol type="1">
+<li>Em <strong>Tasks → Time Course</strong>, mantenha <em>Duration</em> 1000 e <em>Intervals</em> 2000.</li>
+<li>Em <em>Method</em>, troque <em>Deterministic (LSODA)</em> por <strong>Stochastic (Direct method)</strong>.</li>
+<li>Rode 3 vezes e salve ou anote o período e a amplitude de cada execução.</li>
+<li>Compare com a simulação determinística.</li>
+</ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultados esperados
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
 <ul>
-<li>ruído (stochastic simulation)</li>
-<li>eventos (COPASI Events)</li>
-<li>sensibilidade paramétrica</li>
+<li>Determinística: período ~125 min, oscilações idênticas para sempre.</li>
+<li>Estocástica: períodos de ~128 a ~144 min e amplitudes diferentes a cada execução (nos testes, de ~4.000 a ~5.000 moléculas de LacI). Cada execução é uma “célula” diferente.</li>
 </ul>
+</div>
+</div>
+</div>
+</section>
+<section id="perguntas" class="level2" data-number="6.4">
+<h2 data-number="6.4" class="anchored" data-anchor-id="perguntas"><span class="header-section-number">6.4</span> Perguntas</h2>
+<ol type="1">
+<li>Por que cada simulação estocástica dá um resultado diferente, se os parâmetros são os mesmos?</li>
+<li>Reduza <code>translation efficiency</code> para 2 (menos proteínas por mRNA) e rode a simulação estocástica. O ruído aumenta ou diminui? Por quê?</li>
+<li>Se você observasse 100 células ao microscópio, o que aconteceria com a sincronia entre elas ao longo do tempo?</li>
+</ol>
 
 
+</section>
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> De volta ao topo</a></main> <!-- /main -->
@@ -1294,8 +1525,8 @@ document.addEventListener('DOMContentLoaded', function () {
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="../listas/ed1.html" class="pagination-link" aria-label="Estudo Dirigido 1">
-        <span class="nav-page-text">Estudo Dirigido 1</span> <i class="bi bi-arrow-right-short"></i>
+      <a href="../roteiros/pratica13.html" class="pagination-link" aria-label="Aula Prática 13 – Chamada de Variantes: Evolução Experimental de *E. coli*">
+        <span class="nav-page-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

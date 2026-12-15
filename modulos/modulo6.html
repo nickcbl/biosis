@@ -511,6 +511,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1126,8 +1138,8 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
-<div class="quiz" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 6" data-quiz="1">
-<div class="quiz-questao" data-tipo="ordenar" data-total-itens="4" data-n="1">
+<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-titulo="Questões do Módulo 6" data-quiz="1">
+<div class="quiz-questao" data-tipo="ordenar" data-n="1" data-total-itens="4">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -1152,7 +1164,7 @@ Identificação de características significativas
 <p>Erros nas primeiras etapas se propagam para todo o restante da análise; por isso o controle de qualidade vem sempre primeiro.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtMjox" data-n="2">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="2" data-k="cTEtMjox">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1177,7 +1189,7 @@ Porque o RNA-Seq não mede expressão gênica.
 <p>As camadas ômicas interagem de forma não linear; só integrando-as é possível captar mecanismos que não aparecem em uma camada isolada.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="2" data-n="3">
+<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -1188,23 +1200,23 @@ Porque o RNA-Seq não mede expressão gênica.
 <p>RNA-seq herda os erros do DNA-seq e acrescenta o excesso de rRNA. FPKM/RPKM corrigem a contagem pelo comprimento do gene (kilobase) e pela profundidade de sequenciamento (milhão de <em>reads</em>).</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-lacunas="3" data-n="4">
+<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="3">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
 <p>Associe cada descrição à estratégia de integração:</p>
 <ul>
-<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-k="cTEtNDowOjA=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="0"></span></li>
-<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-k="cTEtNDoxOjI=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="1"></span></li>
-<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-k="cTEtNDoyOjE=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-j="2"></span></li>
+<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDowOjA=" data-j="0"></span></li>
+<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoxOjI=" data-j="1"></span></li>
+<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoyOjE=" data-j="2"></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
 <p>A integração intermediária costuma ser a mais indicada em Biologia de Sistemas, porque modela as relações entre as camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtNTox" data-n="5">
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-n="5" data-k="cTEtNTox">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1223,7 +1235,7 @@ Falso
 <p>Falso. Como modela cada conjunto isoladamente, a integração tardia <strong>ignora</strong> essas relações entre camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNjox" data-n="6">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="6" data-k="cTEtNjox">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1248,7 +1260,7 @@ Quantas amostras são necessárias para normalizar os dados?
 <p>A GSA usa anotações (GO, KEGG) e um <em>score</em> de enriquecimento para traduzir listas de genes em processos biológicos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNzow" data-n="7">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-n="7" data-k="cTEtNzow">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>

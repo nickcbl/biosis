@@ -489,6 +489,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -567,14 +579,15 @@ document.addEventListener('DOMContentLoaded', function () {
   <ul>
   <li><a href="#introdução" id="toc-introdução" class="nav-link active" data-scroll-target="#introdução"><span class="header-section-number">1</span> Introdução</a></li>
   <li><a href="#fluxograma" id="toc-fluxograma" class="nav-link" data-scroll-target="#fluxograma"><span class="header-section-number">2</span> Fluxograma</a></li>
-  <li><a href="#preparação-e-seleção-dos-genes" id="toc-preparação-e-seleção-dos-genes" class="nav-link" data-scroll-target="#preparação-e-seleção-dos-genes"><span class="header-section-number">3</span> Preparação e Seleção dos Genes</a></li>
-  <li><a href="#consulta-ao-string-database-e-exportação-da-rede" id="toc-consulta-ao-string-database-e-exportação-da-rede" class="nav-link" data-scroll-target="#consulta-ao-string-database-e-exportação-da-rede"><span class="header-section-number">4</span> Consulta ao STRING Database e Exportação da Rede</a></li>
-  <li><a href="#importação-no-cytoscape-e-configuração-inicial" id="toc-importação-no-cytoscape-e-configuração-inicial" class="nav-link" data-scroll-target="#importação-no-cytoscape-e-configuração-inicial"><span class="header-section-number">5</span> Importação no Cytoscape e Configuração Inicial</a></li>
-  <li><a href="#cálculo-de-centralidades" id="toc-cálculo-de-centralidades" class="nav-link" data-scroll-target="#cálculo-de-centralidades"><span class="header-section-number">6</span> Cálculo de Centralidades</a></li>
-  <li><a href="#identificação-e-visualização-das-proteínas-hub" id="toc-identificação-e-visualização-das-proteínas-hub" class="nav-link" data-scroll-target="#identificação-e-visualização-das-proteínas-hub"><span class="header-section-number">7</span> Identificação e Visualização das Proteínas Hub</a></li>
-  <li><a href="#discussão-e-interpretação-dos-resultados" id="toc-discussão-e-interpretação-dos-resultados" class="nav-link" data-scroll-target="#discussão-e-interpretação-dos-resultados"><span class="header-section-number">8</span> Discussão e Interpretação dos Resultados</a></li>
-  <li><a href="#checklist-de-entrega" id="toc-checklist-de-entrega" class="nav-link" data-scroll-target="#checklist-de-entrega"><span class="header-section-number">9</span> Checklist de Entrega</a></li>
-  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências"><span class="header-section-number">10</span> Referências</a></li>
+  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">3</span> Arquivos de Entrada</a></li>
+  <li><a href="#preparação-e-seleção-dos-genes" id="toc-preparação-e-seleção-dos-genes" class="nav-link" data-scroll-target="#preparação-e-seleção-dos-genes"><span class="header-section-number">4</span> Preparação e Seleção dos Genes</a></li>
+  <li><a href="#consulta-ao-string-database-e-exportação-da-rede" id="toc-consulta-ao-string-database-e-exportação-da-rede" class="nav-link" data-scroll-target="#consulta-ao-string-database-e-exportação-da-rede"><span class="header-section-number">5</span> Consulta ao STRING Database e Exportação da Rede</a></li>
+  <li><a href="#importação-no-cytoscape-e-configuração-inicial" id="toc-importação-no-cytoscape-e-configuração-inicial" class="nav-link" data-scroll-target="#importação-no-cytoscape-e-configuração-inicial"><span class="header-section-number">6</span> Importação no Cytoscape e Configuração Inicial</a></li>
+  <li><a href="#cálculo-de-centralidades" id="toc-cálculo-de-centralidades" class="nav-link" data-scroll-target="#cálculo-de-centralidades"><span class="header-section-number">7</span> Cálculo de Centralidades</a></li>
+  <li><a href="#identificação-e-visualização-das-proteínas-hub" id="toc-identificação-e-visualização-das-proteínas-hub" class="nav-link" data-scroll-target="#identificação-e-visualização-das-proteínas-hub"><span class="header-section-number">8</span> Identificação e Visualização das Proteínas Hub</a></li>
+  <li><a href="#discussão-e-interpretação-dos-resultados" id="toc-discussão-e-interpretação-dos-resultados" class="nav-link" data-scroll-target="#discussão-e-interpretação-dos-resultados"><span class="header-section-number">9</span> Discussão e Interpretação dos Resultados</a></li>
+  <li><a href="#checklist-de-entrega" id="toc-checklist-de-entrega" class="nav-link" data-scroll-target="#checklist-de-entrega"><span class="header-section-number">10</span> Checklist de Entrega</a></li>
+  <li><a href="#referências" id="toc-referências" class="nav-link" data-scroll-target="#referências"><span class="header-section-number">11</span> Referências</a></li>
   </ul>
 </nav>
     </div>
@@ -601,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -788,9 +801,30 @@ class K,L,M,N,O,P teal
 4. Os produtos de entrega estão claramente identificados na etapa final
 -->
 </section>
-<section id="preparação-e-seleção-dos-genes" class="level1" data-number="3">
-<h1 data-number="3"><span class="header-section-number">3</span> Preparação e Seleção dos Genes</h1>
-<p><strong>Atividade:</strong> Selecionar genes do módulo encontrado na prática anterior.</p>
+<section id="arquivos-de-entrada" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Arquivos de Entrada</h1>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivos na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual, os arquivos desta prática estão em <code>~/pratica11/</code>:</p>
+<ul>
+<li><code>genes_modulo_interferon.txt</code>: os 50 genes de maior conectividade (<em>hubs</em>) do módulo “interferon”, o maior módulo da matriz <code>expressao_normalizada.txt</code> usada nas Práticas 8 e 9. Um gene por linha, em formato <em>Gene Symbol</em>.</li>
+<li><code>rede_modulo_interferon.tsv</code>: rede STRING (<em>Homo sapiens</em>, <em>score</em> ≥ 0,4) desses genes, no mesmo formato da exportação <strong>“as short tabular text output”</strong>. Use este arquivo se não houver internet ou se o site do STRING estiver fora do ar: ele substitui as etapas 2.1 a 2.3 e pode ser importado direto no Cytoscape (seção 3).</li>
+</ul>
+<p>O plugin <strong>CytoHubba</strong> já está instalado no Cytoscape da máquina virtual.</p>
+</div>
+</div>
+</section>
+<section id="preparação-e-seleção-dos-genes" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Preparação e Seleção dos Genes</h1>
+<p><strong>Atividade:</strong> Selecionar genes do módulo encontrado na prática anterior. Se você não tiver os resultados da Prática 9, use o arquivo <code>genes_modulo_interferon.txt</code>.</p>
 <p><strong>Procedimento:</strong></p>
 <ol type="1">
 <li>Acessar os resultados da análise de módulo realizada na prática anterior (ex.: resultados do WGCNA ou MCODE).</li>
@@ -805,8 +839,8 @@ class K,L,M,N,O,P teal
 </ul>
 <p><strong>Dica do instrutor:</strong> Oriente os alunos a manterem o formato dos identificadores de genes (ex.: Gene Symbol) consistente para evitar problemas na consulta ao STRING.</p>
 </section>
-<section id="consulta-ao-string-database-e-exportação-da-rede" class="level1" data-number="4">
-<h1 data-number="4"><span class="header-section-number">4</span> Consulta ao STRING Database e Exportação da Rede</h1>
+<section id="consulta-ao-string-database-e-exportação-da-rede" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Consulta ao STRING Database e Exportação da Rede</h1>
 <p><strong>Atividade:</strong> Submeter a lista de genes ao STRING Database para construir a rede de interações proteicas.</p>
 <p><strong>Procedimento:</strong></p>
 <p><strong>2.1. Acesso e configuração:</strong></p>
@@ -830,8 +864,8 @@ class K,L,M,N,O,P teal
 </ol>
 <p><strong>Dica do instrutor:</strong> Mostre aos alunos que também é possível exportar diretamente para o Cytoscape clicando em <strong>“Send to Cytoscape”</strong>, desde que o Cytoscape esteja aberto.</p>
 </section>
-<section id="importação-no-cytoscape-e-configuração-inicial" class="level1" data-number="5">
-<h1 data-number="5"><span class="header-section-number">5</span> Importação no Cytoscape e Configuração Inicial</h1>
+<section id="importação-no-cytoscape-e-configuração-inicial" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> Importação no Cytoscape e Configuração Inicial</h1>
 <p><strong>Atividade:</strong> Abrir o Cytoscape e importar a rede obtida do STRING.</p>
 <p><strong>Procedimento:</strong></p>
 <p><strong>3.1. Abrir o Cytoscape:</strong></p>
@@ -853,8 +887,8 @@ class K,L,M,N,O,P teal
 </ol>
 <p><strong>Dica do instrutor:</strong> O layout “Prefuse Force Directed” funciona bem para redes de interação proteica, colocando nós mais conectados no centro.</p>
 </section>
-<section id="cálculo-de-centralidades" class="level1" data-number="6">
-<h1 data-number="6"><span class="header-section-number">6</span> Cálculo de Centralidades</h1>
+<section id="cálculo-de-centralidades" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Cálculo de Centralidades</h1>
 <p><strong>Atividade:</strong> Utilizar o plugin CytoHubba para calcular diferentes métricas de centralidade.</p>
 <p><strong>Procedimento:</strong></p>
 <p><strong>4.1. Instalação do CytoHubba (se necessário):</strong></p>
@@ -886,8 +920,8 @@ class K,L,M,N,O,P teal
 </ol>
 <p><strong>Dica do instrutor:</strong> O algoritmo MCC tem mostrado melhor desempenho na predição de proteínas essenciais em redes PPI. Incentive os alunos a testarem múltiplos algoritmos e compararem os resultados.</p>
 </section>
-<section id="identificação-e-visualização-das-proteínas-hub" class="level1" data-number="7">
-<h1 data-number="7"><span class="header-section-number">7</span> Identificação e Visualização das Proteínas Hub</h1>
+<section id="identificação-e-visualização-das-proteínas-hub" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Identificação e Visualização das Proteínas Hub</h1>
 <p><strong>Atividade:</strong> Identificar as principais proteínas hub e criar uma visualização final da rede.</p>
 <p><strong>Procedimento:</strong></p>
 <p><strong>5.1. Selecionar os top hubs:</strong></p>
@@ -895,6 +929,28 @@ class K,L,M,N,O,P teal
 <li>Na interface do CytoHubba, selecionar os <strong>10 principais</strong> nós com base na classificação.</li>
 <li>Usar a opção <strong>“Select node only”</strong> para destacá-los na rede.</li>
 </ol>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado (com <code>rede_modulo_interferon.tsv</code>)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A rede tem <strong>40 proteínas e 247 interações</strong>.</p>
+<ul>
+<li><strong>Degree:</strong> STAT1 (31 vizinhos), CXCL10 (30), IRF1 (24), seguidos de GBP2, RSAD2, TNFSF10, IFIT3, OAS2, IRF7 e MX1 (20 cada).</li>
+<li><strong>Betweenness:</strong> STAT1 e CXCL10 continuam no topo, mas <strong>CD86</strong> e <strong>CSF2RB</strong> sobem para 3º e 4º lugar: têm poucos vizinhos, mas são as “pontes” entre a parte da rede ligada à resposta antiviral e a parte ligada à ativação de células imunes.</li>
+</ul>
+<p>STAT1 é o fator de transcrição central da via do interferon (JAK-STAT), e IRF1 e IRF7 são reguladores dos genes estimulados por interferon. Os <em>hubs</em> da PPI coincidem com os <em>hubs</em> de coexpressão das Práticas 8 e 9.</p>
+<p>Se você baixou a rede direto do STRING, os números podem variar um pouco conforme a versão do banco e o <em>score</em> mínimo escolhido.</p>
+</div>
+</div>
+</div>
 <p><strong>5.2. Visualização avançada:</strong></p>
 <ol type="1">
 <li>Aplicar um layout de círculo ordenado por Degree: <strong>Layout → Degree Sorted Circle Layout</strong>.</li>
@@ -913,8 +969,8 @@ class K,L,M,N,O,P teal
 <li>Salvar a imagem final.</li>
 </ol>
 </section>
-<section id="discussão-e-interpretação-dos-resultados" class="level1" data-number="8">
-<h1 data-number="8"><span class="header-section-number">8</span> Discussão e Interpretação dos Resultados</h1>
+<section id="discussão-e-interpretação-dos-resultados" class="level1" data-number="9">
+<h1 data-number="9"><span class="header-section-number">9</span> Discussão e Interpretação dos Resultados</h1>
 <p><strong>Atividade:</strong> Analisar e interpretar os resultados obtidos.</p>
 <p><strong>Procedimento:</strong></p>
 <ol type="1">
@@ -933,8 +989,8 @@ class K,L,M,N,O,P teal
 <li>Como interpretar um nó com alto betweenness mas baixo degree?</li>
 </ul>
 </section>
-<section id="checklist-de-entrega" class="level1" data-number="9">
-<h1 data-number="9"><span class="header-section-number">9</span> Checklist de Entrega</h1>
+<section id="checklist-de-entrega" class="level1" data-number="10">
+<h1 data-number="10"><span class="header-section-number">10</span> Checklist de Entrega</h1>
 <p>Os alunos devem entregar:</p>
 <ol type="1">
 <li>✅ Arquivo da rede exportada do STRING (formato TSV)</li>
@@ -949,8 +1005,8 @@ class K,L,M,N,O,P teal
 </ul></li>
 </ol>
 </section>
-<section id="referências" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Referências</h1>
+<section id="referências" class="level1" data-number="11">
+<h1 data-number="11"><span class="header-section-number">11</span> Referências</h1>
 <ul>
 <li>STRING Database: https://string-db.org</li>
 <li>Cytoscape: https://cytoscape.org</li>

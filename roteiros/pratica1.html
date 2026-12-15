@@ -524,6 +524,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -688,7 +700,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -767,28 +779,62 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="material" class="level2" data-number="4">
 <h2 data-number="4" class="anchored" data-anchor-id="material"><span class="header-section-number">4</span> Material</h2>
 <p><strong>Arquivo: <code>sequencias.fasta</code></strong></p>
+<p>Cinco trechos reais de genomas bacterianos. Cada sequência tem 390 pb: 150 pb da região promotora (<em>upstream</em>) seguidos dos primeiros 240 pb do gene.</p>
 <pre class="fasta"><code>&gt;seq1|Escherichia coli|gene:lacZ
-ATGCGTACGTAGCTAGCTAGCATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCG
-ATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCG
+GGTTTCCCGACTGGAAAGCGGGCAGTGAGCGCAACGCAATTAATGTGAGTTAGCTCACTCATTA
+GGCACCCCAGGCTTTACACTTTATGCTTCCGGCTCGTATGTTGTGTGGAATTGTGAGCGGATAA
+CAATTTCACACAGGAAACAGCTATGACCATGATTACGGATTCACTGGCCGTCGTTTTACAACGT
+CGTGACTGGGAAAACCCTGGCGTTACCCAACTTAATCGCCTTGCAGCACATCCCCCTTTCGCCA
+GCTGGCGTAATAGCGAAGAGGCCCGCACCGATCGCCCTTCCCAACAGTTGCGCAGCCTGAATGG
+CGAATGGCGCTTTGCCTGGTTTCCGGCACCAGAAGCGGTGCCGGAAAGCTGGCTGGAGTGCGAT
+CTTCCT
 &gt;seq2|Escherichia coli|gene:recA
-ATGGATCCAGATTCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGA
+ATGCGGTGCGTCGTCAGGCTACTGCGTATGCATTGCAGACCTTGTGGCAACAATTTCTACAAAA
+CACTTGATACTGTATGAGCATACAGTATAATTGCTTCAACAGAACATATTGACTATCCGGTATT
+ACCCGGCATGACAGGAGTAAAAATGGCTATCGACGAAAACAAACAGAAAGCGTTGGCGGCAGCA
+CTGGGCCAGATTGAGAAACAATTTGGTAAAGGCTCCATCATGCGCCTGGGTGAAGACCGTTCCA
+TGGATGTGGAAACCATCTCTACCGGTTCGCTTTCACTGGATATCGCGCTTGGGGCAGGTGGTCT
+GCCGATGGGCCGTATCGTCGAAATCTACGGACCGGAATCTTCCGGTAAAACCACGCTGACGCTG
+CAGGTG
 &gt;seq3|Bacillus subtilis|gene:spo0A
-ATGAGTGATCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
-TCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
-TCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAGTCAG
+TAGTCGAAAAACAGAGAAAAACATAGAATAACAAAGATATGCCACTAATATTGGTGATTATGAT
+TTTTTTAGAGGGTATATAGCGGTTTTGTCGAATGTAAACATGTAGCAAGGGTGAATCCTGTTAA
+CTACATTTGGGGAGGAAGAAACGTGGAGAAAATTAAAGTTTGTGTTGCTGATGATAATCGAGAG
+CTGGTAAGCCTGTTAAGTGAATATATAGAAGGACAGGAAGACATGGAAGTGATCGGCGTTGCTT
+ATAACGGACAGGAATGCCTGTCGCTGTTTAAAGAAAAAGATCCCGATGTGCTCGTATTAGATAT
+TATTATGCCGCATCTAGACGGACTTGCGGTTTTAGAGAGGCTGAGGGAATCAGATCTGAAAAAA
+CAGCCG
 &gt;seq4|Pseudomonas aeruginosa|gene:lasR
-ATGAATTCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGAT
-CGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGATCGA
-TCGATCGATCGATCGATCGATCGATCGATCGATCG
+CTGACTGGACATCTTCAGGGGTCGTCGGGCACGGGCGCATGCGCCTCGGCAGGAAGCCGGGATT
+CTCGGACTGCCGTACAACGTGCCGGATATCGGGTGCCGAATCCATATTTGGCTGATTGGTTAAT
+AGTTTAAGAAGAACGTAGCGCTATGGCCTTGGTTGACGGTTTTCTTGAGCTGGAACGCTCAAGT
+GGAAAATTGGAGTGGAGCGCCATCCTGCAGAAGATGGCGAGCGACCTTGGATTCTCGAAGATCC
+TGTTCGGCCTGTTGCCTAAGGACAGCCAGGACTACGAGAACGCCTTCATCGTCGGCAACTACCC
+GGCCGCCTGGCGCGAGCATTACGACCGGGCTGGCTACGCGCGGGTCGACCCGACGGTCAGTCAC
+TGTACC
 &gt;seq5|Bacillus subtilis|gene:comK
-ATGGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTAC
-GTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTACGTA
-CGTACGTACGTACGTACGTACGTACGTACGTACGTACGT</code></pre>
-<p><strong>Para baixar o arquivo:</strong> Você pode baixar o arquivo <code>sequencias.fasta</code> diretamente do repositório do GitHub usando o comando <code>wget</code>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">wget</span> https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/sequencias.fasta</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Ou crie manualmente com algum editor de texto, copiando o conteúdo acima. Também pode fazer o download de todos os arquivos de entrada em: https://nickcbl.github.io/biosis/roteiros/input/input.html.</p>
+AGTAAAATCGGTTTATTACTAGTCATTTAGTACCATTAAATATCATTAAAAGATGATTTTATCT
+TAAATGTTAAAAAAACCTGTCGTTTTACAAAAACAGATGATAGATTATTAGTATAAATTTTGCA
+GAAAAAGGATGGAGGCCATAATATGAGTCAGAAAACAGACGCACCTTTAGAATCGTATGAAGTG
+AACGGCGCAACAATTGCCGTGCTGCCAGAAGAAATAGACGGCAAAATCTGTTCCAAAATTATTG
+AAAAAGATTGCGTGTTTTATGTAAACATGAAGCCGCTGCAAATTGTCGACAGAAGCTGCCGATT
+TTTTGGATCAAGCTATGCGGGAAGAAAAGCAGGAACTTATGAAGTGACAAAAATTTCACACAAG
+CCGCCG</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivo na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual da disciplina, o arquivo já está em <code>~/pratica01/</code>. Basta entrar na pasta:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica01</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
 <hr>
 </section>
 <section id="parte-1-navegação-no-sistema-de-arquivos" class="level2" data-number="5">
@@ -1250,7 +1296,7 @@ Crie um script que gere um relatório completo do arquivo FASTA:
 
 ```bash
 #!/bin/bash
-echo "<mark>= RELATÓRIO DO ARQUIVO FASTA </mark>=" > relatorio_completo.txt
+echo "=== RELATÓRIO DO ARQUIVO FASTA ===" > relatorio_completo.txt
 echo "Arquivo: sequencias.fasta" >> relatorio_completo.txt
 echo "Data: $(date)" >> relatorio_completo.txt
 echo "" >> relatorio_completo.txt
@@ -1258,7 +1304,7 @@ echo "Número de sequências: $(grep -c '^>' sequencias.fasta)" >> relatorio_com
 echo "Total de nucleotídeos: $(grep -v '^>' sequencias.fasta | tr -d '\n' | wc -c)" >> relatorio_completo.txt
 echo "Tamanho do arquivo: $(ls -lh sequencias.fasta | awk '{print $5}')" >> relatorio_completo.txt
 echo "" >> relatorio_completo.txt
-echo "<mark>= ESPÉCIES </mark>=" >> relatorio_completo.txt
+echo "=== ESPÉCIES ===" >> relatorio_completo.txt
 grep '^>' sequencias.fasta | cut -d'|' -f2 | sort | uniq -c >> relatorio_completo.txt
 ```
 </details>
@@ -1526,9 +1572,9 @@ calcular_stats() {
 
 # 3. Gerar relatório
 gerar_relatorio() {
-    echo "<mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark>==" > "$RELATORIO"
+    echo "==========================================" > "$RELATORIO"
     echo "  RELATÓRIO DE ANÁLISE DE ARQUIVO FASTA" >> "$RELATORIO"
-    echo "<mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark>==" >> "$RELATORIO"
+    echo "==========================================" >> "$RELATORIO"
     echo "Data da análise: $DATA" >> "$RELATORIO"
     echo "Arquivo: $ARQUIVO" >> "$RELATORIO"
     echo "" >> "$RELATORIO"
@@ -1558,7 +1604,7 @@ gerar_relatorio() {
     echo "" >> "$RELATORIO"
     
     echo "✅ ANÁLISE CONCLUÍDA COM SUCESSO!" >> "$RELATORIO"
-    echo "<mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark><mark></mark>==" >> "$RELATORIO"
+    echo "==========================================" >> "$RELATORIO"
 }
 
 

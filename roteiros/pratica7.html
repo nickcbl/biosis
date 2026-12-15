@@ -524,6 +524,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -607,31 +619,33 @@ document.addEventListener('DOMContentLoaded', function () {
   <li><a href="#resultados-esperados" id="toc-resultados-esperados" class="nav-link" data-scroll-target="#resultados-esperados"><span class="header-section-number">2.2</span> Resultados Esperados</a></li>
   </ul></li>
   <li><a href="#objetivo" id="toc-objetivo" class="nav-link" data-scroll-target="#objetivo"><span class="header-section-number">3</span> Objetivo</a></li>
-  <li><a href="#parte-1-quantificação-com-featurecounts" id="toc-parte-1-quantificação-com-featurecounts" class="nav-link" data-scroll-target="#parte-1-quantificação-com-featurecounts"><span class="header-section-number">4</span> Parte 1 – Quantificação com featureCounts</a>
+  <li><a href="#arquivos-de-entrada" id="toc-arquivos-de-entrada" class="nav-link" data-scroll-target="#arquivos-de-entrada"><span class="header-section-number">4</span> Arquivos de Entrada</a></li>
+  <li><a href="#parte-1-quantificação-com-featurecounts" id="toc-parte-1-quantificação-com-featurecounts" class="nav-link" data-scroll-target="#parte-1-quantificação-com-featurecounts"><span class="header-section-number">5</span> Parte 1 – Quantificação com featureCounts</a>
   <ul class="collapse">
-  <li><a href="#introdução-1" id="toc-introdução-1" class="nav-link" data-scroll-target="#introdução-1"><span class="header-section-number">4.1</span> Introdução</a></li>
-  <li><a href="#comando-básico" id="toc-comando-básico" class="nav-link" data-scroll-target="#comando-básico"><span class="header-section-number">4.2</span> Comando Básico</a></li>
-  <li><a href="#atividade-prática" id="toc-atividade-prática" class="nav-link" data-scroll-target="#atividade-prática"><span class="header-section-number">4.3</span> Atividade Prática</a></li>
-  <li><a href="#arquivos-de-saída" id="toc-arquivos-de-saída" class="nav-link" data-scroll-target="#arquivos-de-saída"><span class="header-section-number">4.4</span> Arquivos de Saída</a></li>
+  <li><a href="#introdução-1" id="toc-introdução-1" class="nav-link" data-scroll-target="#introdução-1"><span class="header-section-number">5.1</span> Introdução</a></li>
+  <li><a href="#comando-básico" id="toc-comando-básico" class="nav-link" data-scroll-target="#comando-básico"><span class="header-section-number">5.2</span> Comando Básico</a></li>
+  <li><a href="#atividade-prática" id="toc-atividade-prática" class="nav-link" data-scroll-target="#atividade-prática"><span class="header-section-number">5.3</span> Atividade Prática</a></li>
+  <li><a href="#arquivos-de-saída" id="toc-arquivos-de-saída" class="nav-link" data-scroll-target="#arquivos-de-saída"><span class="header-section-number">5.4</span> Arquivos de Saída</a></li>
   </ul></li>
-  <li><a href="#parte-2-normalização" id="toc-parte-2-normalização" class="nav-link" data-scroll-target="#parte-2-normalização"><span class="header-section-number">5</span> Parte 2 – Normalização</a>
+  <li><a href="#parte-2-normalização" id="toc-parte-2-normalização" class="nav-link" data-scroll-target="#parte-2-normalização"><span class="header-section-number">6</span> Parte 2 – Normalização</a>
   <ul class="collapse">
-  <li><a href="#contagens-brutas-raw-counts" id="toc-contagens-brutas-raw-counts" class="nav-link" data-scroll-target="#contagens-brutas-raw-counts"><span class="header-section-number">5.1</span> Contagens Brutas (Raw Counts)</a></li>
-  <li><a href="#library-size" id="toc-library-size" class="nav-link" data-scroll-target="#library-size"><span class="header-section-number">5.2</span> Library Size</a></li>
-  <li><a href="#normalização" id="toc-normalização" class="nav-link" data-scroll-target="#normalização"><span class="header-section-number">5.3</span> Normalização</a></li>
+  <li><a href="#contagens-brutas-raw-counts" id="toc-contagens-brutas-raw-counts" class="nav-link" data-scroll-target="#contagens-brutas-raw-counts"><span class="header-section-number">6.1</span> Contagens Brutas (Raw Counts)</a></li>
+  <li><a href="#library-size" id="toc-library-size" class="nav-link" data-scroll-target="#library-size"><span class="header-section-number">6.2</span> Library Size</a></li>
+  <li><a href="#normalização" id="toc-normalização" class="nav-link" data-scroll-target="#normalização"><span class="header-section-number">6.3</span> Normalização</a></li>
   </ul></li>
-  <li><a href="#parte-3-análise-com-deseq2" id="toc-parte-3-análise-com-deseq2" class="nav-link" data-scroll-target="#parte-3-análise-com-deseq2"><span class="header-section-number">6</span> Parte 3 – Análise com DESeq2</a>
+  <li><a href="#parte-3-análise-com-deseq2" id="toc-parte-3-análise-com-deseq2" class="nav-link" data-scroll-target="#parte-3-análise-com-deseq2"><span class="header-section-number">7</span> Parte 3 – Análise com DESeq2</a>
   <ul class="collapse">
-  <li><a href="#importação-dos-dados-e-preparação" id="toc-importação-dos-dados-e-preparação" class="nav-link" data-scroll-target="#importação-dos-dados-e-preparação"><span class="header-section-number">6.1</span> Importação dos Dados e Preparação</a></li>
-  <li><a href="#análise-exploratória-e-normalização" id="toc-análise-exploratória-e-normalização" class="nav-link" data-scroll-target="#análise-exploratória-e-normalização"><span class="header-section-number">6.2</span> Análise Exploratória e Normalização</a></li>
-  <li><a href="#análise-de-componentes-principais-pca" id="toc-análise-de-componentes-principais-pca" class="nav-link" data-scroll-target="#análise-de-componentes-principais-pca"><span class="header-section-number">6.3</span> Análise de Componentes Principais (PCA)</a></li>
-  <li><a href="#heatmap-mapa-de-calor" id="toc-heatmap-mapa-de-calor" class="nav-link" data-scroll-target="#heatmap-mapa-de-calor"><span class="header-section-number">6.4</span> Heatmap (Mapa de Calor)</a></li>
+  <li><a href="#importação-dos-dados-e-preparação" id="toc-importação-dos-dados-e-preparação" class="nav-link" data-scroll-target="#importação-dos-dados-e-preparação"><span class="header-section-number">7.1</span> Importação dos Dados e Preparação</a></li>
+  <li><a href="#análise-exploratória-e-normalização" id="toc-análise-exploratória-e-normalização" class="nav-link" data-scroll-target="#análise-exploratória-e-normalização"><span class="header-section-number">7.2</span> Análise Exploratória e Normalização</a></li>
+  <li><a href="#análise-de-componentes-principais-pca" id="toc-análise-de-componentes-principais-pca" class="nav-link" data-scroll-target="#análise-de-componentes-principais-pca"><span class="header-section-number">7.3</span> Análise de Componentes Principais (PCA)</a></li>
+  <li><a href="#heatmap-mapa-de-calor" id="toc-heatmap-mapa-de-calor" class="nav-link" data-scroll-target="#heatmap-mapa-de-calor"><span class="header-section-number">7.4</span> Heatmap (Mapa de Calor)</a></li>
   </ul></li>
-  <li><a href="#perguntas-para-discussão" id="toc-perguntas-para-discussão" class="nav-link" data-scroll-target="#perguntas-para-discussão"><span class="header-section-number">7</span> Perguntas para Discussão</a>
+  <li><a href="#parte-4-quem-regula-os-genes-diferenciais" id="toc-parte-4-quem-regula-os-genes-diferenciais" class="nav-link" data-scroll-target="#parte-4-quem-regula-os-genes-diferenciais"><span class="header-section-number">8</span> Parte 4 – Quem regula os genes diferenciais?</a></li>
+  <li><a href="#perguntas-para-discussão" id="toc-perguntas-para-discussão" class="nav-link" data-scroll-target="#perguntas-para-discussão"><span class="header-section-number">9</span> Perguntas para Discussão</a>
   <ul class="collapse">
-  <li><a href="#quais-amostras-são-mais-semelhantes" id="toc-quais-amostras-são-mais-semelhantes" class="nav-link" data-scroll-target="#quais-amostras-são-mais-semelhantes"><span class="header-section-number">7.1</span> Quais amostras são mais semelhantes?</a></li>
-  <li><a href="#existem-outliers" id="toc-existem-outliers" class="nav-link" data-scroll-target="#existem-outliers"><span class="header-section-number">7.2</span> Existem outliers?</a></li>
-  <li><a href="#dicas" id="toc-dicas" class="nav-link" data-scroll-target="#dicas"><span class="header-section-number">7.3</span> Dicas</a></li>
+  <li><a href="#quais-amostras-são-mais-semelhantes" id="toc-quais-amostras-são-mais-semelhantes" class="nav-link" data-scroll-target="#quais-amostras-são-mais-semelhantes"><span class="header-section-number">9.1</span> Quais amostras são mais semelhantes?</a></li>
+  <li><a href="#existem-outliers" id="toc-existem-outliers" class="nav-link" data-scroll-target="#existem-outliers"><span class="header-section-number">9.2</span> Existem outliers?</a></li>
+  <li><a href="#dicas" id="toc-dicas" class="nav-link" data-scroll-target="#dicas"><span class="header-section-number">9.3</span> Dicas</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -659,7 +673,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -788,24 +802,54 @@ document.addEventListener('DOMContentLoaded', function () {
 <p>Capacitar os alunos a realizar uma análise de expressão gênica completa, desde a quantificação de reads até a identificação de genes diferencialmente expressos, passando pela normalização e análise exploratória dos dados.</p>
 <hr>
 </section>
-<section id="parte-1-quantificação-com-featurecounts" class="level2" data-number="4">
-<h2 data-number="4" class="anchored" data-anchor-id="parte-1-quantificação-com-featurecounts"><span class="header-section-number">4</span> Parte 1 – Quantificação com featureCounts</h2>
-<section id="introdução-1" class="level3" data-number="4.1">
-<h3 data-number="4.1" class="anchored" data-anchor-id="introdução-1"><span class="header-section-number">4.1</span> Introdução</h3>
+<section id="arquivos-de-entrada" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="arquivos-de-entrada"><span class="header-section-number">4</span> Arquivos de Entrada</h2>
+<p>São os BAMs gerados na Prática 6: RNA-seq de <em>E. coli</em> K-12 MG1655 em 3 condições (<strong>Control</strong>, <strong>HDA2mM</strong> e <strong>HDA13mM</strong>, ou seja, sem tratamento e com 2 mM e 13 mM de 10-HDA), com 3 réplicas cada.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivos na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual, tudo está em <code>~/pratica07/</code>. Assim, você pode fazer esta prática mesmo que não tenha terminado a Prática 6:</p>
+<ul>
+<li><code>bams/</code>: 9 BAMs ordenados e indexados (<code>Control_1.bam</code> … <code>HDA2mM_3.bam</code>), gerados com o pipeline da Prática 6 (reads trimadas e HISAT2).</li>
+<li><code>ecoli_MG1655.gtf</code>: anotação dos genes de <em>E. coli</em> MG1655 (NCBI RefSeq). Cada gene tem uma linha <code>exon</code>, e <code>gene_id</code> é o identificador <em>locus tag</em> (ex.: <code>b2699</code> = <em>recA</em>).</li>
+<li><code>amostras.tsv</code>: tabela com o nome da amostra, a condição e o acesso no SRA.</li>
+<li><code>rede_regulatoria_ecoli.csv</code>: rede de regulação transcricional de <em>E. coli</em> (regulador → gene alvo), usada na Parte 4.</li>
+<li><code>resultados_prontos/counts.txt</code>: a matriz de contagens já gerada pelo featureCounts. Use-a para seguir para a Parte 2 se a Parte 1 der erro.</li>
+</ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica07</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> bams/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<hr>
+</section>
+<section id="parte-1-quantificação-com-featurecounts" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="parte-1-quantificação-com-featurecounts"><span class="header-section-number">5</span> Parte 1 – Quantificação com featureCounts</h2>
+<section id="introdução-1" class="level3" data-number="5.1">
+<h3 data-number="5.1" class="anchored" data-anchor-id="introdução-1"><span class="header-section-number">5.1</span> Introdução</h3>
 <p>O <code>featureCounts</code> faz parte do pacote <strong>subread</strong> e é uma ferramenta para quantificar <em>reads</em> mapeados em regiões genômicas (genes, exons, etc.). Este programa conta o número de <em>reads</em> que se sobrepõem a cada <em>feature</em> (gene) no arquivo de anotação.</p>
 </section>
-<section id="comando-básico" class="level3" data-number="4.2">
-<h3 data-number="4.2" class="anchored" data-anchor-id="comando-básico"><span class="header-section-number">4.2</span> Comando Básico</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemplo de comando para gerar a matriz de contagens</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">featureCounts</span> <span class="at">-a</span> annotation.gtf <span class="dt">\</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>              <span class="at">-o</span> counts.txt <span class="dt">\</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">-t</span> exon <span class="dt">\</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">-g</span> gene_id <span class="dt">\</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">-s</span> 0 <span class="dt">\</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">-p</span> <span class="dt">\</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">-T</span> 4 <span class="dt">\</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>              sample1.bam sample2.bam sample3.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="comando-básico" class="level3" data-number="5.2">
+<h3 data-number="5.2" class="anchored" data-anchor-id="comando-básico"><span class="header-section-number">5.2</span> Comando Básico</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemplo de comando para gerar a matriz de contagens</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica07</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">featureCounts</span> <span class="at">-a</span> ecoli_MG1655.gtf <span class="dt">\</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>              <span class="at">-o</span> counts.txt <span class="dt">\</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>              <span class="at">-t</span> exon <span class="dt">\</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>              <span class="at">-g</span> gene_id <span class="dt">\</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>              <span class="at">-s</span> 2 <span class="dt">\</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>              <span class="at">-p</span> <span class="at">--countReadPairs</span> <span class="dt">\</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>              <span class="at">-T</span> 4 <span class="dt">\</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>              bams/Control_1.bam bams/Control_2.bam bams/Control_3.bam <span class="dt">\</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>              bams/HDA13mM_1.bam bams/HDA13mM_2.bam bams/HDA13mM_3.bam <span class="dt">\</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>              bams/HDA2mM_1.bam bams/HDA2mM_2.bam bams/HDA2mM_3.bam</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Explicação das opções:</strong></p>
 <table class="caption-top table">
 <colgroup>
@@ -837,21 +881,25 @@ document.addEventListener('DOMContentLoaded', function () {
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><code>-s</code></td>
-<td style="text-align: left;">Strand-specific: 0 (unstranded), 1 (stranded), 2 (reversely stranded).</td>
+<td style="text-align: left;">Strand-specific: 0 (unstranded), 1 (stranded), 2 (reversely stranded). Estes dados são <em>reversely stranded</em> (<code>-s 2</code>). Experimente <code>-s 0</code> e <code>-s 1</code> e compare a linha <code>Assigned</code> do sumário.</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><code>-p</code></td>
-<td style="text-align: left;">Contar fragmentos (útil para dados paired-end).</td>
+<td style="text-align: left;">Indica que os dados são paired-end.</td>
 </tr>
 <tr class="odd">
+<td style="text-align: left;"><code>--countReadPairs</code></td>
+<td style="text-align: left;">Conta <strong>fragmentos</strong> (pares de reads) em vez de reads individuais. Obrigatório junto com <code>-p</code> a partir do subread 2.0.2.</td>
+</tr>
+<tr class="even">
 <td style="text-align: left;"><code>-T</code></td>
 <td style="text-align: left;">Número de threads (para acelerar).</td>
 </tr>
 </tbody>
 </table>
 </section>
-<section id="atividade-prática" class="level3" data-number="4.3">
-<h3 data-number="4.3" class="anchored" data-anchor-id="atividade-prática"><span class="header-section-number">4.3</span> Atividade Prática</h3>
+<section id="atividade-prática" class="level3" data-number="5.3">
+<h3 data-number="5.3" class="anchored" data-anchor-id="atividade-prática"><span class="header-section-number">5.3</span> Atividade Prática</h3>
 <ul>
 <li>Navegar até o diretório com os arquivos BAM.</li>
 <li>Executar o <code>featureCounts</code> com os parâmetros adequados para o experimento.</li>
@@ -859,8 +907,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><strong>Dica:</strong> usar <code>less -S counts.txt</code> para visualizar a matriz.</li>
 </ul>
 </section>
-<section id="arquivos-de-saída" class="level3" data-number="4.4">
-<h3 data-number="4.4" class="anchored" data-anchor-id="arquivos-de-saída"><span class="header-section-number">4.4</span> Arquivos de Saída</h3>
+<section id="arquivos-de-saída" class="level3" data-number="5.4">
+<h3 data-number="5.4" class="anchored" data-anchor-id="arquivos-de-saída"><span class="header-section-number">5.4</span> Arquivos de Saída</h3>
 <ul>
 <li>O arquivo principal (<code>counts.txt</code>) contém:
 <ul>
@@ -872,10 +920,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <hr>
 </section>
 </section>
-<section id="parte-2-normalização" class="level2" data-number="5">
-<h2 data-number="5" class="anchored" data-anchor-id="parte-2-normalização"><span class="header-section-number">5</span> Parte 2 – Normalização</h2>
-<section id="contagens-brutas-raw-counts" class="level3" data-number="5.1">
-<h3 data-number="5.1" class="anchored" data-anchor-id="contagens-brutas-raw-counts"><span class="header-section-number">5.1</span> Contagens Brutas (Raw Counts)</h3>
+<section id="parte-2-normalização" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="parte-2-normalização"><span class="header-section-number">6</span> Parte 2 – Normalização</h2>
+<section id="contagens-brutas-raw-counts" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="contagens-brutas-raw-counts"><span class="header-section-number">6.1</span> Contagens Brutas (Raw Counts)</h3>
 <ul>
 <li>São os números inteiros gerados pelo <code>featureCounts</code>.</li>
 <li><strong>Problemas:</strong>
@@ -886,16 +934,16 @@ document.addEventListener('DOMContentLoaded', function () {
 </ul></li>
 </ul>
 </section>
-<section id="library-size" class="level3" data-number="5.2">
-<h3 data-number="5.2" class="anchored" data-anchor-id="library-size"><span class="header-section-number">5.2</span> Library Size</h3>
+<section id="library-size" class="level3" data-number="6.2">
+<h3 data-number="6.2" class="anchored" data-anchor-id="library-size"><span class="header-section-number">6.2</span> Library Size</h3>
 <ul>
 <li>É o número total de reads mapeados em uma amostra.</li>
 <li>Se a library size é maior em uma amostra, as contagens brutas tendem a ser maiores, mesmo que a expressão relativa seja a mesma.</li>
 <li><strong>Exemplo:</strong> Amostra A com 20M reads e Amostra B com 30M reads. Um gene com 1000 reads em A pode ter 1500 reads em B, mas a expressão é a mesma.</li>
 </ul>
 </section>
-<section id="normalização" class="level3" data-number="5.3">
-<h3 data-number="5.3" class="anchored" data-anchor-id="normalização"><span class="header-section-number">5.3</span> Normalização</h3>
+<section id="normalização" class="level3" data-number="6.3">
+<h3 data-number="6.3" class="anchored" data-anchor-id="normalização"><span class="header-section-number">6.3</span> Normalização</h3>
 <ul>
 <li>É o processo de ajustar os dados para remover efeitos técnicos e permitir comparações biológicas válidas.</li>
 <li><strong>Métodos comuns:</strong>
@@ -909,172 +957,261 @@ document.addEventListener('DOMContentLoaded', function () {
 <hr>
 </section>
 </section>
-<section id="parte-3-análise-com-deseq2" class="level2" data-number="6">
-<h2 data-number="6" class="anchored" data-anchor-id="parte-3-análise-com-deseq2"><span class="header-section-number">6</span> Parte 3 – Análise com DESeq2</h2>
-<section id="importação-dos-dados-e-preparação" class="level3" data-number="6.1">
-<h3 data-number="6.1" class="anchored" data-anchor-id="importação-dos-dados-e-preparação"><span class="header-section-number">6.1</span> Importação dos Dados e Preparação</h3>
-<section id="roteiro-no-rrstudio" class="level4" data-number="6.1.1">
-<h4 data-number="6.1.1" class="anchored" data-anchor-id="roteiro-no-rrstudio"><span class="header-section-number">6.1.1</span> Roteiro no R/RStudio:</h4>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Carregar os pacotes</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RColorBrewer)</span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Definir o diretório de trabalho (caminho para a pasta com os dados)</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"caminho/para/seu/diretorio"</span>)</span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Importar a matriz de contagens gerada pelo featureCounts</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Pular as primeiras linhas (1) que contêm o cabeçalho de sumário</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>countData <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"counts.txt"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">skip =</span> <span class="dv">1</span>)</span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Remover as colunas de metadados, mantendo apenas as colunas de contagens</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co"># As colunas de metadados são: Chr, Start, End, Strand, Length</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>countData <span class="ot">&lt;-</span> countData[, <span class="dv">6</span><span class="sc">:</span><span class="fu">ncol</span>(countData)]  <span class="co"># Ajuste o índice se necessário</span></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Renomear as colunas para nomes mais curtos (opcional)</span></span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(countData) <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">".bam"</span>, <span class="st">""</span>, <span class="fu">colnames</span>(countData)) <span class="co"># Remove .bam</span></span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Criar o colData (informações sobre as amostras)</span></span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Exemplo: 3 condições (A, B, C) com 3 réplicas cada</span></span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"A"</span>, <span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"B"</span>, <span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"C"</span>, <span class="dv">3</span>)))</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>colData <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">colnames</span>(countData), <span class="at">condition =</span> condition)</span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Verificar se a ordem das colunas está correta</span></span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(<span class="fu">rownames</span>(colData) <span class="sc">==</span> <span class="fu">colnames</span>(countData)) <span class="co"># Deve retornar TRUE</span></span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Criar o objeto DESeqDataSet (dds)</span></span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(<span class="at">countData =</span> countData,</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>                              <span class="at">colData =</span> colData,</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>                              <span class="at">design =</span> <span class="sc">~</span> condition)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
-</section>
-</section>
-<section id="análise-exploratória-e-normalização" class="level3" data-number="6.2">
-<h3 data-number="6.2" class="anchored" data-anchor-id="análise-exploratória-e-normalização"><span class="header-section-number">6.2</span> Análise Exploratória e Normalização</h3>
+<section id="parte-3-análise-com-deseq2" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="parte-3-análise-com-deseq2"><span class="header-section-number">7</span> Parte 3 – Análise com DESeq2</h2>
+<section id="importação-dos-dados-e-preparação" class="level3" data-number="7.1">
+<h3 data-number="7.1" class="anchored" data-anchor-id="importação-dos-dados-e-preparação"><span class="header-section-number">7.1</span> Importação dos Dados e Preparação</h3>
+<section id="roteiro-no-rrstudio" class="level4" data-number="7.1.1">
+<h4 data-number="7.1.1" class="anchored" data-anchor-id="roteiro-no-rrstudio"><span class="header-section-number">7.1.1</span> Roteiro no R/RStudio:</h4>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Aplicar o pré-filtro: remover genes com poucas contagens</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Mantém genes com pelo menos 10 reads no total</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">counts</span>(dds)) <span class="sc">&gt;=</span> <span class="dv">10</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> dds[keep, ]</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Carregar os pacotes</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(DESeq2)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(RColorBrewer)</span>
 <span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Executar o DESeq2 (estima os size factors, dispersão e faz o teste)</span></span>
-<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> DESeq2<span class="sc">::</span><span class="fu">DESeq</span>(dds)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Definir o diretório de trabalho (caminho para a pasta com os dados)</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="fu">setwd</span>(<span class="st">"~/pratica07"</span>)</span>
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Extrair os dados normalizados (rlog ou vst)</span></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Importar a matriz de contagens gerada pelo featureCounts</span></span>
 <span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># rlog = regularized log transformation, melhor para amostras com poucas réplicas</span></span>
-<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>rld <span class="ot">&lt;-</span> <span class="fu">rlog</span>(dds, <span class="at">blind =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Pular as primeiras linhas (1) que contêm o cabeçalho de sumário</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a>countData <span class="ot">&lt;-</span> <span class="fu">read.table</span>(<span class="st">"counts.txt"</span>, <span class="at">header =</span> <span class="cn">TRUE</span>, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">skip =</span> <span class="dv">1</span>)</span>
 <span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a><span class="co"># vsd &lt;- vst(dds, blind = FALSE) # Alternativa mais rápida para muitos dados</span></span>
-<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a><span class="co"># Remover as colunas de metadados, mantendo apenas as colunas de contagens</span></span>
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Extrair os resultados (comparações)</span></span>
-<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Por padrão, a comparação é com a primeira condição em levels(condition)</span></span>
-<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">results</span>(dds, <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">"condition"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>)) <span class="co"># Comparar B vs A</span></span>
-<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordenar por p-valor</span></span>
-<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a>resOrdered <span class="ot">&lt;-</span> res[<span class="fu">order</span>(res<span class="sc">$</span>pvalue),]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a><span class="co"># As colunas de metadados são: Chr, Start, End, Strand, Length</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a>countData <span class="ot">&lt;-</span> countData[, <span class="dv">6</span><span class="sc">:</span><span class="fu">ncol</span>(countData)]  <span class="co"># Ajuste o índice se necessário</span></span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Renomear as colunas para nomes mais curtos (opcional)</span></span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a><span class="co"># O featureCounts usa o caminho do arquivo como nome da coluna (ex.: "bams.Control_1.bam")</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(countData) <span class="ot">&lt;-</span> <span class="fu">gsub</span>(<span class="st">"^bams</span><span class="sc">\\</span><span class="st">.|_sorted|</span><span class="sc">\\</span><span class="st">.bam$"</span>, <span class="st">""</span>, <span class="fu">colnames</span>(countData))</span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(countData)</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Criar o colData (informações sobre as amostras)</span></span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a><span class="co"># 3 condições com 3 réplicas cada, na mesma ordem das colunas do counts.txt</span></span>
+<span id="cb3-34"><a href="#cb3-34" aria-hidden="true" tabindex="-1"></a>condition <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">c</span>(<span class="fu">rep</span>(<span class="st">"Control"</span>, <span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"HDA13mM"</span>, <span class="dv">3</span>), <span class="fu">rep</span>(<span class="st">"HDA2mM"</span>, <span class="dv">3</span>)),</span>
+<span id="cb3-35"><a href="#cb3-35" aria-hidden="true" tabindex="-1"></a>                    <span class="at">levels =</span> <span class="fu">c</span>(<span class="st">"Control"</span>, <span class="st">"HDA2mM"</span>, <span class="st">"HDA13mM"</span>))</span>
+<span id="cb3-36"><a href="#cb3-36" aria-hidden="true" tabindex="-1"></a>colData <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">row.names =</span> <span class="fu">colnames</span>(countData), <span class="at">condition =</span> condition)</span>
+<span id="cb3-37"><a href="#cb3-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-38"><a href="#cb3-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-39"><a href="#cb3-39" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Verificar se a ordem das colunas está correta</span></span>
+<span id="cb3-40"><a href="#cb3-40" aria-hidden="true" tabindex="-1"></a><span class="fu">all</span>(<span class="fu">rownames</span>(colData) <span class="sc">==</span> <span class="fu">colnames</span>(countData)) <span class="co"># Deve retornar TRUE</span></span>
+<span id="cb3-41"><a href="#cb3-41" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-42"><a href="#cb3-42" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-43"><a href="#cb3-43" aria-hidden="true" tabindex="-1"></a><span class="co"># 7. Criar o objeto DESeqDataSet (dds)</span></span>
+<span id="cb3-44"><a href="#cb3-44" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> <span class="fu">DESeqDataSetFromMatrix</span>(<span class="at">countData =</span> countData,</span>
+<span id="cb3-45"><a href="#cb3-45" aria-hidden="true" tabindex="-1"></a>                              <span class="at">colData =</span> colData,</span>
+<span id="cb3-46"><a href="#cb3-46" aria-hidden="true" tabindex="-1"></a>                              <span class="at">design =</span> <span class="sc">~</span> condition)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="análise-de-componentes-principais-pca" class="level3" data-number="6.3">
-<h3 data-number="6.3" class="anchored" data-anchor-id="análise-de-componentes-principais-pca"><span class="header-section-number">6.3</span> Análise de Componentes Principais (PCA)</h3>
+</section>
+<section id="análise-exploratória-e-normalização" class="level3" data-number="7.2">
+<h3 data-number="7.2" class="anchored" data-anchor-id="análise-exploratória-e-normalização"><span class="header-section-number">7.2</span> Análise Exploratória e Normalização</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Plotar PCA usando o plotPCA do DESeq2</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>pca_data <span class="ot">&lt;-</span> <span class="fu">plotPCA</span>(rld, <span class="at">intgroup =</span> <span class="st">"condition"</span>, <span class="at">returnData =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>percentVar <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">attr</span>(pca_data, <span class="st">"percentVar"</span>))</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Criar um gráfico mais bonito com ggplot2</span></span>
-<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>pca_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pca_data, <span class="fu">aes</span>(PC1, PC2, <span class="at">color =</span> condition)) <span class="sc">+</span></span>
-<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlab</span>(<span class="fu">paste0</span>(<span class="st">"PC1: "</span>, percentVar[<span class="dv">1</span>], <span class="st">"% variance"</span>)) <span class="sc">+</span></span>
-<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ylab</span>(<span class="fu">paste0</span>(<span class="st">"PC2: "</span>, percentVar[<span class="dv">2</span>], <span class="st">"% variance"</span>)) <span class="sc">+</span></span>
-<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
-<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggtitle</span>(<span class="st">"PCA - Amostras"</span>) <span class="sc">+</span></span>
-<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_fixed</span>() <span class="co"># Mantém a proporção dos eixos</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(pca_plot)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Aplicar o pré-filtro: remover genes com poucas contagens</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Mantém genes com pelo menos 10 reads no total</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(<span class="fu">counts</span>(dds)) <span class="sc">&gt;=</span> <span class="dv">10</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> dds[keep, ]</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Executar o DESeq2 (estima os size factors, dispersão e faz o teste)</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>dds <span class="ot">&lt;-</span> DESeq2<span class="sc">::</span><span class="fu">DESeq</span>(dds)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Extrair os dados normalizados (rlog ou vst)</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="co"># rlog = regularized log transformation, melhor para amostras com poucas réplicas</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>rld <span class="ot">&lt;-</span> <span class="fu">rlog</span>(dds, <span class="at">blind =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Salvar o gráfico</span></span>
-<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"pca_plot.png"</span>, pca_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a><span class="co"># vsd &lt;- vst(dds, blind = FALSE) # Alternativa mais rápida para muitos dados</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Extrair os resultados (comparações)</span></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Por padrão, a comparação é com a primeira condição em levels(condition)</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>res <span class="ot">&lt;-</span> <span class="fu">results</span>(dds, <span class="at">contrast =</span> <span class="fu">c</span>(<span class="st">"condition"</span>, <span class="st">"HDA13mM"</span>, <span class="st">"Control"</span>)) <span class="co"># 13 mM vs controle</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordenar por p-valor</span></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>resOrdered <span class="ot">&lt;-</span> res[<span class="fu">order</span>(res<span class="sc">$</span>pvalue),]</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
-<section id="heatmap-mapa-de-calor" class="level3" data-number="6.4">
-<h3 data-number="6.4" class="anchored" data-anchor-id="heatmap-mapa-de-calor"><span class="header-section-number">6.4</span> Heatmap (Mapa de Calor)</h3>
+<section id="análise-de-componentes-principais-pca" class="level3" data-number="7.3">
+<h3 data-number="7.3" class="anchored" data-anchor-id="análise-de-componentes-principais-pca"><span class="header-section-number">7.3</span> Análise de Componentes Principais (PCA)</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Selecionar os genes mais variáveis</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular a variância de cada gene nos dados transformados (rld)</span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>topVarGenes <span class="ot">&lt;-</span> <span class="fu">head</span>(<span class="fu">order</span>(<span class="fu">rowVars</span>(<span class="fu">assay</span>(rld)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>), <span class="dv">30</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Plotar PCA usando o plotPCA do DESeq2</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>pca_data <span class="ot">&lt;-</span> <span class="fu">plotPCA</span>(rld, <span class="at">intgroup =</span> <span class="st">"condition"</span>, <span class="at">returnData =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>percentVar <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">attr</span>(pca_data, <span class="st">"percentVar"</span>))</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Extrair a matriz de expressão para esses genes</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> <span class="fu">assay</span>(rld)[topVarGenes, ]</span>
-<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Padronizar os dados (escore z) para melhor visualização</span></span>
-<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> mat <span class="sc">-</span> <span class="fu">rowMeans</span>(mat)</span>
-<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> mat <span class="sc">/</span> <span class="fu">rowSds</span>(mat)  <span class="co"># Função rowSds do matrixStats, ou use: rowSds = apply(mat,1,sd)</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Criar um gráfico mais bonito com ggplot2</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>pca_plot <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(pca_data, <span class="fu">aes</span>(PC1, PC2, <span class="at">color =</span> condition)) <span class="sc">+</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>    <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">xlab</span>(<span class="fu">paste0</span>(<span class="st">"PC1: "</span>, percentVar[<span class="dv">1</span>], <span class="st">"% variance"</span>)) <span class="sc">+</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ylab</span>(<span class="fu">paste0</span>(<span class="st">"PC2: "</span>, percentVar[<span class="dv">2</span>], <span class="st">"% variance"</span>)) <span class="sc">+</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">theme_minimal</span>() <span class="sc">+</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>    <span class="fu">ggtitle</span>(<span class="st">"PCA - Amostras"</span>) <span class="sc">+</span></span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">coord_fixed</span>() <span class="co"># Mantém a proporção dos eixos</span></span>
 <span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternativa sem pacote adicional:</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(pca_plot)</span>
 <span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="co"># mat &lt;- t(scale(t(mat))) # Isso padroniza as linhas</span></span>
-<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Definir a anotação das colunas (condições)</span></span>
-<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>annotation_col <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Condition =</span> <span class="fu">colData</span>(dds)<span class="sc">$</span>condition)</span>
-<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(annotation_col) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(mat)</span>
-<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Definir cores</span></span>
-<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>ann_colors <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Condition =</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="st">"#1B9E77"</span>, <span class="at">B =</span> <span class="st">"#D95F02"</span>, <span class="at">C =</span> <span class="st">"#7570B3"</span>))</span>
-<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Plotar o heatmap</span></span>
-<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(mat,</span>
-<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">annotation_col =</span> annotation_col,</span>
-<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>         <span class="at">annotation_colors =</span> ann_colors,</span>
-<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="st">"Heatmap - Top 30 Genes Mais Variáveis"</span>,</span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>         <span class="at">fontsize_row =</span> <span class="dv">8</span>,</span>
-<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>         <span class="at">fontsize_col =</span> <span class="dv">10</span>,</span>
-<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>         <span class="at">scale =</span> <span class="st">"none"</span>, <span class="co"># Já padronizamos</span></span>
-<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>         <span class="at">cluster_rows =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>         <span class="at">cluster_cols =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>         <span class="at">show_rownames =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>         <span class="at">show_colnames =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>         <span class="at">color =</span> <span class="fu">colorRampPalette</span>(<span class="fu">rev</span>(<span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">7</span>, <span class="at">name =</span> <span class="st">"RdBu"</span>)))(<span class="dv">100</span>),</span>
-<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>         <span class="at">filename =</span> <span class="st">"heatmap_top30.png"</span> <span class="co"># Salva como arquivo</span></span>
-<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Salvar o gráfico</span></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="st">"pca_plot.png"</span>, pca_plot, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">300</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="heatmap-mapa-de-calor" class="level3" data-number="7.4">
+<h3 data-number="7.4" class="anchored" data-anchor-id="heatmap-mapa-de-calor"><span class="header-section-number">7.4</span> Heatmap (Mapa de Calor)</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Selecionar os genes mais variáveis</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcular a variância de cada gene nos dados transformados (rld)</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>topVarGenes <span class="ot">&lt;-</span> <span class="fu">head</span>(<span class="fu">order</span>(<span class="fu">rowVars</span>(<span class="fu">assay</span>(rld)), <span class="at">decreasing =</span> <span class="cn">TRUE</span>), <span class="dv">30</span>)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Extrair a matriz de expressão para esses genes</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> <span class="fu">assay</span>(rld)[topVarGenes, ]</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Padronizar os dados (escore z) para melhor visualização</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> mat <span class="sc">-</span> <span class="fu">rowMeans</span>(mat)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> mat <span class="sc">/</span> <span class="fu">rowSds</span>(mat)  <span class="co"># Função rowSds do matrixStats, ou use: rowSds = apply(mat,1,sd)</span></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a><span class="co"># Alternativa sem pacote adicional:</span></span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a><span class="co"># mat &lt;- t(scale(t(mat))) # Isso padroniza as linhas</span></span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Definir a anotação das colunas (condições)</span></span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a>annotation_col <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Condition =</span> <span class="fu">colData</span>(dds)<span class="sc">$</span>condition)</span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(annotation_col) <span class="ot">&lt;-</span> <span class="fu">colnames</span>(mat)</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a><span class="co"># 5. Definir cores</span></span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>ann_colors <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">Condition =</span> <span class="fu">c</span>(<span class="at">Control =</span> <span class="st">"#1B9E77"</span>, <span class="at">HDA2mM =</span> <span class="st">"#D95F02"</span>, <span class="at">HDA13mM =</span> <span class="st">"#7570B3"</span>))</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a><span class="co"># 6. Plotar o heatmap</span></span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(mat,</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>         <span class="at">annotation_col =</span> annotation_col,</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>         <span class="at">annotation_colors =</span> ann_colors,</span>
+<span id="cb6-34"><a href="#cb6-34" aria-hidden="true" tabindex="-1"></a>         <span class="at">main =</span> <span class="st">"Heatmap - Top 30 Genes Mais Variáveis"</span>,</span>
+<span id="cb6-35"><a href="#cb6-35" aria-hidden="true" tabindex="-1"></a>         <span class="at">fontsize_row =</span> <span class="dv">8</span>,</span>
+<span id="cb6-36"><a href="#cb6-36" aria-hidden="true" tabindex="-1"></a>         <span class="at">fontsize_col =</span> <span class="dv">10</span>,</span>
+<span id="cb6-37"><a href="#cb6-37" aria-hidden="true" tabindex="-1"></a>         <span class="at">scale =</span> <span class="st">"none"</span>, <span class="co"># Já padronizamos</span></span>
+<span id="cb6-38"><a href="#cb6-38" aria-hidden="true" tabindex="-1"></a>         <span class="at">cluster_rows =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-39"><a href="#cb6-39" aria-hidden="true" tabindex="-1"></a>         <span class="at">cluster_cols =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-40"><a href="#cb6-40" aria-hidden="true" tabindex="-1"></a>         <span class="at">show_rownames =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-41"><a href="#cb6-41" aria-hidden="true" tabindex="-1"></a>         <span class="at">show_colnames =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb6-42"><a href="#cb6-42" aria-hidden="true" tabindex="-1"></a>         <span class="at">color =</span> <span class="fu">colorRampPalette</span>(<span class="fu">rev</span>(<span class="fu">brewer.pal</span>(<span class="at">n =</span> <span class="dv">7</span>, <span class="at">name =</span> <span class="st">"RdBu"</span>)))(<span class="dv">100</span>),</span>
+<span id="cb6-43"><a href="#cb6-43" aria-hidden="true" tabindex="-1"></a>         <span class="at">filename =</span> <span class="st">"heatmap_top30.png"</span> <span class="co"># Salva como arquivo</span></span>
+<span id="cb6-44"><a href="#cb6-44" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
-<section id="perguntas-para-discussão" class="level2" data-number="7">
-<h2 data-number="7" class="anchored" data-anchor-id="perguntas-para-discussão"><span class="header-section-number">7</span> Perguntas para Discussão</h2>
-<section id="quais-amostras-são-mais-semelhantes" class="level3" data-number="7.1">
-<h3 data-number="7.1" class="anchored" data-anchor-id="quais-amostras-são-mais-semelhantes"><span class="header-section-number">7.1</span> Quais amostras são mais semelhantes?</h3>
-<p><strong>Como responder:</strong> - <strong>Observando o PCA:</strong> As amostras que aparecem mais próximas umas das outras no gráfico de PCA são as mais semelhantes em termos de perfil de expressão gênica global. - <strong>Observando o Heatmap:</strong> Agrupamentos (clusters) no dendrograma indicam semelhança. Amostras no mesmo cluster ou com padrão de cores similar são mais semelhantes. - <strong>Esperado:</strong> As réplicas biológicas da mesma condição devem agrupar-se próximas. - <strong>Interpretação:</strong> Se as amostras A1, A2, A3 estão agrupadas, isso indica alta reprodutibilidade. Se uma amostra A3 está mais próxima das amostras B, pode indicar um problema (ex: erro de rotulagem, contaminação, ou variação biológica real).</p>
+<section id="parte-4-quem-regula-os-genes-diferenciais" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="parte-4-quem-regula-os-genes-diferenciais"><span class="header-section-number">8</span> Parte 4 – Quem regula os genes diferenciais?</h2>
+<p>Uma lista de genes diferencialmente expressos é o <strong>efeito</strong>. A pergunta seguinte é a <strong>causa</strong>: quais reguladores de transcrição foram ativados ou desativados pelo tratamento?</p>
+<p>Para responder, usamos a rede regulatória de <em>E. coli</em> (arquivo <code>rede_regulatoria_ecoli.csv</code>, compilada a partir do <a href="https://regulondb.ccg.unam.mx">RegulonDB</a> pelo projeto PRECISE; Sastry <em>et al.</em>, 2019). Cada linha liga um <strong>regulador</strong> (por exemplo, <code>fur</code>, <code>crp</code>, <code>fnr</code>) a um <strong>gene alvo</strong>, com o efeito: ativação (<code>+</code>), repressão (<code>-</code>) ou ambos (<code>+-</code>).</p>
+<p>Para cada regulador, perguntamos: os alvos dele aparecem na lista de genes induzidos mais do que o esperado por acaso? É o mesmo raciocínio da análise de enriquecimento de GO, com o teste hipergeométrico.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. Separar os genes diferencialmente expressos (13 mM vs controle)</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(res)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>res_df <span class="ot">&lt;-</span> res_df[<span class="sc">!</span><span class="fu">is.na</span>(res_df<span class="sc">$</span>padj), ]</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>genes_up   <span class="ot">&lt;-</span> <span class="fu">rownames</span>(res_df)[res_df<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> res_df<span class="sc">$</span>log2FoldChange <span class="sc">&gt;</span>  <span class="dv">1</span>]</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>genes_down <span class="ot">&lt;-</span> <span class="fu">rownames</span>(res_df)[res_df<span class="sc">$</span>padj <span class="sc">&lt;</span> <span class="fl">0.05</span> <span class="sc">&amp;</span> res_df<span class="sc">$</span>log2FoldChange <span class="sc">&lt;</span> <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>universo   <span class="ot">&lt;-</span> <span class="fu">rownames</span>(res_df)   <span class="co"># todos os genes testados</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Induzidos:"</span>, <span class="fu">length</span>(genes_up), <span class="st">"| Reprimidos:"</span>, <span class="fu">length</span>(genes_down), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. Carregar a rede regulatória de E. coli (regulador -&gt; gene alvo)</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>rede <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"rede_regulatoria_ecoli.csv"</span>)</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(rede)</span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>rede <span class="ot">&lt;-</span> rede[rede<span class="sc">$</span>gene_id <span class="sc">%in%</span> universo, ]</span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a><span class="co"># 3. Para cada regulador: os alvos dele estão super-representados na lista?</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a><span class="co">#    (teste hipergeométrico, o mesmo usado na análise de enriquecimento de GO)</span></span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>enriquecimento_reguladores <span class="ot">&lt;-</span> <span class="cf">function</span>(lista, rede, universo) {</span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  resultado <span class="ot">&lt;-</span> <span class="fu">lapply</span>(<span class="fu">split</span>(rede<span class="sc">$</span>gene_id, rede<span class="sc">$</span>regulador), <span class="cf">function</span>(alvos) {</span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>    alvos <span class="ot">&lt;-</span> <span class="fu">unique</span>(alvos)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>    k <span class="ot">&lt;-</span> <span class="fu">sum</span>(alvos <span class="sc">%in%</span> lista)                  <span class="co"># alvos que estão na lista</span></span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>    p <span class="ot">&lt;-</span> <span class="fu">phyper</span>(k <span class="sc">-</span> <span class="dv">1</span>, <span class="fu">length</span>(alvos), <span class="fu">length</span>(universo) <span class="sc">-</span> <span class="fu">length</span>(alvos),</span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>                <span class="fu">length</span>(lista), <span class="at">lower.tail =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>    <span class="fu">data.frame</span>(<span class="at">n_alvos =</span> <span class="fu">length</span>(alvos), <span class="at">na_lista =</span> k, <span class="at">p =</span> p)</span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>  resultado <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, resultado)</span>
+<span id="cb7-27"><a href="#cb7-27" aria-hidden="true" tabindex="-1"></a>  resultado<span class="sc">$</span>regulador <span class="ot">&lt;-</span> <span class="fu">rownames</span>(resultado)</span>
+<span id="cb7-28"><a href="#cb7-28" aria-hidden="true" tabindex="-1"></a>  resultado<span class="sc">$</span>padj <span class="ot">&lt;-</span> <span class="fu">p.adjust</span>(resultado<span class="sc">$</span>p, <span class="at">method =</span> <span class="st">"BH"</span>)</span>
+<span id="cb7-29"><a href="#cb7-29" aria-hidden="true" tabindex="-1"></a>  resultado <span class="ot">&lt;-</span> resultado[resultado<span class="sc">$</span>na_lista <span class="sc">&gt;=</span> <span class="dv">3</span>, ]</span>
+<span id="cb7-30"><a href="#cb7-30" aria-hidden="true" tabindex="-1"></a>  resultado[<span class="fu">order</span>(resultado<span class="sc">$</span>p), <span class="fu">c</span>(<span class="st">"regulador"</span>, <span class="st">"n_alvos"</span>, <span class="st">"na_lista"</span>, <span class="st">"p"</span>, <span class="st">"padj"</span>)]</span>
+<span id="cb7-31"><a href="#cb7-31" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-32"><a href="#cb7-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-33"><a href="#cb7-33" aria-hidden="true" tabindex="-1"></a>reg_up <span class="ot">&lt;-</span> <span class="fu">enriquecimento_reguladores</span>(genes_up, rede, universo)</span>
+<span id="cb7-34"><a href="#cb7-34" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(reg_up, <span class="dv">10</span>)</span>
+<span id="cb7-35"><a href="#cb7-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-36"><a href="#cb7-36" aria-hidden="true" tabindex="-1"></a>reg_down <span class="ot">&lt;-</span> <span class="fu">enriquecimento_reguladores</span>(genes_down, rede, universo)</span>
+<span id="cb7-37"><a href="#cb7-37" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(reg_down, <span class="dv">10</span>)</span>
+<span id="cb7-38"><a href="#cb7-38" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-39"><a href="#cb7-39" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-40"><a href="#cb7-40" aria-hidden="true" tabindex="-1"></a><span class="co"># 4. Quais alvos de um regulador mudaram de expressão?</span></span>
+<span id="cb7-41"><a href="#cb7-41" aria-hidden="true" tabindex="-1"></a>alvos_regulador <span class="ot">&lt;-</span> <span class="cf">function</span>(reg, lista) {</span>
+<span id="cb7-42"><a href="#cb7-42" aria-hidden="true" tabindex="-1"></a>  a <span class="ot">&lt;-</span> rede[rede<span class="sc">$</span>regulador <span class="sc">==</span> reg <span class="sc">&amp;</span> rede<span class="sc">$</span>gene_id <span class="sc">%in%</span> lista, ]</span>
+<span id="cb7-43"><a href="#cb7-43" aria-hidden="true" tabindex="-1"></a>  a<span class="sc">$</span>log2FC <span class="ot">&lt;-</span> <span class="fu">round</span>(res_df[a<span class="sc">$</span>gene_id, <span class="st">"log2FoldChange"</span>], <span class="dv">2</span>)</span>
+<span id="cb7-44"><a href="#cb7-44" aria-hidden="true" tabindex="-1"></a>  a[<span class="fu">order</span>(<span class="sc">-</span><span class="fu">abs</span>(a<span class="sc">$</span>log2FC)), <span class="fu">c</span>(<span class="st">"gene"</span>, <span class="st">"efeito"</span>, <span class="st">"log2FC"</span>)]</span>
+<span id="cb7-45"><a href="#cb7-45" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb7-46"><a href="#cb7-46" aria-hidden="true" tabindex="-1"></a><span class="fu">alvos_regulador</span>(reg_up<span class="sc">$</span>regulador[<span class="dv">1</span>], genes_up)       <span class="co"># regulador mais significativo nos induzidos</span></span>
+<span id="cb7-47"><a href="#cb7-47" aria-hidden="true" tabindex="-1"></a><span class="fu">alvos_regulador</span>(reg_down<span class="sc">$</span>regulador[<span class="dv">1</span>], genes_down)   <span class="co"># regulador mais significativo nos reprimidos</span></span>
+<span id="cb7-48"><a href="#cb7-48" aria-hidden="true" tabindex="-1"></a><span class="fu">alvos_regulador</span>(<span class="st">"marA"</span>, genes_up)                    <span class="co"># escolha outro regulador da tabela</span></span>
+<span id="cb7-49"><a href="#cb7-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb7-50"><a href="#cb7-50" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(reg_up, <span class="st">"reguladores_induzidos.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb7-51"><a href="#cb7-51" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(reg_down, <span class="st">"reguladores_reprimidos.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Com o 10-HDA 13 mM em relação ao controle: <strong>261 genes induzidos e 260 reprimidos</strong> (padj &lt; 0,05 e |log2FC| &gt; 1).</p>
+<p><strong>Reguladores nos genes reprimidos:</strong> o mais significativo é o <strong>Fur</strong> (46 de 132 alvos; padj ~10⁻¹⁴). Praticamente todo o sistema de captação de ferro cai de 8 a 100 vezes: síntese e captação de enterobactina (<em>entABCEF</em>, <em>fepABDG</em>, <em>fes</em>), sideróforos (<em>fhuABCEF</em>, <em>fecABIR</em>, <em>cirA</em>), ferro ferroso (<em>feoABC</em>) e o RNA regulador <em>ryhB</em>. O Fur <strong>reprime</strong> esses genes quando há ferro: a célula tratada se comporta como se tivesse ferro de sobra (ou reduziu a demanda por ferro).</p>
+<p><strong>Reguladores nos genes induzidos:</strong></p>
+<ul>
+<li><strong>ArcA</strong> (95 alvos; padj ~10⁻²³): o ArcA reprime o ciclo de Krebs e a respiração em baixa oxigenação. Seus alvos (<em>sdhABCD</em>, <em>gltA</em>, <em>sucA</em>, <em>cyo</em>, <em>nuo</em>, <em>aceA</em>) sobem, ou seja, o ArcA ficou <strong>menos ativo</strong> e a célula aumentou o metabolismo respiratório.</li>
+<li><strong>Rob, MarA e SoxS</strong>: o regulon de resistência múltipla a antibióticos e ao estresse oxidativo. Sobem o próprio <em>marRA</em>, a bomba de efluxo <em>acrAB-tolC</em>, o sistema <em>mla</em> (manutenção da membrana externa), <em>sodA</em> e <em>inaA</em>. É a resposta clássica a compostos que atacam a membrana, como um ácido graxo.</li>
+</ul>
+</div>
+</div>
+</div>
+<p><strong>Perguntas:</strong></p>
+<ol type="1">
+<li>O regulador mais significativo é um <strong>repressor</strong> ou um <strong>ativador</strong> dos seus alvos (coluna <code>efeito</code>)? O que isso diz sobre a atividade dele nas células tratadas?</li>
+<li>Procure no <a href="https://ecocyc.org">EcoCyc</a> a função desse regulador. Que condição da célula ele detecta?</li>
+<li>Proponha uma hipótese: como o 10-HDA, um ácido graxo, poderia levar a essa resposta?</li>
+</ol>
+<hr>
 </section>
-<section id="existem-outliers" class="level3" data-number="7.2">
-<h3 data-number="7.2" class="anchored" data-anchor-id="existem-outliers"><span class="header-section-number">7.2</span> Existem outliers?</h3>
+<section id="perguntas-para-discussão" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="perguntas-para-discussão"><span class="header-section-number">9</span> Perguntas para Discussão</h2>
+<section id="quais-amostras-são-mais-semelhantes" class="level3" data-number="9.1">
+<h3 data-number="9.1" class="anchored" data-anchor-id="quais-amostras-são-mais-semelhantes"><span class="header-section-number">9.1</span> Quais amostras são mais semelhantes?</h3>
+<p><strong>Como responder:</strong> - <strong>Observando o PCA:</strong> As amostras que aparecem mais próximas umas das outras no gráfico de PCA são as mais semelhantes em termos de perfil de expressão gênica global. - <strong>Observando o Heatmap:</strong> Agrupamentos (clusters) no dendrograma indicam semelhança. Amostras no mesmo cluster ou com padrão de cores similar são mais semelhantes. - <strong>Esperado:</strong> As réplicas biológicas da mesma condição devem agrupar-se próximas. - <strong>Interpretação:</strong> Se Control_1, Control_2 e Control_3 estão agrupadas, isso indica alta reprodutibilidade. Se uma delas (ex.: Control_3) está mais próxima das amostras HDA13mM, pode indicar um problema (ex: erro de rotulagem, contaminação, ou variação biológica real).</p>
+</section>
+<section id="existem-outliers" class="level3" data-number="9.2">
+<h3 data-number="9.2" class="anchored" data-anchor-id="existem-outliers"><span class="header-section-number">9.2</span> Existem outliers?</h3>
 <p><strong>Como responder:</strong> - <strong>No PCA:</strong> Um ponto que está muito distante dos demais pontos do seu grupo (ou de todos) pode ser considerado um outlier. - <strong>No Heatmap:</strong> Uma amostra que apresenta um padrão de expressão completamente diferente das suas réplicas, e não se agrupa com elas, é um forte candidato a outlier. - <strong>Análise de Distância:</strong> Calcular a distância entre as amostras (ex: distância Euclidiana) e verificar se alguma tem uma distância média muito maior que as outras. - <strong>Causas possíveis:</strong> Baixa qualidade do sequenciamento, problemas na preparação da biblioteca, erros de alinhamento, ou erro na rotulagem da amostra. - <strong>Ação:</strong> Se um outlier for identificado, o ideal é investigar a causa. Em alguns casos, pode-se remover a amostra da análise (se a causa for técnica e não biológica), mas isso deve ser feito com cautela e documentado.</p>
 <hr>
 </section>
-<section id="dicas" class="level3" data-number="7.3">
-<h3 data-number="7.3" class="anchored" data-anchor-id="dicas"><span class="header-section-number">7.3</span> Dicas</h3>
+<section id="dicas" class="level3" data-number="9.3">
+<h3 data-number="9.3" class="anchored" data-anchor-id="dicas"><span class="header-section-number">9.3</span> Dicas</h3>
 <ul>
 <li><strong>Documentação:</strong> Sempre consultem o manual do <code>featureCounts</code> (<code>featureCounts -h</code>) e a vignette do DESeq2 (<code>vignette("DESeq2")</code>).</li>
 <li><strong>Interpretação:</strong> A análise não termina no heatmap ou PCA. O próximo passo é a análise de expressão diferencial para identificar genes com mudanças significativas (usando <code>results()</code> e <code>lfcShrink()</code>).</li>

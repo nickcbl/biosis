@@ -524,6 +524,18 @@ document.addEventListener('DOMContentLoaded', function () {
  <span class="menu-text">Aula Prática 12 – CellDesigner e COPASI</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica13.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 13 – Chamada de Variantes: Evolução Experimental de <em>E. coli</em></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../roteiros/pratica14.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Aula Prática 14 – Modelagem Metabólica com FBA</span></a>
+  </div>
+</li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
@@ -602,7 +614,10 @@ document.addEventListener('DOMContentLoaded', function () {
   <ul>
   <li><a href="#introdução" id="toc-introdução" class="nav-link active" data-scroll-target="#introdução"><span class="header-section-number">1</span> Introdução</a></li>
   <li><a href="#fluxograma" id="toc-fluxograma" class="nav-link" data-scroll-target="#fluxograma"><span class="header-section-number">2</span> Fluxograma</a></li>
-  <li><a href="#pré-requisitos-e-configuração-inicial" id="toc-pré-requisitos-e-configuração-inicial" class="nav-link" data-scroll-target="#pré-requisitos-e-configuração-inicial"><span class="header-section-number">3</span> Pré-requisitos e Configuração Inicial</a></li>
+  <li><a href="#pré-requisitos-e-configuração-inicial" id="toc-pré-requisitos-e-configuração-inicial" class="nav-link" data-scroll-target="#pré-requisitos-e-configuração-inicial"><span class="header-section-number">3</span> Pré-requisitos e Configuração Inicial</a>
+  <ul class="collapse">
+  <li><a href="#continuando-da-prática-3" id="toc-continuando-da-prática-3" class="nav-link" data-scroll-target="#continuando-da-prática-3"><span class="header-section-number">3.1</span> Continuando da Prática 3</a></li>
+  </ul></li>
   <li><a href="#parte-1-predição-de-genes-e-orfs" id="toc-parte-1-predição-de-genes-e-orfs" class="nav-link" data-scroll-target="#parte-1-predição-de-genes-e-orfs"><span class="header-section-number">4</span> Parte 1 – Predição de Genes e ORFs</a>
   <ul class="collapse">
   <li><a href="#avaliação-da-qualidade-do-genoma-com-busco" id="toc-avaliação-da-qualidade-do-genoma-com-busco" class="nav-link" data-scroll-target="#avaliação-da-qualidade-do-genoma-com-busco"><span class="header-section-number">4.1</span> Avaliação da Qualidade do Genoma com BUSCO</a></li>
@@ -647,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">11 de dezembro de 2026</p>
+      <p class="date-modified">14 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -731,11 +746,41 @@ document.addEventListener('DOMContentLoaded', function () {
 <section id="pré-requisitos-e-configuração-inicial" class="level1" data-number="3">
 <h1 data-number="3"><span class="header-section-number">3</span> Pré-requisitos e Configuração Inicial</h1>
 <p><strong>Arquivos necessários:</strong></p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Arquivos na máquina virtual
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Na máquina virtual, tudo está em <code>~/pratica04/</code>:</p>
 <ul>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/ecoli.contigs.fasta.xz">ecoli.contigs</a>: arquivo FASTQ com contigs do genoma de <em>E. coli</em>;</li>
-<li><a href="https://raw.githubusercontent.com/nickcbl/biosis/main/roteiros/input/saccharomyces.contigs.fasta.xz">saccharomyces.contigs</a>: arquivo FASTQ com contigs do genoma de <em>S. cerevisiae</em>;</li>
-<li><span style="color:red">SUBSTITUA <code>contigs.fasta</code> pelo arquivo de contigs correspondente ao organismo em estudo.</span></li>
+<li><code>montagem_pratica03.fasta</code>: montagem do genoma de <em>E. coli</em> B (clone do experimento de Lenski) feita com o SPAdes na <strong>Prática 3</strong>, com os contigs de pelo menos 500 pb. Use-a se você não tiver a sua própria montagem (veja abaixo);</li>
+<li><code>ecoli.contigs.fasta</code>: genoma de referência completo de <em>E. coli</em> K-12 MG1655 (FASTA, 4,6 Mb), para comparação;</li>
+<li><code>saccharomyces.contigs.fasta</code>: genoma completo de <em>S. cerevisiae</em> S288C (FASTA, 12 Mb);</li>
+<li><code>saccharomyces.reduzido.fasta</code>: apenas os cromossomos I, III, VI e IX de <em>S. cerevisiae</em> (1,26 Mb). <strong>Use este arquivo na aula</strong>: com o genoma completo, o Augustus e o BUSCO levam muito mais tempo;</li>
+<li><code>busco_downloads/</code>: linhagens <code>bacteria_odb10</code> e <code>fungi_odb10</code> do BUSCO, já baixadas (o BUSCO roda sem internet com <code>--offline</code>);</li>
+<li><code>resultados_prontos/</code>: as saídas do BUSCO, do Prodigal e do Augustus desta prática, para conferir os seus resultados ou continuar se algum programa der erro.</li>
 </ul>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica04</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<section id="continuando-da-prática-3" class="level2" data-number="3.1">
+<h2 data-number="3.1" class="anchored" data-anchor-id="continuando-da-prática-3"><span class="header-section-number">3.1</span> Continuando da Prática 3</h2>
+<p>Nesta prática, vamos encontrar os genes <strong>no genoma que você montou na Prática 3</strong>. Escolha <strong>uma</strong> das opções para criar o arquivo <code>montagem.fasta</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica04</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Opção A: a sua montagem do SPAdes (Prática 3), só com contigs de pelo menos 500 pb</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="ex">seqtk</span> seq <span class="at">-L</span> 500 ~/pratica03/montagem_spades/contigs.fasta <span class="op">&gt;</span> montagem.fasta</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Opção B: se você não fez a Prática 3 ou a montagem não terminou, use a montagem pronta</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> montagem_pratica03.fasta montagem.fasta</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"&gt;"</span> montagem.fasta    <span class="co"># número de contigs</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Contigs muito curtos raramente contêm genes completos e atrapalham as estatísticas, por isso o filtro de 500 pb.</p>
 <p><strong>Ambiente:</strong></p>
 <ul>
 <li>Terminal Linux com as ferramentas instaladas e configuradas</li>
@@ -743,9 +788,10 @@ document.addEventListener('DOMContentLoaded', function () {
 <li>Para descompactar arquivos <code>.xz</code>, utilize <code>xz -d nome_do_arquivo.xz</code> e para descompactar arquivos <code>.gz</code>, utilize <code>gunzip nome_do_arquivo.gz</code>. Para arquivos <code>.zip</code>, utilize <code>unzip nome_do_arquivo.zip</code>.</li>
 </ul>
 <p><strong>Verificação de dependências:</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Verificar instalação das ferramentas</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> busco prodigal augustus</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Verificar instalação das ferramentas</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">which</span> busco prodigal augustus</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
+</section>
 </section>
 <section id="parte-1-predição-de-genes-e-orfs" class="level1" data-number="4">
 <h1 data-number="4"><span class="header-section-number">4</span> Parte 1 – Predição de Genes e ORFs</h1>
@@ -758,7 +804,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <li><code>-o</code>: nome do diretório de saída</li>
 <li><code>-m</code>: modo de análise (genome, transcriptome, proteins)</li>
 <li><code>-l</code>: linhagem específica -&gt; usaremos: bacteria_odb10 para <em>E. coli</em> e fungi_odb10 para <em>Saccharomyces cerevisae</em>.</li>
-<li><code>-c</code>: número de threads para processamento paralelo</li>
+<li><code>-c</code>: número de threads para processamento paralelo (a máquina virtual tem 4)</li>
+<li><code>--offline --download_path busco_downloads</code>: usa as linhagens já baixadas, sem acessar a internet</li>
 </ul>
 <p><strong>Saída esperada:</strong> Relatório de completude do genoma em <code>nome_da_analise/short_summary.specific.*.txt</code></p>
 <p><strong>Exemplo de execução:</strong></p>
@@ -775,11 +822,33 @@ Aviso
 <p>Lembre-se de substituir <code>contigs.fasta</code> pelo arquivo de contigs correspondente ao organismo em estudo e ajustar a linhagem (<code>-l</code>) conforme necessário.</p>
 </div>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">busco</span> <span class="at">-i</span> ecoli.contigs.fasta <span class="at">-o</span> ecoli_busco <span class="at">-m</span> genome <span class="at">-l</span> bacteria_odb10 <span class="at">-c</span> 8</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co"># e</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="ex">busco</span> <span class="at">-i</span> saccharomyces.contigs.fasta <span class="at">-o</span> saccharomyces_busco <span class="at">-m</span> genome <span class="at">-l</span> fungi_odb10 <span class="at">-c</span> 8</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a sua montagem</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">busco</span> <span class="at">-i</span> montagem.fasta <span class="at">-o</span> montagem_busco <span class="at">-m</span> genome <span class="at">-l</span> bacteria_odb10 <span class="at">-c</span> 4 <span class="at">--offline</span> <span class="at">--download_path</span> busco_downloads</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="co"># o genoma de referência completo, para comparar</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="ex">busco</span> <span class="at">-i</span> ecoli.contigs.fasta <span class="at">-o</span> ecoli_busco <span class="at">-m</span> genome <span class="at">-l</span> bacteria_odb10 <span class="at">-c</span> 4 <span class="at">--offline</span> <span class="at">--download_path</span> busco_downloads</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="co"># e a levedura</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a><span class="ex">busco</span> <span class="at">-i</span> saccharomyces.reduzido.fasta <span class="at">-o</span> saccharomyces_busco <span class="at">-m</span> genome <span class="at">-l</span> fungi_odb10 <span class="at">-c</span> 4 <span class="at">--offline</span> <span class="at">--download_path</span> busco_downloads</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Na máquina virtual, o BUSCO leva cerca de 20 s para <em>E. coli</em> e 6 min para a levedura.</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultados esperados
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li>Montagem da Prática 3: <strong>C:100%</strong> (124 BUSCOs completos, nenhum fragmentado). A montagem da Prática 3 tem 105 contigs, mas contém praticamente todos os genes conservados.</li>
+<li><em>E. coli</em> (referência): <strong>C:100%</strong> (124 BUSCOs completos). O genoma está completo.</li>
+<li><em>S. cerevisiae</em> reduzido: <strong>C:~8%, M:~92%</strong>. Isso <strong>não</strong> indica uma montagem ruim: usamos só 4 dos 16 cromossomos (~10% do genoma), então a maioria dos genes conservados simplesmente não está no arquivo. <strong>Pergunta:</strong> que porcentagem você esperaria para o genoma completo?</li>
+</ul>
+</div>
+</div>
 </section>
 <section id="predição-de-genes-com-prodigal-procariotos" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="predição-de-genes-com-prodigal-procariotos"><span class="header-section-number">4.2</span> Predição de Genes com Prodigal (<strong>Procariotos</strong>)</h2>
@@ -792,7 +861,34 @@ Aviso
 <li><code>-f</code>: formato de saída (gff, sgf, gbk, sco)</li>
 </ul>
 <p><strong>Saída esperada:</strong> Arquivo GFF com anotações estruturais</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">prodigal</span> <span class="at">-i</span> ecoli.contigs.fasta <span class="at">-a</span> ecoli.proteins.faa <span class="at">-d</span> ecoli.genes.fna <span class="at">-f</span> gff <span class="op">&gt;</span> ecoli.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># a sua montagem (estes arquivos serão usados na Prática 5)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="ex">prodigal</span> <span class="at">-i</span> montagem.fasta <span class="at">-a</span> montagem.proteinas.faa <span class="at">-d</span> montagem.genes.fna <span class="at">-f</span> gff <span class="at">-o</span> montagem.genes.gff</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># o genoma de referência, para comparar</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="ex">prodigal</span> <span class="at">-i</span> ecoli.contigs.fasta <span class="at">-a</span> ecoli.proteins.faa <span class="at">-d</span> ecoli.genes.fna <span class="at">-f</span> gff <span class="at">-o</span> ecoli.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<p>No cabeçalho de cada proteína, o Prodigal informa se o gene está completo: <code>partial=00</code> indica que ele tem códon de início e de parada; <code>10</code> ou <code>01</code> indicam que o gene foi cortado na borda de um contig.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"partial=00"</span> montagem.proteinas.faa   <span class="co"># genes completos</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"partial=1\|partial=01"</span> montagem.proteinas.faa   <span class="co"># genes cortados na borda de um contig</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Dica</span>Resultado esperado
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<ul>
+<li>Montagem da Prática 3: <strong>4.224 genes</strong>, dos quais ~4.170 completos (<code>partial=00</code>) e ~50 cortados nas bordas dos contigs.</li>
+<li>Referência K-12 completa (<code>ecoli.contigs.fasta</code>): ~4.300 genes.</li>
+<li>Os genes “cortados” existem porque a montagem está dividida em 105 pedaços: um gene que cruza a fronteira entre dois contigs aparece incompleto. Em um genoma fechado (1 cromossomo circular), quase todos os genes estão completos.</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="predição-de-genes-com-augustus-eucariotos" class="level2" data-number="4.3">
 <h2 data-number="4.3" class="anchored" data-anchor-id="predição-de-genes-com-augustus-eucariotos"><span class="header-section-number">4.3</span> Predição de Genes com Augustus (Eucariotos)</h2>
@@ -804,11 +900,12 @@ Aviso
 <li>Outras opções úteis: <code>--strand=both</code>, <code>--genemodel=complete</code></li>
 </ul>
 <p><strong>Saída esperada:</strong> Arquivo GFF com anotações estruturais</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">augustus</span> <span class="at">--species</span><span class="op">=</span>saccharomyces <span class="at">--gff3</span><span class="op">=</span>on <span class="at">--protein</span><span class="op">=</span>on <span class="at">--codingseq</span><span class="op">=</span>on saccharomyces.contigs.fasta <span class="op">&gt;</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">augustus</span> <span class="at">--species</span><span class="op">=</span>saccharomyces <span class="at">--gff3</span><span class="op">=</span>on <span class="at">--protein</span><span class="op">=</span>on <span class="at">--codingseq</span><span class="op">=</span>on saccharomyces.reduzido.fasta <span class="op">&gt;</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="extrair-sequencia-de-proteínas-preditas-e-cds." class="level2" data-number="4.4">
 <h2 data-number="4.4" class="anchored" data-anchor-id="extrair-sequencia-de-proteínas-preditas-e-cds."><span class="header-section-number">4.4</span> Extrair sequencia de proteínas preditas e cds.</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">getAnnoFasta.pl</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">getAnnoFasta.pl</span> saccharomyces.genes.gff</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># gera saccharomyces.genes.aa (proteínas) e saccharomyces.genes.codingseq (CDS)</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -816,15 +913,15 @@ Aviso
 <h1 data-number="5"><span class="header-section-number">5</span> Parte 2 – Interpretação dos Resultados</h1>
 <section id="análise-do-arquivo-gff" class="level2" data-number="5.1">
 <h2 data-number="5.1" class="anchored" data-anchor-id="análise-do-arquivo-gff"><span class="header-section-number">5.1</span> Análise do Arquivo GFF</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar conteúdo do arquivo</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> <span class="at">-S</span> saccharomyces.genes.gff</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> <span class="at">-S</span> ecoli.genes.gff</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar número total de genes (linhas com 'gene' no atributo)</span></span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"gene"</span> saccharomyces.genes.gff</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"CDS"</span> ecoli.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Visualizar conteúdo do arquivo</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> <span class="at">-S</span> saccharomyces.genes.gff</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">less</span> <span class="at">-S</span> montagem.genes.gff</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar número total de genes (linhas com 'gene' no atributo)</span></span>
+<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"gene"</span> saccharomyces.genes.gff</span>
+<span id="cb9-9"><a href="#cb9-9" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"CDS"</span> montagem.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="estrutura-do-arquivo-gff" class="level2" data-number="5.2">
 <h2 data-number="5.2" class="anchored" data-anchor-id="estrutura-do-arquivo-gff"><span class="header-section-number">5.2</span> Estrutura do Arquivo GFF</h2>
@@ -844,18 +941,20 @@ Aviso
 <section id="questões-para-responder" class="level2" data-number="5.3">
 <h2 data-number="5.3" class="anchored" data-anchor-id="questões-para-responder"><span class="header-section-number">5.3</span> Questões para Responder</h2>
 <p><strong>Pergunta 1: Quantos genes foram encontrados?</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Para Prodigal</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"CDS"</span> ecoli.genes.gff</span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Para Augustus</span></span>
-<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"transcript"</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Para Prodigal (sua montagem e referência)</span></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"CDS"</span> montagem.genes.gff</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"CDS"</span> ecoli.genes.gff</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Para Augustus</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"transcript"</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Pergunta 2: Quantas proteínas foram preditas?</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar sequências no arquivo FASTA</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^&gt;"</span> ecoli.proteins.faa</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^&gt;"</span> saccharomyces.proteins.faa</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Contar sequências no arquivo FASTA</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^&gt;"</span> montagem.proteinas.faa</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^&gt;"</span> ecoli.proteins.faa</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"^&gt;"</span> saccharomyces.genes.aa      <span class="co"># proteínas extraídas pelo getAnnoFasta.pl</span></span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 </section>
@@ -863,10 +962,10 @@ Aviso
 <h1 data-number="6"><span class="header-section-number">6</span> Parte 4 – Validação e Documentação</h1>
 <section id="verificação-de-orfs-completa" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="verificação-de-orfs-completa"><span class="header-section-number">6.1</span> Verificação de ORFs Completa</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Verificar presença de códon de início e parada</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"start_codon"</span> saccharomyces.genes.gff</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"stop_codon"</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Verificar presença de códon de início e parada</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"start_codon"</span> saccharomyces.genes.gff</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-c</span> <span class="st">"stop_codon"</span> saccharomyces.genes.gff</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="considerações-finais" class="level2" data-number="6.2">
 <h2 data-number="6.2" class="anchored" data-anchor-id="considerações-finais"><span class="header-section-number">6.2</span> Considerações Finais</h2>
