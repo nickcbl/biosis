@@ -251,11 +251,13 @@ window.Quarto = {
 <meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/08-Rede-de-Co-expressao_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
+<meta property="og:image:alt" content="Rede de coexpressão muito grande, com milhares de genes em uma bola densa. A maioria dos nós é verde, e há regiões amarelas e alaranjadas que indicam grupos de genes mais fortemente conectados.">
 <meta property="og:image:height" content="454">
 <meta property="og:image:width" content="800">
 <meta name="twitter:title" content="08 — Redes de Coexpressão – CI0932 - Biologia de Sistemas">
 <meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/08-Rede-de-Co-expressao_0.png">
+<meta name="twitter:image:alt" content="Rede de coexpressão muito grande, com milhares de genes em uma bola densa. A maioria dos nós é verde, e há regiões amarelas e alaranjadas que indicam grupos de genes mais fortemente conectados.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -681,7 +683,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -734,7 +736,7 @@ window.Quarto = {
 <li>Conferir informação sobre causalidade — genes podem estar ativos durante uma resposta biológica, mas não necessariamente com efeito causativo entre o gene e a resposta.</li>
 <li>Fazer diferença entre genes <strong>regulatórios</strong> e genes <strong>regulados</strong>.</li>
 </ul>
-<p><img src="img/08-Rede-de-Co-expressao_0.png" class="img-fluid"></p>
+<p><img src="img/08-Rede-de-Co-expressao_0.png" class="img-fluid" alt="Rede de coexpressão muito grande, com milhares de genes em uma bola densa. A maioria dos nós é verde, e há regiões amarelas e alaranjadas que indicam grupos de genes mais fortemente conectados."></p>
 <hr>
 </section>
 <section id="construção-de-redes-de-coexpressão" class="level1" data-number="6">
@@ -805,7 +807,7 @@ window.Quarto = {
 <li>A relação entre as variáveis é <strong>monotônica</strong> (linear ou não), o que é menos restritivo do que a relação exigida pela correlação de Pearson — isto é, verifica se elas crescem ou diminuem juntas.</li>
 <li>Em uma relação monotônica, as variáveis tendem a mudar juntas, mas não necessariamente a uma taxa constante.</li>
 </ul>
-<p><img src="img/08-Rede-de-Co-expressao_1.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/08-Rede-de-Co-expressao_2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/08-Rede-de-Co-expressao_1.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Três gráficos de dispersão. Os dois primeiros mostram relações monotônicas: uma que sempre desce e outra que sempre sobe, em curva. O terceiro mostra uma relação não monotônica, em forma de arco, que sobe e depois desce."> <img src="img/08-Rede-de-Co-expressao_2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Da expressão à similaridade: à esquerda, uma tabela com a expressão de 10 genes (G1 a G10) em 3 amostras; à direita, a matriz 10 por 10 com o valor absoluto da correlação de Pearson entre cada par de genes, com os valores altos (acima de 0,8) em negrito."></p>
 </section>
 </section>
 <section id="passo-2-construir-a-rede" class="level1" data-number="8">
@@ -813,7 +815,7 @@ window.Quarto = {
 <p>As associações de coexpressão são usadas para reconstruir a rede. <strong>Vértices</strong> são genes, e <strong>arestas</strong> são a presença da correlação (podem, além da presença, refletir a <strong>força da correlação</strong>).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/08-Rede-de-Co-expressao_3.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/08-Rede-de-Co-expressao_3.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Da matriz à rede: a matriz de similaridade vira uma matriz de adjacência de zeros e uns, aplicando o limiar de correlação maior ou igual a 0,8. Ao lado, a rede resultante tem dois componentes: um com os genes 1, 3, 4, 7, 8 e 9, e outro com os genes 2, 5, 6 e 10."></p>
 </figure>
 </div>
 </section>
@@ -835,7 +837,7 @@ window.Quarto = {
 <p><strong>Rede não-ponderada:</strong> - A interação entre pares de genes é binária (0 ou 1: não-conectados e conectados, respectivamente). - Pode ser criada a partir de uma rede ponderada, considerando conectados os pares acima de um certo limiar de correlação, e desconectados todos os demais.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/08-Rede-de-Co-expressao_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/08-Rede-de-Co-expressao_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Rede de coexpressão ponderada com 15 genes. A espessura e o tom das arestas indicam a força da correlação; a ligação mais forte, entre o gene 3 e o gene 6, tem R = 0,96."></p>
 </figure>
 </div>
 <p><em>Fonte: <span class="citation" data-cites="vandam2018">Dam et al. (<a href="#ref-vandam2018" role="doc-biblioref">2018</a>)</span>.</em></p>
@@ -861,7 +863,7 @@ window.Quarto = {
 <li>O agrupamento hierárquico divide iterativamente cada cluster em subclusters, criando uma árvore com ramificações representando módulos de coexpressão.</li>
 <li>Os módulos são definidos cortando os ramos a uma certa altura (valor de corte) definida pelo usuário.</li>
 </ul>
-<p><img src="img/08-Rede-de-Co-expressao_5.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/08-Rede-de-Co-expressao_6.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/08-Rede-de-Co-expressao_5.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Resultado típico do WGCNA em três painéis. (A) Dendrograma de agrupamento dos genes, com a faixa de cores dos módulos embaixo. (B) Mapa de calor da relação módulo-característica: cada linha é um módulo (azul, rosa, turquesa, verde, vermelho, preto, marrom, amarelo e cinza, com o número de genes) e cada coluna, uma característica; a célula traz a correlação e o p-valor, do verde (negativa) ao vermelho (positiva). Destaque para o módulo rosa, com correlação 0,95. (C) Rede dos genes de um módulo dispostos em círculo, coloridos pela conectividade."> <img src="img/08-Rede-de-Co-expressao_6.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Fluxo da análise de coexpressão em três etapas. Coexpressão: gráficos de dispersão entre pares de genes, de R = 0,08 a R = 0,96. Construção da rede: os genes viram nós e as correlações, arestas. Definição de módulos: um dendrograma separa um módulo de genes coexpressos. Em seguida vêm as aplicações: identificar hubs, análise de enriquecimento, coexpressão diferencial, redes regulatórias e predição por culpa por associação."></p>
 <p><em>Fonte: <span class="citation" data-cites="elsharkawy2015">El-Sharkawy; Liang; Xu (<a href="#ref-elsharkawy2015" role="doc-biblioref">2015</a>)</span>.</em></p>
 <hr>
 </section>
@@ -894,7 +896,7 @@ window.Quarto = {
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/08-Rede-de-Co-expressao_7.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/08-Rede-de-Co-expressao_7.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Tipos de hub em uma rede modular: três módulos (círculos cinza claros), cada um com um hub intramodular em laranja muito ligado dentro do módulo. No centro, um hub intermodular liga os três módulos, e o caminho mais curto entre eles aparece em vermelho."></p>
 </figure>
 </div>
 <p>São usadas medidas de centralidade para identificar os hubs.</p>
@@ -914,7 +916,7 @@ window.Quarto = {
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/08-Rede-de-Co-expressao_8.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/08-Rede-de-Co-expressao_8.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Culpa por associação: o gene 3 (cinza), de função desconhecida, está fortemente ligado aos genes 6, 10, 11 e 13 de um módulo associado a uma doença (em laranja). Por isso, ele é apontado como um potencial gene da doença."></p>
 </figure>
 </div>
 </section>
@@ -941,8 +943,8 @@ window.Quarto = {
 </section>
 <section id="sec-questoes" class="level1" data-number="17">
 <h1 data-number="17"><span class="header-section-number">17</span> Questões de fixação</h1>
-<div class="quiz" data-titulo="Questões do Módulo 8" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-quiz="1">
-<div class="quiz-questao" data-n="1" data-total-itens="3" data-tipo="ordenar">
+<div class="quiz" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-titulo="Questões do Módulo 8" data-nota-minima="6">
+<div class="quiz-questao" data-n="1" data-tipo="ordenar" data-total-itens="3">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -964,7 +966,7 @@ Definir os módulos (agrupamento)
 <p>Primeiro se calcula a correlação entre pares de genes ao longo das amostras, depois se monta a rede e, por fim, se identificam os módulos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtMjox" data-n="2" data-multi="false" data-tipo="multipla">
+<div class="quiz-questao" data-multi="false" data-n="2" data-tipo="multipla" data-k="cTEtMjox">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -989,23 +991,23 @@ Porque cada amostra gera um módulo diferente.
 <p>A correlação compara o comportamento de dois genes ao longo de um conjunto de amostras; com poucas amostras, ela não tem sentido estatístico.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="3" data-lacunas="2" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="2" data-n="3" data-tipo="completar">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>A correlação de <span class="quiz-menu" data-j="0" data-k="cTEtMzowOjA=" data-opcoes="Pearson|Spearman"></span> mede relações <strong>lineares</strong>, enquanto a de <span class="quiz-menu" data-j="1" data-k="cTEtMzoxOjE=" data-opcoes="Pearson|Spearman"></span> mede relações <strong>monotônicas</strong>, lineares ou não.</p>
+<p>A correlação de <span class="quiz-menu" data-opcoes="Pearson|Spearman" data-k="cTEtMzowOjA=" data-j="0"></span> mede relações <strong>lineares</strong>, enquanto a de <span class="quiz-menu" data-opcoes="Pearson|Spearman" data-k="cTEtMzoxOjE=" data-j="1"></span> mede relações <strong>monotônicas</strong>, lineares ou não.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Spearman é menos restritiva: verifica apenas se as variáveis crescem ou diminuem juntas, sem exigir taxa constante.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="4" data-lacunas="2" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="2" data-n="4" data-tipo="completar">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Em uma rede <strong>com sinal</strong>, as correlações são reescalonadas para o intervalo de 0 a 1. Uma correlação de Pearson de −1 (negativa perfeita) passa a valer <span class="quiz-lacuna" data-j="0" data-k="cTEtNDowOjA=" data-tamanho="4"></span>, e uma correlação nula passa a valer <span class="quiz-lacuna" data-j="1" data-k="cTEtNDoxOjAsNQ==" data-tamanho="5" data-tol="0,01"></span>.</p>
+<p>Em uma rede <strong>com sinal</strong>, as correlações são reescalonadas para o intervalo de 0 a 1. Uma correlação de Pearson de −1 (negativa perfeita) passa a valer <span class="quiz-lacuna" data-k="cTEtNDowOjA=" data-tamanho="4" data-j="0"></span>, e uma correlação nula passa a valer <span class="quiz-lacuna" data-tamanho="5" data-k="cTEtNDoxOjAsNQ==" data-tol="0,01" data-j="1"></span>.</p>
 </div>
 <div class="quiz-dicas">
 <div class="quiz-dica-texto">
@@ -1016,7 +1018,7 @@ Porque cada amostra gera um módulo diferente.
 <p>(1 + (−1)) / 2 = 0 e (1 + 0) / 2 = 0,5. Valores abaixo de 0,5 indicam correlação negativa; acima de 0,5, positiva.</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNTox" data-n="5" data-multi="false" data-tipo="vf">
+<div class="quiz-questao" data-multi="false" data-n="5" data-tipo="vf" data-k="cTEtNTox">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1035,7 +1037,7 @@ Falso
 <p>Falso. Redes de coexpressão são não-direcionadas e não informam causalidade.</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNjox" data-n="6" data-multi="false" data-tipo="multipla">
+<div class="quiz-questao" data-multi="false" data-n="6" data-tipo="multipla" data-k="cTEtNjox">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1060,7 +1062,7 @@ Pela busca de motivos <em>feedforward</em>.
 <p>O WGCNA constrói uma árvore de agrupamento a partir da rede de correlação; cada ramo cortado vira um módulo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-k="cTEtNzox" data-n="7" data-multi="false" data-tipo="multipla">
+<div class="quiz-questao" data-multi="false" data-n="7" data-tipo="multipla" data-k="cTEtNzox">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1085,7 +1087,7 @@ interólogo.
 <p>O princípio GBA supõe que genes coexpressos participam do mesmo processo biológico.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
 </div>

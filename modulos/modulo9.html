@@ -222,11 +222,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/09-Rede-de-interacao-proteina-proteina_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
+<meta property="og:image:alt" content="Modelo matriz para inferir interações de um complexo: as seis proteínas detectadas juntas (A a F, com F em vermelho como isca) aparecem todas ligadas entre si, como se cada par interagisse.">
 <meta property="og:image:height" content="724">
 <meta property="og:image:width" content="696">
 <meta name="twitter:title" content="09 — Redes de Interação Proteína-Proteína – CI0932 - Biologia de Sistemas">
 <meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/09-Rede-de-interacao-proteina-proteina_0.png">
+<meta name="twitter:image:alt" content="Modelo matriz para inferir interações de um complexo: as seis proteínas detectadas juntas (A a F, com F em vermelho como isca) aparecem todas ligadas entre si, como se cada par interagisse.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -668,7 +670,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">15 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -771,7 +773,7 @@ Importante
 <li><strong>Métodos</strong>: AP-MS e Co-IP.</li>
 <li>Requer modelos que definem as interações entre as proteínas isoladas concomitantemente.</li>
 </ul>
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_0.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/09-Rede-de-interacao-proteina-proteina_1.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_0.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Modelo matriz para inferir interações de um complexo: as seis proteínas detectadas juntas (A a F, com F em vermelho como isca) aparecem todas ligadas entre si, como se cada par interagisse."> <img src="img/09-Rede-de-interacao-proteina-proteina_1.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Modelo spoke (raio) para o mesmo complexo: só a proteína isca F, em vermelho, se liga às outras cinco (A a E), sem arestas entre elas."></p>
 </section>
 </section>
 <section id="modelos-de-inferência-de-interações" class="level1" data-number="7">
@@ -779,7 +781,7 @@ Importante
 <p>Ao usar métodos de co-complexo, é necessário inferir quais pares de proteínas realmente interagem dentro do grupo detectado — daí os dois modelos abaixo.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Comparação entre interações verdadeiras e as obtidas por dois tipos de experimento, com seis proteínas (P1 a P6). Os métodos binários, como o duplo-híbrido, medem interações diretas e recuperam a rede real. Os métodos de co-complexo, como TAP-MS e Co-IP, detectam grupos de proteínas; atribuídos pelo modelo spoke, geram arestas a mais (marcadas com X), que são falsos positivos."></p>
 </figure>
 </div>
 <section id="modelo-spoke-de-raios" class="level2" data-number="7.1">
@@ -839,7 +841,7 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_5.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_5.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Quatro métodos computacionais para prever interações entre proteínas. (A) Fusão de domínios: proteínas separadas em alguns genomas aparecem fundidas em outro. (B) Vizinhança gênica: os genes A e B ficam lado a lado em vários genomas. (C) Perfis filogenéticos: A e B estão presentes ou ausentes juntos. (D) Mutações correlacionadas: as duas proteínas mudam nas mesmas linhagens da árvore."></p>
 </figure>
 </div>
 </section>
@@ -851,7 +853,7 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 <p>Dados experimentais diretos.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_6.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_6.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Tabela de bancos de dados de interação proteína-proteína, com dados de dezembro de 2009, em três grupos: bancos primários de dados experimentais, metabancos que reúnem os primários e bancos de predição, como o STRING. Para cada banco há o nome, o endereço, as fontes, as espécies e o número de proteínas e de interações."></p>
 </figure>
 </div>
 </section>
@@ -860,14 +862,14 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 <p>Reunião de dados de bases de dados primárias.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_7.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_7.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="A mesma tabela de bancos de interação proteína-proteína (dezembro de 2009), aqui ilustrando os metabancos, como APID, MPIDB e PINA, que reúnem dados de vários bancos primários."></p>
 </figure>
 </div>
 </section>
 <section id="dados-preditos" class="level2" data-number="9.3">
 <h2 data-number="9.3" class="anchored" data-anchor-id="dados-preditos"><span class="header-section-number">9.3</span> Dados Preditos</h2>
 <p>Interações inferidas computacionalmente.</p>
-<p><img src="img/09-Rede-de-interacao-proteina-proteina_8.png" class="img-fluid quarto-figure quarto-figure-center"> <img src="img/09-Rede-de-interacao-proteina-proteina_9.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/09-Rede-de-interacao-proteina-proteina_10.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/09-Rede-de-interacao-proteina-proteina_8.png" class="img-fluid quarto-figure quarto-figure-center" alt="A mesma tabela de bancos de interação proteína-proteína (dezembro de 2009), aqui ilustrando os bancos de dados preditos, como MiMI, PIPs, OPHID, STRING e UniHI, que combinam interações experimentais e previstas."> <img src="img/09-Rede-de-interacao-proteina-proteina_9.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Diagrama de Venn com seis bancos de interações humanas e o número de interações de cada um: HPRD (40.551, 50,7%), MINT (27.297, 34,1%), IntAct (24.836, 31,0%), BioGRID (24.668, 30,8%), BIND (5.626, 7,0%) e DIP (1.489, 1,9%). A sobreposição entre eles é pequena."> <img src="img/09-Rede-de-interacao-proteina-proteina_10.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Linha do tempo de 2000 a 2015 das redes de interação proteína-proteína mapeadas em larga escala, por organismo, com o número de proteínas e interações. Inclui levedura, E. coli, Plasmodium, Drosophila, C. elegans, humano, Arabidopsis e vários vírus e bactérias, coloridos por grupo (protozoário, planta, animal, vírus e procarioto)."></p>
 </section>
 </section>
 <section id="aplicações-das-redes-ppi" class="level1" data-number="10">
@@ -914,8 +916,8 @@ Cromossomo_Filho: [0.85, 0.72, 0.91, 0.91, 0.54, 0.71]</code></pre>
 </section>
 <section id="sec-questoes" class="level1" data-number="12">
 <h1 data-number="12"><span class="header-section-number">12</span> Questões de fixação</h1>
-<div class="quiz" data-nota-minima="6" data-titulo="Questões do Módulo 9" data-quiz="1" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
-<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-n="1" data-k="cTEtMTox">
+<div class="quiz" data-quiz="1" data-titulo="Questões do Módulo 9" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6">
+<div class="quiz-questao" data-n="1" data-k="cTEtMTox" data-tipo="multipla" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -940,7 +942,7 @@ A associação entre um receptor e seu adaptador intracelular.
 <p>Interações durante produção, dobramento, checagem ou degradação (ribossomo, chaperonas, proteassoma) são genéricas e ficam fora da definição. Interações transientes e específicas, como quinase–substrato, contam.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="vf" data-n="2" data-k="cTEtMjox">
+<div class="quiz-questao" data-n="2" data-k="cTEtMjox" data-tipo="vf" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -959,23 +961,23 @@ Falso
 <p>Falso. Interações <strong>transientes</strong>, que dependem da função e do contexto celular, também são PPIs.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="3" data-lacunas="2">
+<div class="quiz-questao" data-n="3" data-tipo="completar" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>O Y2H detecta interações do tipo <span class="quiz-menu" data-k="cTEtMzowOjA=" data-opcoes="binária|co-complexo" data-j="0"></span>, enquanto AP-MS e Co-IP detectam interações do tipo <span class="quiz-menu" data-k="cTEtMzoxOjE=" data-opcoes="binária|co-complexo" data-j="1"></span>.</p>
+<p>O Y2H detecta interações do tipo <span class="quiz-menu" data-opcoes="binária|co-complexo" data-k="cTEtMzowOjA=" data-j="0"></span>, enquanto AP-MS e Co-IP detectam interações do tipo <span class="quiz-menu" data-opcoes="binária|co-complexo" data-k="cTEtMzoxOjE=" data-j="1"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Y2H testa pares de proteínas; AP-MS e Co-IP capturam grupos de proteínas, o que exige um modelo (spoke ou matrix) para inferir os pares.</p>
 </div>
 </div>
-<div class="quiz-questao" data-tipo="completar" data-n="4" data-lacunas="2">
+<div class="quiz-questao" data-n="4" data-tipo="completar" data-lacunas="2">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Em um experimento AP-MS, uma isca capturou <strong>4 presas</strong>. Pelo modelo <strong>spoke</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDowOjQ=" data-j="0" data-tamanho="4"></span> interações; pelo modelo <strong>matrix</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDoxOjEw" data-j="1" data-tamanho="4"></span> interações.</p>
+<p>Em um experimento AP-MS, uma isca capturou <strong>4 presas</strong>. Pelo modelo <strong>spoke</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDowOjQ=" data-tamanho="4" data-j="0"></span> interações; pelo modelo <strong>matrix</strong>, inferimos <span class="quiz-lacuna" data-k="cTEtNDoxOjEw" data-tamanho="4" data-j="1"></span> interações.</p>
 </div>
 <div class="quiz-dicas">
 <div class="quiz-dica-texto">
@@ -986,7 +988,7 @@ Falso
 <p>Spoke liga só a isca a cada presa (4). Matrix liga todos contra todos: 5 × 4 / 2 = 10. Por isso o matrix tem maior cobertura, mas menor confiança.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="true" data-tipo="multipla" data-n="5" data-k="cTEtNTowLDEsMiwz">
+<div class="quiz-questao" data-n="5" data-k="cTEtNTowLDEsMiwz" data-tipo="multipla" data-multi="true">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1011,7 +1013,7 @@ Presença de cofatores e de outros parceiros de ligação.
 <p>Todos esses fatores influenciam: a interação pode ser específica de um momento celular.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-n="6" data-k="cTEtNjox">
+<div class="quiz-questao" data-n="6" data-k="cTEtNjox" data-tipo="multipla" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1036,7 +1038,7 @@ nós de alavancagem.
 <p><em>Hubs date</em> conectam módulos em momentos diferentes; <em>hubs party</em> interagem com todos os parceiros ao mesmo tempo, dentro de complexos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="vf" data-n="7" data-k="cTEtNzow">
+<div class="quiz-questao" data-n="7" data-k="cTEtNzow" data-tipo="vf" data-multi="false">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1055,7 +1057,7 @@ Falso
 <p>Verdadeiro. Essa observação foi feita por Jeong e colaboradores (2001) em levedura.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
 </div>

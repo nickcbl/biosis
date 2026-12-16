@@ -673,7 +673,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">15 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -706,6 +706,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Roteiro da prática
+    accDescr: Três partes: quantificação com featureCounts (teoria, comando, execução e arquivos de saída); conceitos de normalização (contagens brutas, tamanho de biblioteca e métodos); e análise com DESeq2 no R (importação, normalização, PCA, heatmap e interpretação), seguidas de discussão sobre similaridade entre amostras e outliers.
     A[Início: Aula Prática] --&gt; B[Pré-requisitos]
     B --&gt; C[PARTE 1: Quantificação com featureCounts]
     
@@ -928,9 +930,9 @@ document.addEventListener('DOMContentLoaded', function () {
 <li>São os números inteiros gerados pelo <code>featureCounts</code>.</li>
 <li><strong>Problemas:</strong>
 <ul>
-<li><span style="color: red;">Não são diretamente comparáveis entre amostras</span>.</li>
+<li><strong>Não são diretamente comparáveis entre amostras.</strong></li>
 <li>São influenciados pela profundidade de sequenciamento (<em>library size</em>) e pela <strong>composição da biblioteca</strong>.</li>
-<li><span style="background-color: #D8F8FF;">Genes mais longos tendem a receber mais reads.</span></li>
+<li><strong>Genes mais longos tendem a receber mais reads.</strong></li>
 </ul></li>
 </ul>
 </section>

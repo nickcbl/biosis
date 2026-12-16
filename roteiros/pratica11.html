@@ -614,7 +614,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">15 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -646,6 +646,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Etapa 1: consulta ao STRING
+    accDescr: Extrai-se a lista de genes do módulo e salva-se um arquivo com um gene por linha. No STRING, cola-se a lista na busca de múltiplas proteínas e escolhe-se o organismo. Se a cobertura não for adequada, revisam-se os identificadores; se for, exporta-se a rede em TSV.
 
 A[INÍCIO]
 A --&gt; B[Preparação dos genes]
@@ -694,6 +696,8 @@ class C orange
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Etapa 2: análise no Cytoscape
+    accDescr: Importa-se a rede TSV no Cytoscape, definindo origem e destino, e aplica-se um layout. Se o CytoHubba não estiver instalado, instala-se pelo App Manager. Escolhe-se um algoritmo de centralidade (Degree, MCC, MNC, EPC, Closeness ou Betweenness), calcula-se e exporta-se o ranking.
 
 A[INÍCIO DA ETAPA 2]
 
@@ -739,6 +743,8 @@ class G,H,I,J,K,L,M,N red
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Etapa 3: visualização e entrega
+    accDescr: Selecionam-se os 10 principais hubs, aplica-se um layout circular, estiliza-se e exporta-se a imagem da rede. Depois comparam-se os algoritmos, interpreta-se o significado biológico e entregam-se o TSV do STRING, o arquivo .cys, a tabela de centralidades, a imagem e o relatório.
 
 A[INÍCIO DA ETAPA 3]
 

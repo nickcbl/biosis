@@ -250,12 +250,12 @@ window.Quarto = {
 <meta property="og:title" content="02 — Grafos – CI0932 - Biologia de Sistemas">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/02-img1.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
-<meta property="og:image:alt" content="Gráfico">
+<meta property="og:image:alt" content="Exemplo de gráfico: gráfico de barras “Despesas domésticas por mês” com quatro categorias (entretenimento, supermercado, despesas domésticas e transporte) em janeiro, fevereiro e março; supermercado é a maior despesa em todos os meses, entre 230 e 260 reais.">
 <meta property="og:image:height" content="297">
 <meta property="og:image:width" content="497">
 <meta name="twitter:title" content="02 — Grafos – CI0932 - Biologia de Sistemas">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/02-img1.png">
-<meta name="twitter:image:alt" content="Gráfico">
+<meta name="twitter:image:alt" content="Exemplo de gráfico: gráfico de barras “Despesas domésticas por mês” com quatro categorias (entretenimento, supermercado, despesas domésticas e transporte) em janeiro, fevereiro e março; supermercado é a maior despesa em todos os meses, entre 230 e 260 reais.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -634,62 +634,64 @@ window.Quarto = {
   </ul></li>
   <li><a href="#grafo" id="toc-grafo" class="nav-link" data-scroll-target="#grafo"><span class="header-section-number">2</span> Grafo</a>
   <ul class="collapse">
-  <li><a href="#definição-1" id="toc-definição-1" class="nav-link" data-scroll-target="#definição-1"><span class="header-section-number">2.0.1</span> Definição 1</a></li>
-  <li><a href="#definição-2" id="toc-definição-2" class="nav-link" data-scroll-target="#definição-2"><span class="header-section-number">2.0.2</span> Definição 2</a></li>
-  <li><a href="#definição-2-expandida" id="toc-definição-2-expandida" class="nav-link" data-scroll-target="#definição-2-expandida"><span class="header-section-number">2.0.3</span> Definição 2 expandida</a></li>
-  <li><a href="#vértices-ou-nós" id="toc-vértices-ou-nós" class="nav-link" data-scroll-target="#vértices-ou-nós"><span class="header-section-number">2.1</span> Vértices ou nós</a></li>
-  <li><a href="#arestas" id="toc-arestas" class="nav-link" data-scroll-target="#arestas"><span class="header-section-number">2.2</span> Arestas</a></li>
-  <li><a href="#grafo-conectado-e-não-conectado" id="toc-grafo-conectado-e-não-conectado" class="nav-link" data-scroll-target="#grafo-conectado-e-não-conectado"><span class="header-section-number">2.3</span> Grafo conectado e não-conectado</a></li>
-  <li><a href="#algumas-definições" id="toc-algumas-definições" class="nav-link" data-scroll-target="#algumas-definições"><span class="header-section-number">2.4</span> Algumas definições</a>
+  <li><a href="#definição-1" id="toc-definição-1" class="nav-link" data-scroll-target="#definição-1"><span class="header-section-number">2.1</span> Definição 1</a>
   <ul class="collapse">
-  <li><a href="#adjacência" id="toc-adjacência" class="nav-link" data-scroll-target="#adjacência"><span class="header-section-number">2.4.1</span> Adjacência</a></li>
-  <li><a href="#grau" id="toc-grau" class="nav-link" data-scroll-target="#grau"><span class="header-section-number">2.4.2</span> Grau</a></li>
-  <li><a href="#grau-grafos-direcionados" id="toc-grau-grafos-direcionados" class="nav-link" data-scroll-target="#grau-grafos-direcionados"><span class="header-section-number">2.4.3</span> Grau (grafos direcionados)</a></li>
-  <li><a href="#laço" id="toc-laço" class="nav-link" data-scroll-target="#laço"><span class="header-section-number">2.4.4</span> Laço</a></li>
-  <li><a href="#layout" id="toc-layout" class="nav-link" data-scroll-target="#layout"><span class="header-section-number">2.4.5</span> Layout</a></li>
-  <li><a href="#force-directed-e-hierárquico" id="toc-force-directed-e-hierárquico" class="nav-link" data-scroll-target="#force-directed-e-hierárquico"><span class="header-section-number">2.4.6</span> Force-Directed e Hierárquico</a></li>
-  <li><a href="#circular-e-radial" id="toc-circular-e-radial" class="nav-link" data-scroll-target="#circular-e-radial"><span class="header-section-number">2.4.7</span> Circular e Radial</a></li>
+  <li><a href="#definição-2" id="toc-definição-2" class="nav-link" data-scroll-target="#definição-2"><span class="header-section-number">2.1.1</span> Definição 2</a></li>
   </ul></li>
-  <li><a href="#subgrafo" id="toc-subgrafo" class="nav-link" data-scroll-target="#subgrafo"><span class="header-section-number">2.5</span> Subgrafo</a>
+  <li><a href="#definição-2-expandida" id="toc-definição-2-expandida" class="nav-link" data-scroll-target="#definição-2-expandida"><span class="header-section-number">2.2</span> Definição 2 expandida</a></li>
+  <li><a href="#vértices-ou-nós" id="toc-vértices-ou-nós" class="nav-link" data-scroll-target="#vértices-ou-nós"><span class="header-section-number">2.3</span> Vértices ou nós</a></li>
+  <li><a href="#arestas" id="toc-arestas" class="nav-link" data-scroll-target="#arestas"><span class="header-section-number">2.4</span> Arestas</a></li>
+  <li><a href="#grafo-conectado-e-não-conectado" id="toc-grafo-conectado-e-não-conectado" class="nav-link" data-scroll-target="#grafo-conectado-e-não-conectado"><span class="header-section-number">2.5</span> Grafo conectado e não-conectado</a></li>
+  <li><a href="#algumas-definições" id="toc-algumas-definições" class="nav-link" data-scroll-target="#algumas-definições"><span class="header-section-number">2.6</span> Algumas definições</a>
   <ul class="collapse">
-  <li><a href="#subgrafo-induzido" id="toc-subgrafo-induzido" class="nav-link" data-scroll-target="#subgrafo-induzido"><span class="header-section-number">2.5.1</span> Subgrafo Induzido</a></li>
+  <li><a href="#adjacência" id="toc-adjacência" class="nav-link" data-scroll-target="#adjacência"><span class="header-section-number">2.6.1</span> Adjacência</a></li>
+  <li><a href="#grau" id="toc-grau" class="nav-link" data-scroll-target="#grau"><span class="header-section-number">2.6.2</span> Grau</a></li>
+  <li><a href="#grau-grafos-direcionados" id="toc-grau-grafos-direcionados" class="nav-link" data-scroll-target="#grau-grafos-direcionados"><span class="header-section-number">2.6.3</span> Grau (grafos direcionados)</a></li>
+  <li><a href="#laço" id="toc-laço" class="nav-link" data-scroll-target="#laço"><span class="header-section-number">2.6.4</span> Laço</a></li>
+  <li><a href="#layout" id="toc-layout" class="nav-link" data-scroll-target="#layout"><span class="header-section-number">2.6.5</span> Layout</a></li>
+  <li><a href="#force-directed-e-hierárquico" id="toc-force-directed-e-hierárquico" class="nav-link" data-scroll-target="#force-directed-e-hierárquico"><span class="header-section-number">2.6.6</span> Force-Directed e Hierárquico</a></li>
+  <li><a href="#circular-e-radial" id="toc-circular-e-radial" class="nav-link" data-scroll-target="#circular-e-radial"><span class="header-section-number">2.6.7</span> Circular e Radial</a></li>
   </ul></li>
-  <li><a href="#isomorfismo" id="toc-isomorfismo" class="nav-link" data-scroll-target="#isomorfismo"><span class="header-section-number">2.6</span> Isomorfismo</a></li>
-  <li><a href="#passeio-caminho-trilha" id="toc-passeio-caminho-trilha" class="nav-link" data-scroll-target="#passeio-caminho-trilha"><span class="header-section-number">2.7</span> Passeio &amp; Caminho &amp; Trilha</a>
+  <li><a href="#subgrafo" id="toc-subgrafo" class="nav-link" data-scroll-target="#subgrafo"><span class="header-section-number">2.7</span> Subgrafo</a>
   <ul class="collapse">
-  <li><a href="#passeio-walk" id="toc-passeio-walk" class="nav-link" data-scroll-target="#passeio-walk"><span class="header-section-number">2.7.1</span> Passeio (Walk)</a></li>
-  <li><a href="#caminho-path" id="toc-caminho-path" class="nav-link" data-scroll-target="#caminho-path"><span class="header-section-number">2.7.2</span> Caminho (Path)</a></li>
-  <li><a href="#trilha-ou-trajeto-trail" id="toc-trilha-ou-trajeto-trail" class="nav-link" data-scroll-target="#trilha-ou-trajeto-trail"><span class="header-section-number">2.7.3</span> Trilha ou Trajeto (Trail)</a></li>
-  <li><a href="#ciclo-cycle" id="toc-ciclo-cycle" class="nav-link" data-scroll-target="#ciclo-cycle"><span class="header-section-number">2.7.4</span> Ciclo (Cycle)</a></li>
+  <li><a href="#subgrafo-induzido" id="toc-subgrafo-induzido" class="nav-link" data-scroll-target="#subgrafo-induzido"><span class="header-section-number">2.7.1</span> Subgrafo Induzido</a></li>
   </ul></li>
-  <li><a href="#caminhos-especiais" id="toc-caminhos-especiais" class="nav-link" data-scroll-target="#caminhos-especiais"><span class="header-section-number">2.8</span> Caminhos especiais</a>
+  <li><a href="#isomorfismo" id="toc-isomorfismo" class="nav-link" data-scroll-target="#isomorfismo"><span class="header-section-number">2.8</span> Isomorfismo</a></li>
+  <li><a href="#passeio-caminho-trilha" id="toc-passeio-caminho-trilha" class="nav-link" data-scroll-target="#passeio-caminho-trilha"><span class="header-section-number">2.9</span> Passeio &amp; Caminho &amp; Trilha</a>
   <ul class="collapse">
-  <li><a href="#caminho-simples" id="toc-caminho-simples" class="nav-link" data-scroll-target="#caminho-simples"><span class="header-section-number">2.8.1</span> Caminho simples</a></li>
-  <li><a href="#caminho-euleriano" id="toc-caminho-euleriano" class="nav-link" data-scroll-target="#caminho-euleriano"><span class="header-section-number">2.8.2</span> Caminho Euleriano</a></li>
-  <li><a href="#caminho-hamiltoniano" id="toc-caminho-hamiltoniano" class="nav-link" data-scroll-target="#caminho-hamiltoniano"><span class="header-section-number">2.8.3</span> Caminho Hamiltoniano</a></li>
+  <li><a href="#passeio-walk" id="toc-passeio-walk" class="nav-link" data-scroll-target="#passeio-walk"><span class="header-section-number">2.9.1</span> Passeio (Walk)</a></li>
+  <li><a href="#caminho-path" id="toc-caminho-path" class="nav-link" data-scroll-target="#caminho-path"><span class="header-section-number">2.9.2</span> Caminho (Path)</a></li>
+  <li><a href="#trilha-ou-trajeto-trail" id="toc-trilha-ou-trajeto-trail" class="nav-link" data-scroll-target="#trilha-ou-trajeto-trail"><span class="header-section-number">2.9.3</span> Trilha ou Trajeto (Trail)</a></li>
+  <li><a href="#ciclo-cycle" id="toc-ciclo-cycle" class="nav-link" data-scroll-target="#ciclo-cycle"><span class="header-section-number">2.9.4</span> Ciclo (Cycle)</a></li>
   </ul></li>
-  <li><a href="#comprimento-e-ciclo" id="toc-comprimento-e-ciclo" class="nav-link" data-scroll-target="#comprimento-e-ciclo"><span class="header-section-number">2.9</span> Comprimento e Ciclo</a>
+  <li><a href="#caminhos-especiais" id="toc-caminhos-especiais" class="nav-link" data-scroll-target="#caminhos-especiais"><span class="header-section-number">2.10</span> Caminhos especiais</a>
   <ul class="collapse">
-  <li><a href="#comprimento" id="toc-comprimento" class="nav-link" data-scroll-target="#comprimento"><span class="header-section-number">2.9.1</span> Comprimento</a></li>
-  <li><a href="#ciclo" id="toc-ciclo" class="nav-link" data-scroll-target="#ciclo"><span class="header-section-number">2.9.2</span> Ciclo</a></li>
+  <li><a href="#caminho-simples" id="toc-caminho-simples" class="nav-link" data-scroll-target="#caminho-simples"><span class="header-section-number">2.10.1</span> Caminho simples</a></li>
+  <li><a href="#caminho-euleriano" id="toc-caminho-euleriano" class="nav-link" data-scroll-target="#caminho-euleriano"><span class="header-section-number">2.10.2</span> Caminho Euleriano</a></li>
+  <li><a href="#caminho-hamiltoniano" id="toc-caminho-hamiltoniano" class="nav-link" data-scroll-target="#caminho-hamiltoniano"><span class="header-section-number">2.10.3</span> Caminho Hamiltoniano</a></li>
   </ul></li>
-  <li><a href="#distância" id="toc-distância" class="nav-link" data-scroll-target="#distância"><span class="header-section-number">2.10</span> Distância</a>
+  <li><a href="#comprimento-e-ciclo" id="toc-comprimento-e-ciclo" class="nav-link" data-scroll-target="#comprimento-e-ciclo"><span class="header-section-number">2.11</span> Comprimento e Ciclo</a>
   <ul class="collapse">
-  <li><a href="#menor-caminho" id="toc-menor-caminho" class="nav-link" data-scroll-target="#menor-caminho"><span class="header-section-number">2.10.1</span> Menor caminho</a></li>
+  <li><a href="#comprimento" id="toc-comprimento" class="nav-link" data-scroll-target="#comprimento"><span class="header-section-number">2.11.1</span> Comprimento</a></li>
+  <li><a href="#ciclo" id="toc-ciclo" class="nav-link" data-scroll-target="#ciclo"><span class="header-section-number">2.11.2</span> Ciclo</a></li>
   </ul></li>
-  <li><a href="#outros-tipos-de-grafos" id="toc-outros-tipos-de-grafos" class="nav-link" data-scroll-target="#outros-tipos-de-grafos"><span class="header-section-number">2.11</span> Outros tipos de grafos</a>
+  <li><a href="#distância" id="toc-distância" class="nav-link" data-scroll-target="#distância"><span class="header-section-number">2.12</span> Distância</a>
   <ul class="collapse">
-  <li><a href="#grafos-mistos" id="toc-grafos-mistos" class="nav-link" data-scroll-target="#grafos-mistos"><span class="header-section-number">2.11.1</span> Grafos Mistos</a></li>
-  <li><a href="#multigrafo" id="toc-multigrafo" class="nav-link" data-scroll-target="#multigrafo"><span class="header-section-number">2.11.2</span> Multigrafo</a></li>
-  <li><a href="#grafo-valorado-ou-ponderado" id="toc-grafo-valorado-ou-ponderado" class="nav-link" data-scroll-target="#grafo-valorado-ou-ponderado"><span class="header-section-number">2.11.3</span> Grafo Valorado ou Ponderado</a></li>
-  <li><a href="#hipergrafo" id="toc-hipergrafo" class="nav-link" data-scroll-target="#hipergrafo"><span class="header-section-number">2.11.4</span> Hipergrafo</a></li>
-  <li><a href="#grafos-bipartidos" id="toc-grafos-bipartidos" class="nav-link" data-scroll-target="#grafos-bipartidos"><span class="header-section-number">2.11.5</span> Grafos Bipartidos</a></li>
+  <li><a href="#menor-caminho" id="toc-menor-caminho" class="nav-link" data-scroll-target="#menor-caminho"><span class="header-section-number">2.12.1</span> Menor caminho</a></li>
   </ul></li>
-  <li><a href="#árvores" id="toc-árvores" class="nav-link" data-scroll-target="#árvores"><span class="header-section-number">2.12</span> Árvores</a></li>
-  <li><a href="#representações-de-grafos" id="toc-representações-de-grafos" class="nav-link" data-scroll-target="#representações-de-grafos"><span class="header-section-number">2.13</span> Representações de grafos</a>
+  <li><a href="#outros-tipos-de-grafos" id="toc-outros-tipos-de-grafos" class="nav-link" data-scroll-target="#outros-tipos-de-grafos"><span class="header-section-number">2.13</span> Outros tipos de grafos</a>
   <ul class="collapse">
-  <li><a href="#matriz-de-adjacência" id="toc-matriz-de-adjacência" class="nav-link" data-scroll-target="#matriz-de-adjacência"><span class="header-section-number">2.13.1</span> Matriz de adjacência</a></li>
-  <li><a href="#lista-de-adjacência" id="toc-lista-de-adjacência" class="nav-link" data-scroll-target="#lista-de-adjacência"><span class="header-section-number">2.13.2</span> Lista de adjacência</a></li>
+  <li><a href="#grafos-mistos" id="toc-grafos-mistos" class="nav-link" data-scroll-target="#grafos-mistos"><span class="header-section-number">2.13.1</span> Grafos Mistos</a></li>
+  <li><a href="#multigrafo" id="toc-multigrafo" class="nav-link" data-scroll-target="#multigrafo"><span class="header-section-number">2.13.2</span> Multigrafo</a></li>
+  <li><a href="#grafo-valorado-ou-ponderado" id="toc-grafo-valorado-ou-ponderado" class="nav-link" data-scroll-target="#grafo-valorado-ou-ponderado"><span class="header-section-number">2.13.3</span> Grafo Valorado ou Ponderado</a></li>
+  <li><a href="#hipergrafo" id="toc-hipergrafo" class="nav-link" data-scroll-target="#hipergrafo"><span class="header-section-number">2.13.4</span> Hipergrafo</a></li>
+  <li><a href="#grafos-bipartidos" id="toc-grafos-bipartidos" class="nav-link" data-scroll-target="#grafos-bipartidos"><span class="header-section-number">2.13.5</span> Grafos Bipartidos</a></li>
+  </ul></li>
+  <li><a href="#árvores" id="toc-árvores" class="nav-link" data-scroll-target="#árvores"><span class="header-section-number">2.14</span> Árvores</a></li>
+  <li><a href="#representações-de-grafos" id="toc-representações-de-grafos" class="nav-link" data-scroll-target="#representações-de-grafos"><span class="header-section-number">2.15</span> Representações de grafos</a>
+  <ul class="collapse">
+  <li><a href="#matriz-de-adjacência" id="toc-matriz-de-adjacência" class="nav-link" data-scroll-target="#matriz-de-adjacência"><span class="header-section-number">2.15.1</span> Matriz de adjacência</a></li>
+  <li><a href="#lista-de-adjacência" id="toc-lista-de-adjacência" class="nav-link" data-scroll-target="#lista-de-adjacência"><span class="header-section-number">2.15.2</span> Lista de adjacência</a></li>
   </ul></li>
   </ul></li>
   <li><a href="#sec-questoes" id="toc-sec-questoes" class="nav-link" data-scroll-target="#sec-questoes"><span class="header-section-number">3</span> Questões de fixação</a></li>
@@ -720,7 +722,7 @@ window.Quarto = {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -745,23 +747,22 @@ window.Quarto = {
 <h1 data-number="1"><span class="header-section-number">1</span> Teoria de Grafos</h1>
 <section id="grafo-versus-gráfico" class="level2" data-number="1.1">
 <h2 data-number="1.1" class="anchored" data-anchor-id="grafo-versus-gráfico"><span class="header-section-number">1.1</span> Grafo versus Gráfico</h2>
-<div data-fig-align="center">
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><img src="img/02-img1.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%" alt="Gráfico"></td>
-<td style="text-align: center;"><img src="img/02-img2.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%" alt="Grafo"></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><strong>Gráfico</strong></td>
-<td style="text-align: center;"><strong>Grafo</strong></td>
-</tr>
-</tbody>
-</table>
+<div class="columns">
+<div class="column" style="width:48%;">
+<div class="quarto-figure quarto-figure-center" style="border: 3px solid black; border-radius: 8px;">
+<figure class="figure">
+<p><img src="img/02-img1.png" class="img-fluid figure-img" style="width:100.0%" alt="Exemplo de gráfico: gráfico de barras “Despesas domésticas por mês” com quatro categorias (entretenimento, supermercado, despesas domésticas e transporte) em janeiro, fevereiro e março; supermercado é a maior despesa em todos os meses, entre 230 e 260 reais."></p>
+<figcaption><strong>Gráfico</strong></figcaption>
+</figure>
+</div>
+</div><div class="column" style="width:48%;">
+<div class="quarto-figure quarto-figure-center" style="border: 3px solid black; border-radius: 8px;">
+<figure class="figure">
+<p><img src="img/02-img2.png" class="img-fluid figure-img" style="width:100.0%" alt="Exemplo de grafo: sete vértices (A a G) ligados por arestas com pesos numéricos. Ligações: A–B 7, A–D 5, B–C 8, B–D 9, B–E 7, C–E 5, D–E 15, D–F 6, E–F 8, E–G 9 e F–G 11."></p>
+<figcaption><strong>Grafo</strong></figcaption>
+</figure>
+</div>
+</div>
 </div>
 <center>
 <strong>Primeiramente, não confundir GRAFO com GRÁFICO.</strong>
@@ -770,7 +771,7 @@ window.Quarto = {
 <section id="pontes-de-königsberg" class="level2" data-number="1.2">
 <h2 data-number="1.2" class="anchored" data-anchor-id="pontes-de-königsberg"><span class="header-section-number">1.2</span> Pontes de Königsberg</h2>
 <p><strong>É possível andar pela cidade atravessando cada ponte exatamente uma vez?</strong></p>
-<p><img src="img/02-img3.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%"></p>
+<p><img src="img/02-img3.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%" alt="Mapa antigo da cidade de Königsberg, com o rio Pregel em azul dividindo a cidade em quatro regiões, incluindo uma ilha central, e as sete pontes destacadas em vermelho."></p>
 <p>O problema das Sete Pontes de Königsberg (atual Kaliningrado) é o quebra-cabeça histórico que deu origem à Teoria dos Grafos. A cidade era dividida por um rio em quatro regiões — uma ilha e três margens — ligadas por sete pontes, e o desafio era encontrar um passeio que atravessasse cada ponte exatamente uma vez.</p>
 </section>
 <section id="leonhard-euler" class="level2" data-number="1.3">
@@ -778,7 +779,7 @@ window.Quarto = {
 <p>Matemático e físico suíço. Tentou responder à questão sobre as pontes de Königsberg (atual Kaliningrado) e, para tanto, desenvolveu a <strong>Teoria dos Grafos</strong>.</p>
 <div class="quarto-figure quarto-figure-center" style="display:block; margin-left:auto; margin-right:auto; border-radius:2px; padding:15px; background:white; box-shadow:0 4px 8px rgba(0,0,0,0.2); border:1px solid #ddd; width:250px;">
 <figure class="figure">
-<p><img src="img/02-img4.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img4.png" class="img-fluid figure-img" alt="Pintura a óleo de Leonhard Euler, homem de peruca branca e roupão listrado escuro, sentado junto a uma mesa com papéis manuscritos."></p>
 <figcaption>Leonhard Euler</figcaption>
 </figure>
 </div>
@@ -868,15 +869,15 @@ window.Quarto = {
 </section>
 <section id="pontes-de-königsberg-resolução" class="level2" data-number="1.4">
 <h2 data-number="1.4" class="anchored" data-anchor-id="pontes-de-königsberg-resolução"><span class="header-section-number">1.4</span> Pontes de Königsberg: Resolução</h2>
-<p><img src="img/02-img5.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%"></p>
+<p><img src="img/02-img5.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:90.0%" alt="O mesmo mapa de Königsberg com o grafo de Euler sobreposto: quatro círculos azuis (as quatro regiões da cidade) ligados por sete linhas vermelhas (as pontes). Três vértices têm três ligações e a ilha central tem cinco; todos têm grau ímpar."></p>
 <p><strong>É possível andar pela cidade atravessando cada ponte exatamente uma vez?</strong> Euler demonstrou que <strong>não</strong>: como todos os quatro vértices do grafo têm grau ímpar (número ímpar de pontes), não existe um caminho que percorra cada aresta exatamente uma vez sem repetição — condição que hoje conhecemos como a exigência de um <strong>caminho euleriano</strong>.</p>
 <hr>
 </section>
 </section>
 <section id="grafo" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Grafo</h1>
-<section id="definição-1" class="level3" data-number="2.0.1">
-<h3 data-number="2.0.1" class="anchored" data-anchor-id="definição-1"><span class="header-section-number">2.0.1</span> Definição 1</h3>
+<section id="definição-1" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="definição-1"><span class="header-section-number">2.1</span> Definição 1</h2>
 <p>Um grafo é uma representação matemática de um objeto consistindo de <strong>vértices (nós)</strong> e <strong>arestas</strong>, representando elementos e conexões, respectivamente.</p>
 <p><strong>G = (V, E)</strong> — o grafo G é um conjunto formado por um conjunto de vértices V e um conjunto de arestas E.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -894,9 +895,8 @@ V: vértices (ex.: genes, proteínas, metabólitos).<br>
 E: arestas (ex.: interações, reações químicas).</p>
 </div>
 </div>
-</section>
-<section id="definição-2" class="level3" data-number="2.0.2">
-<h3 data-number="2.0.2" class="anchored" data-anchor-id="definição-2"><span class="header-section-number">2.0.2</span> Definição 2</h3>
+<section id="definição-2" class="level3" data-number="2.1.1">
+<h3 data-number="2.1.1" class="anchored" data-anchor-id="definição-2"><span class="header-section-number">2.1.1</span> Definição 2</h3>
 <p><strong>G = (V, E)</strong><br>
 O grafo G é um conjunto formado por um conjunto de vértices <strong>V = {v₁, v₂, v₃, …, vₙ}</strong> e um conjunto de arestas <strong>E = {(v₁, v₂), (v₃, vₙ), …, (vₓ, vᵤ)}</strong>.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -915,14 +915,15 @@ E = {GeneA → GeneB, GeneB → GeneC}</p>
 </div>
 </div>
 </section>
-<section id="definição-2-expandida" class="level3" data-number="2.0.3">
-<h3 data-number="2.0.3" class="anchored" data-anchor-id="definição-2-expandida"><span class="header-section-number">2.0.3</span> Definição 2 expandida</h3>
+</section>
+<section id="definição-2-expandida" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="definição-2-expandida"><span class="header-section-number">2.2</span> Definição 2 expandida</h2>
 <p><strong>G = (V, E)</strong><br>
 O grafo G é um conjunto formado por um conjunto de vértices V e um conjunto de arestas E. Um grafo é uma representação matemática de um objeto consistindo de vértices (nós) e arestas representando elementos e conexões, respectivamente.</p>
 <hr>
 </section>
-<section id="vértices-ou-nós" class="level2" data-number="2.1">
-<h2 data-number="2.1" class="anchored" data-anchor-id="vértices-ou-nós"><span class="header-section-number">2.1</span> Vértices ou nós</h2>
+<section id="vértices-ou-nós" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="vértices-ou-nós"><span class="header-section-number">2.3</span> Vértices ou nós</h2>
 <ul>
 <li>São os elementos do grafo. Os elementos podem ser qualquer coisa:
 <ul>
@@ -934,7 +935,7 @@ O grafo G é um conjunto formado por um conjunto de vértices V e um conjunto de
 <li>…</li>
 </ul></li>
 </ul>
-<p><img src="img/02-Grafos_6.jpg" class="img-fluid" style="width:24.0%"> <img src="img/02-Grafos_7.jpg" class="img-fluid" style="width:24.0%"> <img src="img/02-Grafos_8.jpg" class="img-fluid" style="width:24.0%"> <img src="img/02-Grafos_9.jpg" class="img-fluid" style="width:24.0%"></p>
+<p><img src="img/02-Grafos_6.jpg" class="img-fluid" style="width:24.0%" alt="Ícone de três pessoas ligadas por linhas a um ponto central, representando pessoas como vértices de um grafo."> <img src="img/02-Grafos_7.jpg" class="img-fluid" style="width:24.0%" alt="Dois ícones de marcador de mapa com uma bandeja de restaurante, representando locais como vértices de um grafo."> <img src="img/02-Grafos_8.jpg" class="img-fluid" style="width:24.0%" alt="Ícones de duas duplas hélices de DNA, representando genes como vértices de um grafo."> <img src="img/02-Grafos_9.jpg" class="img-fluid" style="width:24.0%" alt="Dez ícones de animais em silhueta (flamingo, girafa, coruja, galinha, aranha, zebra, vaca, camelo, cachorro e borboleta), representando animais como vértices de um grafo."></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -949,8 +950,8 @@ Dica
 </div>
 </div>
 </section>
-<section id="arestas" class="level2" data-number="2.2">
-<h2 data-number="2.2" class="anchored" data-anchor-id="arestas"><span class="header-section-number">2.2</span> Arestas</h2>
+<section id="arestas" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="arestas"><span class="header-section-number">2.4</span> Arestas</h2>
 <p>As arestas indicam relações entre os elementos. O significado da relação pode mudar dependendo dos elementos. Por isso as arestas podem ser:</p>
 <ul>
 <li><p><strong>Não-direcionadas</strong> ― : (v₁, v₂) = (v₂, v₁)<br>
@@ -972,7 +973,7 @@ Quando a ligação entre os dados indica precedência ou ordem:</p>
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/02-img6.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img6.png" class="img-fluid figure-img" alt="Grafo direcionado com quatro vértices amarelos nos cantos de um retângulo e setas vermelhas: superior esquerdo aponta para inferior esquerdo e para inferior direito; inferior esquerdo aponta para inferior direito; inferior direito aponta para superior direito."></p>
 <figcaption>Direcionado</figcaption>
 </figure>
 </div>
@@ -983,15 +984,15 @@ Quando a ligação entre os dados indica precedência ou ordem:</p>
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/02-img7.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img7.png" class="img-fluid figure-img" alt="Grafo não direcionado com os mesmos quatro vértices amarelos e cinco arestas sem setas: os quatro lados do retângulo e uma diagonal."></p>
 <figcaption>Não-direcionado</figcaption>
 </figure>
 </div>
 </center>
 <hr>
 </section>
-<section id="grafo-conectado-e-não-conectado" class="level2" data-number="2.3">
-<h2 data-number="2.3" class="anchored" data-anchor-id="grafo-conectado-e-não-conectado"><span class="header-section-number">2.3</span> Grafo conectado e não-conectado</h2>
+<section id="grafo-conectado-e-não-conectado" class="level2" data-number="2.5">
+<h2 data-number="2.5" class="anchored" data-anchor-id="grafo-conectado-e-não-conectado"><span class="header-section-number">2.5</span> Grafo conectado e não-conectado</h2>
 <ul>
 <li>Um grafo não-direcionado é <strong>conectado</strong> quando possui pelo menos um vértice e existe um caminho entre cada par de vértices.</li>
 <li>Em um grafo conectado, não há vértices inacessíveis.</li>
@@ -1017,10 +1018,10 @@ Quando a ligação entre os dados indica precedência ou ordem:</p>
 </div>
 <hr>
 </section>
-<section id="algumas-definições" class="level2" data-number="2.4">
-<h2 data-number="2.4" class="anchored" data-anchor-id="algumas-definições"><span class="header-section-number">2.4</span> Algumas definições</h2>
-<section id="adjacência" class="level3" data-number="2.4.1">
-<h3 data-number="2.4.1" class="anchored" data-anchor-id="adjacência"><span class="header-section-number">2.4.1</span> Adjacência</h3>
+<section id="algumas-definições" class="level2" data-number="2.6">
+<h2 data-number="2.6" class="anchored" data-anchor-id="algumas-definições"><span class="header-section-number">2.6</span> Algumas definições</h2>
+<section id="adjacência" class="level3" data-number="2.6.1">
+<h3 data-number="2.6.1" class="anchored" data-anchor-id="adjacência"><span class="header-section-number">2.6.1</span> Adjacência</h3>
 <p>Se os vértices compartilham da mesma aresta então eles são <strong>adjacentes</strong> entre si.</p>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -1035,30 +1036,30 @@ Quando a ligação entre os dados indica precedência ou ordem:</p>
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/02-img8.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img8.png" class="img-fluid figure-img" alt="Grafo não direcionado com vértices A, B, C e D e arestas A–B, A–C, A–D, B–D e C–D. Vértices ligados por uma aresta são adjacentes."></p>
 <figcaption>Nós com arestas entre si são adjacentes</figcaption>
 </figure>
 </div>
 </center>
 </section>
-<section id="grau" class="level3" data-number="2.4.2">
-<h3 data-number="2.4.2" class="anchored" data-anchor-id="grau"><span class="header-section-number">2.4.2</span> Grau</h3>
+<section id="grau" class="level3" data-number="2.6.2">
+<h3 data-number="2.6.2" class="anchored" data-anchor-id="grau"><span class="header-section-number">2.6.2</span> Grau</h3>
 <p>O grau de um vértice é o número de arestas que incidem nele.</p>
 <p>Exemplo:</p>
 <center>
-<img src="img/02-img9.png" class="img-fluid">
+<img src="img/02-img9.png" class="img-fluid" alt="O mesmo grafo A, B, C, D com o grau de cada vértice em vermelho: A tem grau 3, B grau 2, C grau 2 e D grau 3.">
 </center>
 </section>
-<section id="grau-grafos-direcionados" class="level3" data-number="2.4.3">
-<h3 data-number="2.4.3" class="anchored" data-anchor-id="grau-grafos-direcionados"><span class="header-section-number">2.4.3</span> Grau (grafos direcionados)</h3>
+<section id="grau-grafos-direcionados" class="level3" data-number="2.6.3">
+<h3 data-number="2.6.3" class="anchored" data-anchor-id="grau-grafos-direcionados"><span class="header-section-number">2.6.3</span> Grau (grafos direcionados)</h3>
 <p>Para o grafo direcionado, o grau de vértice pode ser dividido em: - <strong>Grau de entrada</strong> - <strong>Grau de saída</strong></p>
 <p>Exemplo:</p>
 <center>
-<img src="img/02-img10.png" class="img-fluid">
+<img src="img/02-img10.png" class="img-fluid" alt="Grafo direcionado com vértices A, B, C e D e arestas A→B, A→C, A→D, B→D, C→D e D→C. Ao lado de cada vértice há dois números, em vermelho e em azul (graus de saída e de entrada): A 3 e 0; B 1 e 1; C 1 e 1; D 1 e 3.">
 </center>
 </section>
-<section id="laço" class="level3" data-number="2.4.4">
-<h3 data-number="2.4.4" class="anchored" data-anchor-id="laço"><span class="header-section-number">2.4.4</span> Laço</h3>
+<section id="laço" class="level3" data-number="2.6.4">
+<h3 data-number="2.6.4" class="anchored" data-anchor-id="laço"><span class="header-section-number">2.6.4</span> Laço</h3>
 <p>Quando uma aresta começa e termina em um mesmo vértice ela é chamada de <strong>laço</strong> (loop).</p>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -1163,8 +1164,8 @@ Quando a ligação entre os dados indica precedência ou ordem:</p>
 </div>
 </div>
 </section>
-<section id="layout" class="level3" data-number="2.4.5">
-<h3 data-number="2.4.5" class="anchored" data-anchor-id="layout"><span class="header-section-number">2.4.5</span> Layout</h3>
+<section id="layout" class="level3" data-number="2.6.5">
+<h3 data-number="2.6.5" class="anchored" data-anchor-id="layout"><span class="header-section-number">2.6.5</span> Layout</h3>
 <p>É a posição dos vértices e o desenho das arestas — o mapeamento dos vértices e arestas de um grafo G=(V,E) em posições geométricas (coordenadas), seguindo regras que podem minimizar cruzamentos de arestas, destacar hierarquias ou comunidades, e facilitar a identificação de padrões.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1222,13 +1223,13 @@ Aviso
 </tbody>
 </table>
 </section>
-<section id="force-directed-e-hierárquico" class="level3" data-number="2.4.6">
-<h3 data-number="2.4.6" class="anchored" data-anchor-id="force-directed-e-hierárquico"><span class="header-section-number">2.4.6</span> Force-Directed e Hierárquico</h3>
-<p><img src="img/02-Grafos_28.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Force-Directed"> <img src="img/02-Grafos_29.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Hierárquico"></p>
+<section id="force-directed-e-hierárquico" class="level3" data-number="2.6.6">
+<h3 data-number="2.6.6" class="anchored" data-anchor-id="force-directed-e-hierárquico"><span class="header-section-number">2.6.6</span> Force-Directed e Hierárquico</h3>
+<p><img src="img/02-Grafos_28.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Exemplo de layout force-directed: rede com cerca de 70 vértices verdes e cinza, de tamanhos variados, espalhados de forma orgânica. Vértices muito conectados ficam no centro dos agrupamentos e há um vértice com muitas pontas soltas à direita."> <img src="img/02-Grafos_29.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Exemplo de layout hierárquico: grafo direcionado com vértices rosa dispostos em camadas de cima para baixo, como uma cascata, com setas descendo de um vértice raiz no topo até um vértice na base."></p>
 </section>
-<section id="circular-e-radial" class="level3" data-number="2.4.7">
-<h3 data-number="2.4.7" class="anchored" data-anchor-id="circular-e-radial"><span class="header-section-number">2.4.7</span> Circular e Radial</h3>
-<p><img src="img/02-Grafos_30.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Circular"> <img src="img/02-Grafos_31.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Radial"></p>
+<section id="circular-e-radial" class="level3" data-number="2.6.7">
+<h3 data-number="2.6.7" class="anchored" data-anchor-id="circular-e-radial"><span class="header-section-number">2.6.7</span> Circular e Radial</h3>
+<p><img src="img/02-Grafos_30.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Exemplo de layout circular: cerca de 100 vértices com ícones de pessoas distribuídos em um grande círculo, com arestas curvas cinza cruzando o interior e agrupamentos de ligações entre vizinhos."> <img src="img/02-Grafos_31.png" class="img-fluid" style="object-fit: contain;;width:49.0%" alt="Exemplo de layout radial: árvore circular de classificação de vírus, com a raiz “Viruses” no centro e ramos irradiando para grupos e famílias até as folhas rotuladas na borda externa."></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1251,18 +1252,18 @@ Nota
 <hr>
 </section>
 </section>
-<section id="subgrafo" class="level2" data-number="2.5">
-<h2 data-number="2.5" class="anchored" data-anchor-id="subgrafo"><span class="header-section-number">2.5</span> Subgrafo</h2>
+<section id="subgrafo" class="level2" data-number="2.7">
+<h2 data-number="2.7" class="anchored" data-anchor-id="subgrafo"><span class="header-section-number">2.7</span> Subgrafo</h2>
 <p><strong>G’ = (V’, E’)</strong> onde V’ é um subconjunto de V e E’ é um subconjunto de E.<br>
 Isso implica que E’ só possui arestas que começam e terminam em vértices que estão em V’.</p>
-<section id="subgrafo-induzido" class="level3" data-number="2.5.1">
-<h3 data-number="2.5.1" class="anchored" data-anchor-id="subgrafo-induzido"><span class="header-section-number">2.5.1</span> Subgrafo Induzido</h3>
+<section id="subgrafo-induzido" class="level3" data-number="2.7.1">
+<h3 data-number="2.7.1" class="anchored" data-anchor-id="subgrafo-induzido"><span class="header-section-number">2.7.1</span> Subgrafo Induzido</h3>
 <p>Se G’ é um subgrafo de G e E’ possui <strong>todas as arestas de E que ligam os vértices de V’</strong>, então esse subgrafo é chamado de <strong>grafo induzido</strong>.</p>
 <p>Exemplo:</p>
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/02-img12.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img12.png" class="img-fluid figure-img" alt="Grafo de sete vértices numerados com o subgrafo destacado: vértices 1, 2, 5, 6 e 7 em vermelho e arestas 1–2, 5–6 e 5–7 em laranja grosso. Os vértices 3 e 4 são brancos, e as arestas 1–7, o laço em 5 e as ligações com 3 e 4 ficam finas, fora do subgrafo."></p>
 <figcaption>E’ = {1,2; 5,6; 5,7}</figcaption>
 </figure>
 </div>
@@ -1270,7 +1271,7 @@ Isso implica que E’ só possui arestas que começam e terminam em vértices qu
 <center>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/02-img13.png" class="img-fluid figure-img"></p>
+<p><img src="img/02-img13.png" class="img-fluid figure-img" alt="O mesmo grafo com o subgrafo induzido destacado: vértices 1, 2, 5, 6 e 7 em vermelho e todas as arestas entre eles em laranja (1–2, 1–7, o laço em 5, 5–6 e 5–7). Só os vértices 3 e 4 e suas arestas ficam de fora."></p>
 <figcaption>E’ = {1,2; 1,7; 5,5; 5,6; 5,7}</figcaption>
 </figure>
 </div>
@@ -1281,8 +1282,8 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 <hr>
 </section>
 </section>
-<section id="isomorfismo" class="level2" data-number="2.6">
-<h2 data-number="2.6" class="anchored" data-anchor-id="isomorfismo"><span class="header-section-number">2.6</span> Isomorfismo</h2>
+<section id="isomorfismo" class="level2" data-number="2.8">
+<h2 data-number="2.8" class="anchored" data-anchor-id="isomorfismo"><span class="header-section-number">2.8</span> Isomorfismo</h2>
 <p>Dois grafos G₁ = (V₁, E₁) e G₂ = (V₂, E₂) são <strong>isomorfos</strong> se existir um mapeamento bijetivo entre os vértices de V₁ e V₂ com a propriedade de que quaisquer dois vértices u, v ∊ V₁ são adjacentes se, e somente se, os dois vértices correspondentes no outro grafo também forem adjacentes.</p>
 <p><strong>Traduzindo:</strong> se um grafo possui os mesmos vértices que outro grafo e esses vértices mantêm a adjacência nos dois grafos. Ou seja:</p>
 <ul>
@@ -1291,10 +1292,10 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 <li>Em outras palavras: os grafos têm a mesma “forma” ou topologia, mas podem diferir nos rótulos dos vértices/arestas.</li>
 </ul>
 <center>
-<img src="img/02-img14.png" class="img-fluid">
+<img src="img/02-img14.png" class="img-fluid" alt="Dois desenhos do mesmo grafo de cinco vértices, um ciclo 1–2–3–4–5–1: à esquerda, com as arestas se cruzando; à direita, em formato de M sem cruzamentos. São grafos isomorfos desenhados de formas diferentes.">
 </center>
 <center>
-<img src="img/02-Grafos_32.png" class="img-fluid">
+<img src="img/02-Grafos_32.png" class="img-fluid" alt="Dois grafos isomorfos com oito vértices: à esquerda, numerados de 1 a 8 em formato de losango duplo; à direita, letras de a a h em duas colunas, com muitas arestas cruzadas. No centro, a correspondência: 1→a, 2→e, 3→b, 4→f, 5→g, 6→c, 7→h e 8→d.">
 </center>
 <p><strong>Por que o isomorfismo é importante na Biologia?</strong></p>
 <ul>
@@ -1304,33 +1305,33 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 </ul>
 <hr>
 </section>
-<section id="passeio-caminho-trilha" class="level2" data-number="2.7">
-<h2 data-number="2.7" class="anchored" data-anchor-id="passeio-caminho-trilha"><span class="header-section-number">2.7</span> Passeio &amp; Caminho &amp; Trilha</h2>
-<section id="passeio-walk" class="level3" data-number="2.7.1">
-<h3 data-number="2.7.1" class="anchored" data-anchor-id="passeio-walk"><span class="header-section-number">2.7.1</span> Passeio (Walk)</h3>
+<section id="passeio-caminho-trilha" class="level2" data-number="2.9">
+<h2 data-number="2.9" class="anchored" data-anchor-id="passeio-caminho-trilha"><span class="header-section-number">2.9</span> Passeio &amp; Caminho &amp; Trilha</h2>
+<section id="passeio-walk" class="level3" data-number="2.9.1">
+<h3 data-number="2.9.1" class="anchored" data-anchor-id="passeio-walk"><span class="header-section-number">2.9.1</span> Passeio (Walk)</h3>
 <p>Um passeio de comprimento <em>k</em> em um grafo é uma sequência alternante de vértices e arestas v₀, e₀, v₁, e₁, v₂, e₂, … , vₖ₋₁, eₖ₋₁, vₖ, que começa e termina em vértices, onde cada aresta eᵢ conecta os vértices vᵢ e vᵢ₊₁. Vértices e arestas podem se repetir.</p>
 </section>
-<section id="caminho-path" class="level3" data-number="2.7.2">
-<h3 data-number="2.7.2" class="anchored" data-anchor-id="caminho-path"><span class="header-section-number">2.7.2</span> Caminho (Path)</h3>
+<section id="caminho-path" class="level3" data-number="2.9.2">
+<h3 data-number="2.9.2" class="anchored" data-anchor-id="caminho-path"><span class="header-section-number">2.9.2</span> Caminho (Path)</h3>
 <p>Um caminho é um passeio no qual todos os vértices (exceto, possivelmente, o primeiro e o último) são distintos — e, portanto, também sem arestas repetidas.</p>
 <p><em>Exemplo:</em> A, e₁, B, e₂, C (vértices distintos).</p>
 </section>
-<section id="trilha-ou-trajeto-trail" class="level3" data-number="2.7.3">
-<h3 data-number="2.7.3" class="anchored" data-anchor-id="trilha-ou-trajeto-trail"><span class="header-section-number">2.7.3</span> Trilha ou Trajeto (Trail)</h3>
+<section id="trilha-ou-trajeto-trail" class="level3" data-number="2.9.3">
+<h3 data-number="2.9.3" class="anchored" data-anchor-id="trilha-ou-trajeto-trail"><span class="header-section-number">2.9.3</span> Trilha ou Trajeto (Trail)</h3>
 <p>Trilha é um passeio onde todas as arestas são distintas, mas os vértices podem se repetir.</p>
 <p><em>Exemplo:</em> A, e₁, B, e₂, C, e₃, A, e₄, D (usa cada aresta apenas uma vez).</p>
 </section>
-<section id="ciclo-cycle" class="level3" data-number="2.7.4">
-<h3 data-number="2.7.4" class="anchored" data-anchor-id="ciclo-cycle"><span class="header-section-number">2.7.4</span> Ciclo (Cycle)</h3>
+<section id="ciclo-cycle" class="level3" data-number="2.9.4">
+<h3 data-number="2.9.4" class="anchored" data-anchor-id="ciclo-cycle"><span class="header-section-number">2.9.4</span> Ciclo (Cycle)</h3>
 <p>Passeio fechado (v₀ = vₖ), sem repetir arestas e com vértices distintos, exceto o primeiro e o último.</p>
 <p><em>Exemplo:</em> A, e₁, B, e₂, C, e₃, A. <em>Exemplo biológico:</em> o Ciclo de Krebs é uma rede metabólica circular.</p>
 <hr>
 </section>
 </section>
-<section id="caminhos-especiais" class="level2" data-number="2.8">
-<h2 data-number="2.8" class="anchored" data-anchor-id="caminhos-especiais"><span class="header-section-number">2.8</span> Caminhos especiais</h2>
-<section id="caminho-simples" class="level3" data-number="2.8.1">
-<h3 data-number="2.8.1" class="anchored" data-anchor-id="caminho-simples"><span class="header-section-number">2.8.1</span> Caminho simples</h3>
+<section id="caminhos-especiais" class="level2" data-number="2.10">
+<h2 data-number="2.10" class="anchored" data-anchor-id="caminhos-especiais"><span class="header-section-number">2.10</span> Caminhos especiais</h2>
+<section id="caminho-simples" class="level3" data-number="2.10.1">
+<h3 data-number="2.10.1" class="anchored" data-anchor-id="caminho-simples"><span class="header-section-number">2.10.1</span> Caminho simples</h3>
 <p>Um caminho em que todos os vértices são diferentes — uma sequência de vértices conectados por arestas, sem repetição de vértices ou arestas.</p>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -1343,8 +1344,8 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 </div>
 </div>
 </section>
-<section id="caminho-euleriano" class="level3" data-number="2.8.2">
-<h3 data-number="2.8.2" class="anchored" data-anchor-id="caminho-euleriano"><span class="header-section-number">2.8.2</span> Caminho Euleriano</h3>
+<section id="caminho-euleriano" class="level3" data-number="2.10.2">
+<h3 data-number="2.10.2" class="anchored" data-anchor-id="caminho-euleriano"><span class="header-section-number">2.10.2</span> Caminho Euleriano</h3>
 <p>Um Caminho Euleriano é um caminho em um grafo que visita <strong>cada aresta</strong> apenas uma vez.</p>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -1357,8 +1358,8 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 </div>
 </div>
 </section>
-<section id="caminho-hamiltoniano" class="level3" data-number="2.8.3">
-<h3 data-number="2.8.3" class="anchored" data-anchor-id="caminho-hamiltoniano"><span class="header-section-number">2.8.3</span> Caminho Hamiltoniano</h3>
+<section id="caminho-hamiltoniano" class="level3" data-number="2.10.3">
+<h3 data-number="2.10.3" class="anchored" data-anchor-id="caminho-hamiltoniano"><span class="header-section-number">2.10.3</span> Caminho Hamiltoniano</h3>
 <p>Um caminho hamiltoniano é um caminho que permite passar por todos os vértices de um grafo G, não repetindo nenhum, ou seja, passar por todos uma só vez cada.</p>
 <div class="callout callout-style-simple callout-none no-icon">
 <div class="callout-body d-flex">
@@ -1373,37 +1374,37 @@ Vértices: 1, 2, 5, 7, 6, 3, 4
 <hr>
 </section>
 </section>
-<section id="comprimento-e-ciclo" class="level2" data-number="2.9">
-<h2 data-number="2.9" class="anchored" data-anchor-id="comprimento-e-ciclo"><span class="header-section-number">2.9</span> Comprimento e Ciclo</h2>
-<section id="comprimento" class="level3" data-number="2.9.1">
-<h3 data-number="2.9.1" class="anchored" data-anchor-id="comprimento"><span class="header-section-number">2.9.1</span> Comprimento</h3>
+<section id="comprimento-e-ciclo" class="level2" data-number="2.11">
+<h2 data-number="2.11" class="anchored" data-anchor-id="comprimento-e-ciclo"><span class="header-section-number">2.11</span> Comprimento e Ciclo</h2>
+<section id="comprimento" class="level3" data-number="2.11.1">
+<h3 data-number="2.11.1" class="anchored" data-anchor-id="comprimento"><span class="header-section-number">2.11.1</span> Comprimento</h3>
 <p>É dado pelo número de arestas atravessadas de um vértice inicial a um vértice final.</p>
 </section>
-<section id="ciclo" class="level3" data-number="2.9.2">
-<h3 data-number="2.9.2" class="anchored" data-anchor-id="ciclo"><span class="header-section-number">2.9.2</span> Ciclo</h3>
+<section id="ciclo" class="level3" data-number="2.11.2">
+<h3 data-number="2.11.2" class="anchored" data-anchor-id="ciclo"><span class="header-section-number">2.11.2</span> Ciclo</h3>
 <p>Um caminho em que o vértice de início e o vértice de término são o mesmo.</p>
 <hr>
 </section>
 </section>
-<section id="distância" class="level2" data-number="2.10">
-<h2 data-number="2.10" class="anchored" data-anchor-id="distância"><span class="header-section-number">2.10</span> Distância</h2>
+<section id="distância" class="level2" data-number="2.12">
+<h2 data-number="2.12" class="anchored" data-anchor-id="distância"><span class="header-section-number">2.12</span> Distância</h2>
 <p>A <strong>distância</strong> entre dois vértices é o comprimento do menor caminho entre eles, ou ∞ se não existir um menor caminho.</p>
-<section id="menor-caminho" class="level3" data-number="2.10.1">
-<h3 data-number="2.10.1" class="anchored" data-anchor-id="menor-caminho"><span class="header-section-number">2.10.1</span> Menor caminho</h3>
+<section id="menor-caminho" class="level3" data-number="2.12.1">
+<h3 data-number="2.12.1" class="anchored" data-anchor-id="menor-caminho"><span class="header-section-number">2.12.1</span> Menor caminho</h3>
 <p>É um caminho de tamanho mínimo entre dois vértices. Podem existir vários menores caminhos (obrigatoriamente do mesmo tamanho), passando por diferentes vértices, entre dois vértices.</p>
 <p><strong>Exemplo</strong>:<br>
 Fazer a distância entre 6 e 2 passando por 5 e por 3.<br>
 Depois fazer a distância entre 6 e 1 passando por 5 e por 3.</p>
 <center>
-<img src="img/02-img24.png" class="img-fluid">
+<img src="img/02-img24.png" class="img-fluid" alt="Grafo não direcionado com seis vértices e arestas 1–2, 1–5, 2–3, 2–5, 3–4, 4–5 e 4–6, usado no exemplo de distância entre vértices.">
 </center>
 <hr>
 </section>
 </section>
-<section id="outros-tipos-de-grafos" class="level2" data-number="2.11">
-<h2 data-number="2.11" class="anchored" data-anchor-id="outros-tipos-de-grafos"><span class="header-section-number">2.11</span> Outros tipos de grafos</h2>
-<section id="grafos-mistos" class="level3" data-number="2.11.1">
-<h3 data-number="2.11.1" class="anchored" data-anchor-id="grafos-mistos"><span class="header-section-number">2.11.1</span> Grafos Mistos</h3>
+<section id="outros-tipos-de-grafos" class="level2" data-number="2.13">
+<h2 data-number="2.13" class="anchored" data-anchor-id="outros-tipos-de-grafos"><span class="header-section-number">2.13</span> Outros tipos de grafos</h2>
+<section id="grafos-mistos" class="level3" data-number="2.13.1">
+<h3 data-number="2.13.1" class="anchored" data-anchor-id="grafos-mistos"><span class="header-section-number">2.13.1</span> Grafos Mistos</h3>
 <p>Um grafo que possui arestas direcionadas e não direcionadas.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1419,14 +1420,14 @@ Nota
 </div>
 </div>
 <center>
-<img src="img/02-img15.png" class="img-fluid">
+<img src="img/02-img15.png" class="img-fluid" alt="Grafo misto e ponderado com cinco vértices amarelos. Arestas sem direção: 1–2 (peso 4), 1–5 (3), 2–3 (2), 3–5 (2) e 3–4 (1). Arestas com direção: 1→3 (peso 5) e 4→5 (peso 0). Há ainda um laço no vértice 4 (peso 1).">
 </center>
 <center>
-<img src="img/02-img16.png" class="img-fluid">
+<img src="img/02-img16.png" class="img-fluid" alt="Rede de sinalização com alça de alimentação adiante negativa (NFFL): a calmodulina (CaM) ativa CaMKII e calcineurina (CaN); CaN inibe I1, que inibe a fosfatase PP1; PP1 inibe CaMKII.">
 </center>
 </section>
-<section id="multigrafo" class="level3" data-number="2.11.2">
-<h3 data-number="2.11.2" class="anchored" data-anchor-id="multigrafo"><span class="header-section-number">2.11.2</span> Multigrafo</h3>
+<section id="multigrafo" class="level3" data-number="2.13.2">
+<h3 data-number="2.13.2" class="anchored" data-anchor-id="multigrafo"><span class="header-section-number">2.13.2</span> Multigrafo</h3>
 <p>É um grafo onde dois vértices podem ser ligados por mais de uma aresta.<br>
 Nesse caso o pseudografo seria um grafo dirigido com pares de arestas paralelas dirigidas conectando cidades para mostrar que é possível voar para e a partir destas locações.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -1443,11 +1444,11 @@ Nota
 </div>
 </div>
 <center>
-<img src="img/02-img17.png" class="img-fluid">
+<img src="img/02-img17.png" class="img-fluid" alt="Multigrafo: um vértice central ligado a cinco vértices em volta de um círculo. Há arestas múltiplas em vermelho, com dois ou três arcos entre o mesmo par de vértices, e laços em azul em três vértices externos.">
 </center>
 </section>
-<section id="grafo-valorado-ou-ponderado" class="level3" data-number="2.11.3">
-<h3 data-number="2.11.3" class="anchored" data-anchor-id="grafo-valorado-ou-ponderado"><span class="header-section-number">2.11.3</span> Grafo Valorado ou Ponderado</h3>
+<section id="grafo-valorado-ou-ponderado" class="level3" data-number="2.13.3">
+<h3 data-number="2.13.3" class="anchored" data-anchor-id="grafo-valorado-ou-ponderado"><span class="header-section-number">2.13.3</span> Grafo Valorado ou Ponderado</h3>
 <p>São grafos nos quais as arestas possuem valores associados dando peso a cada conexão/interação.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1463,18 +1464,18 @@ Nota
 </div>
 </div>
 <center>
-<img src="img/02-img18.png" class="img-fluid">
+<img src="img/02-img18.png" class="img-fluid" alt="Grafo ponderado com sete vértices (A a G) e pesos nas arestas: A–B 7, A–D 5, B–C 8, B–D 9, B–E 7, C–E 5, D–E 15, D–F 6, E–F 8, E–G 9 e F–G 11.">
 </center>
 </section>
-<section id="hipergrafo" class="level3" data-number="2.11.4">
-<h3 data-number="2.11.4" class="anchored" data-anchor-id="hipergrafo"><span class="header-section-number">2.11.4</span> Hipergrafo</h3>
+<section id="hipergrafo" class="level3" data-number="2.13.4">
+<h3 data-number="2.13.4" class="anchored" data-anchor-id="hipergrafo"><span class="header-section-number">2.13.4</span> Hipergrafo</h3>
 <p>No hipergrafo, uma única aresta pode ligar mais de dois vértices.</p>
 <center>
-<img src="img/02-img19.png" class="img-fluid">
+<img src="img/02-img19.png" class="img-fluid" alt="Hiperaresta de uma reação: uma única seta, catalisada pela aldeído-redutase, liga β-D-glicose a D-sorbitol e ao mesmo tempo consome H+ e NADPH e produz NADP+. Uma aresta conecta mais de dois vértices.">
 </center>
 </section>
-<section id="grafos-bipartidos" class="level3" data-number="2.11.5">
-<h3 data-number="2.11.5" class="anchored" data-anchor-id="grafos-bipartidos"><span class="header-section-number">2.11.5</span> Grafos Bipartidos</h3>
+<section id="grafos-bipartidos" class="level3" data-number="2.13.5">
+<h3 data-number="2.13.5" class="anchored" data-anchor-id="grafos-bipartidos"><span class="header-section-number">2.13.5</span> Grafos Bipartidos</h3>
 <p>Os hipergrafos podem ser representados por grafos bipartidos. Grafos bipartidos são aqueles que podem ser divididos em dois subgrafos disjuntos.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -1490,16 +1491,16 @@ Nota
 </div>
 </div>
 <center>
-<img src="img/02-img20.png" class="img-fluid">
+<img src="img/02-img20.png" class="img-fluid" alt="Dois exemplos de grafo bipartido. À esquerda, cinco vértices do conjunto U e quatro do conjunto V, com arestas só entre os conjuntos. À direita, cinco vértices vermelhos em cima e três azuis embaixo, com cada vermelho ligado a vários azuis e nenhuma aresta dentro do mesmo grupo.">
 </center>
 <center>
-<img src="img/02-img21.png" class="img-fluid">
+<img src="img/02-img21.png" class="img-fluid" alt="Uma rede de reações (R1: A→B; R2: A+B→C+D; R3: D→E) representada de quatro formas: matriz estequiométrica com reações nas colunas e metabólitos nas linhas; hipergrafo; grafo bipartido com reações como caixas azuis e metabólitos como círculos; e grafo de substratos, só com metabólitos.">
 </center>
 <hr>
 </section>
 </section>
-<section id="árvores" class="level2" data-number="2.12">
-<h2 data-number="2.12" class="anchored" data-anchor-id="árvores"><span class="header-section-number">2.12</span> Árvores</h2>
+<section id="árvores" class="level2" data-number="2.14">
+<h2 data-number="2.14" class="anchored" data-anchor-id="árvores"><span class="header-section-number">2.14</span> Árvores</h2>
 <p>As árvores desempenham um papel importante na biologia, onde representam, por exemplo, as relações evolutivas entre as espécies como uma <strong>árvore filogenética</strong>.</p>
 <ul>
 <li>Uma <strong>árvore</strong> é um grafo acíclico conectado e não-direcionado.</li>
@@ -1511,16 +1512,16 @@ Nota
 <li>Uma <strong>árvore binária</strong> é uma árvore onde cada vértice tem no máximo grau 3.</li>
 </ul>
 <center>
-<img src="img/02-img22.png" class="img-fluid">
+<img src="img/02-img22.png" class="img-fluid" alt="Duas árvores: à esquerda, uma árvore sem raiz com ramificações irregulares; à direita, uma árvore enraizada desenhada de cima para baixo, com a raiz no topo e níveis de profundidade.">
 </center>
 <hr>
 </section>
-<section id="representações-de-grafos" class="level2" data-number="2.13">
-<h2 data-number="2.13" class="anchored" data-anchor-id="representações-de-grafos"><span class="header-section-number">2.13</span> Representações de grafos</h2>
-<section id="matriz-de-adjacência" class="level3" data-number="2.13.1">
-<h3 data-number="2.13.1" class="anchored" data-anchor-id="matriz-de-adjacência"><span class="header-section-number">2.13.1</span> Matriz de adjacência</h3>
+<section id="representações-de-grafos" class="level2" data-number="2.15">
+<h2 data-number="2.15" class="anchored" data-anchor-id="representações-de-grafos"><span class="header-section-number">2.15</span> Representações de grafos</h2>
+<section id="matriz-de-adjacência" class="level3" data-number="2.15.1">
+<h3 data-number="2.15.1" class="anchored" data-anchor-id="matriz-de-adjacência"><span class="header-section-number">2.15.1</span> Matriz de adjacência</h3>
 <center>
-<img src="img/02-img23.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:50.0%">
+<img src="img/02-img23.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:50.0%" alt="Grafo não direcionado com seis vértices azuis e um laço no vértice 1. Arestas: 1–1 (laço), 1–2, 1–5, 2–3, 2–5, 3–4, 4–5 e 4–6. É o exemplo para a matriz de adjacência.">
 </center>
 <p>Matriz de adjacência com os vértices: 1, 2, 5, 4, 3, 6</p>
 <div class="cell" data-layout-align="default">
@@ -1646,10 +1647,10 @@ Nota
 </div>
 </div>
 </section>
-<section id="lista-de-adjacência" class="level3" data-number="2.13.2">
-<h3 data-number="2.13.2" class="anchored" data-anchor-id="lista-de-adjacência"><span class="header-section-number">2.13.2</span> Lista de adjacência</h3>
+<section id="lista-de-adjacência" class="level3" data-number="2.15.2">
+<h3 data-number="2.15.2" class="anchored" data-anchor-id="lista-de-adjacência"><span class="header-section-number">2.15.2</span> Lista de adjacência</h3>
 <center>
-<img src="img/02-img23.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:50.0%">
+<img src="img/02-img23.png" class="img-fluid" style="border: 3px solid black; border-radius: 8px;;width:50.0%" alt="O mesmo grafo de seis vértices com laço no vértice 1, usado agora como exemplo de lista de adjacência: 1–1, 1–2, 1–5, 2–3, 2–5, 3–4, 4–5 e 4–6.">
 </center>
 <div class="cell" data-layout-align="default">
 <div class="cell-output-display">
@@ -1807,7 +1808,7 @@ Porque o número de pontes é ímpar.
 <strong>Questão 2</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Na notação <strong>G = (V, E)</strong>, V é o conjunto de <span class="quiz-menu" data-k="cTEtMjowOjE=" data-j="0" data-opcoes="arestas|vértices|pesos"></span> e E é o conjunto de <span class="quiz-menu" data-k="cTEtMjoxOjA=" data-j="1" data-opcoes="arestas|vértices|caminhos"></span>. Em uma rede de regulação gênica, os genes seriam representados como <span class="quiz-lacuna" data-j="2" data-k="cTEtMjoyOnbDqXJ0aWNlc3x2ZXJ0aWNlc3xuw7NzfG5vc3x2w6lydGljZXxuw7M="></span>.</p>
+<p>Na notação <strong>G = (V, E)</strong>, V é o conjunto de <span class="quiz-menu" data-opcoes="arestas|vértices|pesos" data-k="cTEtMjowOjE=" data-j="0"></span> e E é o conjunto de <span class="quiz-menu" data-opcoes="arestas|vértices|caminhos" data-k="cTEtMjoxOjA=" data-j="1"></span>. Em uma rede de regulação gênica, os genes seriam representados como <span class="quiz-lacuna" data-k="cTEtMjoyOnbDqXJ0aWNlc3x2ZXJ0aWNlc3xuw7NzfG5vc3x2w6lydGljZXxuw7M=" data-j="2"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>Vértices (nós) representam os elementos (genes, proteínas, metabólitos) e arestas representam as relações entre eles (interações, reações).</p>
@@ -1843,7 +1844,7 @@ Falso
 <li>3 = {2, 4}</li>
 <li>6 = {4}</li>
 </ul>
-<p>O grau do vértice 2 é <span class="quiz-lacuna" data-j="0" data-tamanho="4" data-k="cTEtNDowOjM="></span> e o grau do vértice 6 é <span class="quiz-lacuna" data-j="1" data-tamanho="4" data-k="cTEtNDoxOjE="></span>.</p>
+<p>O grau do vértice 2 é <span class="quiz-lacuna" data-tamanho="4" data-k="cTEtNDowOjM=" data-j="0"></span> e o grau do vértice 6 é <span class="quiz-lacuna" data-tamanho="4" data-k="cTEtNDoxOjE=" data-j="1"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>O grau é o número de arestas que incidem no vértice: o vértice 2 tem três vizinhos e o vértice 6 tem apenas um (é uma “folha”).</p>
@@ -1918,7 +1919,7 @@ um hipergrafo.
 <p>Os vértices se dividem em dois conjuntos disjuntos (fármacos e proteínas), e as arestas só ligam vértices de conjuntos diferentes: é um grafo bipartido.</p>
 </div>
 </div>
-<div class="quiz-questao" data-total-itens="3" data-n="8" data-tipo="ordenar">
+<div class="quiz-questao" data-n="8" data-tipo="ordenar" data-total-itens="3">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Ordenar</span>
 </div>

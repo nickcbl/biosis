@@ -116,3 +116,6 @@
 .quiz-item.quiz-opcao-errada { border-color: #d0453f; background: rgba(208,69,63,.12); }
 .quiz-item.quiz-opcao-errada::after, .quiz-item.quiz-opcao-certa::after { content: none; }
 .quiz-item-correta { display: block; font-size: .82rem; font-style: italic; color: #b02a37; }
+
+/* texto lido apenas por leitores de tela */
+.quiz-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }

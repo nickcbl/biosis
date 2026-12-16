@@ -662,7 +662,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -687,6 +687,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Pipeline de predição de genes
+    accDescr: Prepara-se o arquivo de contigs e avalia-se a completude do genoma com o BUSCO. Para procariotos usa-se o Prodigal, que gera proteínas, genes e GFF; para eucariotos, o Augustus, que gera GFF. Depois conta-se o número de genes e de proteínas, identificam-se a maior e a menor proteína e extraem-se suas sequências.
     A[Início] --&gt; B[Preparar arquivo contigs.fasta]
     B --&gt; C[Executar BUSCO]
     C --&gt; C1[Avaliar completude do genoma]

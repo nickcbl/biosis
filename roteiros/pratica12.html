@@ -686,7 +686,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">15 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -721,6 +721,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Pipeline integrado
+    accDescr: O pipeline tem sete partes: montagem e avaliação do genoma; predição de genes; anotação funcional e busca de genes de virulência; RNA-seq e expressão diferencial; coexpressão; rede de interação de proteínas com seus hubs; e integração, que cruza as listas e gera os genes de alta confiança e o relatório final.
     %% Estilos
     classDef startEnd fill:#f9f,stroke:#333,stroke-width:2px,color:#000
     classDef process fill:#bbf,stroke:#333,stroke-width:2px, color:#000
@@ -871,6 +873,39 @@ document.addEventListener('DOMContentLoaded', function () {
 ├── adapters.fa
 ├── resultados_prontos/   # saídas de cada etapa (montagem, BUSCO, Prokka, DIAMOND, contagens, integração)
 └── virulence_genes_ecoli.txt   # 55 genes de virulência/aptidão de E. coli (com acesso UniProt)</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>A mesma estrutura, em lista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dentro de <code>~/pratica12/</code>:</p>
+<ul>
+<li><code>data/</code>
+<ul>
+<li><code>raw_reads/</code>: <code>ecoli_R1.fastq.gz</code> e <code>ecoli_R2.fastq.gz</code>, as reads do genoma;</li>
+<li><code>rnaseq/</code>: as 9 amostras de RNA-seq (<code>Control_1</code> a <code>Control_3</code>, <code>HDA2mM_1</code> a <code>HDA2mM_3</code> e <code>HDA13mM_1</code> a <code>HDA13mM_3</code>), com <code>_R1</code> e <code>_R2</code>.</li>
+</ul></li>
+<li><code>db/</code>
+<ul>
+<li><code>uniprot_sprot.dmnd</code>: Swiss-Prot de Enterobacterales, para o DIAMOND;</li>
+<li><code>busco_downloads/</code>: a linhagem <code>bacteria_odb10</code>;</li>
+<li><code>string/</code>: a rede STRING v12 de <em>E. coli</em> K-12 (511145).</li>
+</ul></li>
+<li><code>scripts/</code>: os scripts deste roteiro, prontos para executar.</li>
+<li><code>adapters.fa</code></li>
+<li><code>resultados_prontos/</code>: as saídas de cada etapa (montagem, BUSCO, Prokka, DIAMOND, contagens e integração).</li>
+<li><code>virulence_genes_ecoli.txt</code>: 55 genes de virulência e de aptidão de <em>E. coli</em>, com acesso UniProt.</li>
+</ul>
+</div>
+</div>
+</div>
 <p>Se uma etapa der erro ou demorar demais, copie o resultado pronto dela para <code>results/</code> e siga para a próxima. Por exemplo, para pular a montagem e a anotação:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> ~/pratica12/results</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-r</span> ~/pratica12/resultados_prontos/assembly ~/pratica12/resultados_prontos/annotation ~/pratica12/results/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1503,7 +1538,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <span id="cb18-42"><a href="#cb18-42" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(pontuacao, <span class="st">"../results/final/pontuacao_genes.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb18-43"><a href="#cb18-43" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(common_genes, <span class="st">"../results/final/high_confidence_candidates.txt"</span>)</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1512,7 +1547,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Tamanho das listas: ~48 genes de virulência encontrados no genoma (de 55), ~450 genes DE, ~60 genes no módulo de coexpressão mais associado ao estresse e ~40 <em>hubs</em> na rede PPI (muitos do ciclo de Krebs e da captação de ferro).</p>
 <p><strong>Genes de alta confiança: <em>entB</em>, <em>entC</em> e <em>ompA</em>.</strong></p>

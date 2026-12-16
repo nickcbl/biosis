@@ -225,11 +225,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/06-Integracao-de-dados_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
+<meta property="og:image:alt" content="Camadas de dados biológicos desenhadas como painéis ligados por linhas tracejadas: genoma (cromossomos coloridos), transcriptoma (curvas de expressão), proteoma (rede de proteínas), metaboloma (rede de metabólitos com setas) e fenótipos (rede de doenças como obesidade, diabetes, aterosclerose, hipertensão, AVC, insuficiência cardíaca e aneurisma). As linhas mostram que as camadas se influenciam.">
 <meta property="og:image:height" content="2267">
 <meta property="og:image:width" content="2500">
 <meta name="twitter:title" content="06 — Integração de Dados – CI0932 - Biologia de Sistemas">
 <meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/06-Integracao-de-dados_0.png">
+<meta name="twitter:image:alt" content="Camadas de dados biológicos desenhadas como painéis ligados por linhas tracejadas: genoma (cromossomos coloridos), transcriptoma (curvas de expressão), proteoma (rede de proteínas), metaboloma (rede de metabólitos com setas) e fenótipos (rede de doenças como obesidade, diabetes, aterosclerose, hipertensão, AVC, insuficiência cardíaca e aneurisma). As linhas mostram que as camadas se influenciam.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -672,7 +674,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -704,7 +706,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </section>
 <section id="necessidade-de-integração" class="level1" data-number="2">
 <h1 data-number="2"><span class="header-section-number">2</span> Necessidade de integração</h1>
-<p><img src="img/06-Integracao-de-dados_0.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_0.png" class="img-fluid" alt="Camadas de dados biológicos desenhadas como painéis ligados por linhas tracejadas: genoma (cromossomos coloridos), transcriptoma (curvas de expressão), proteoma (rede de proteínas), metaboloma (rede de metabólitos com setas) e fenótipos (rede de doenças como obesidade, diabetes, aterosclerose, hipertensão, AVC, insuficiência cardíaca e aneurisma). As linhas mostram que as camadas se influenciam."></p>
 <ul>
 <li>A integração é necessária para capturar a complexidade dos sistemas biológicos, onde diferentes camadas (DNA, RNA, proteína, metabólito) interagem de forma não linear.</li>
 <li>O objetivo final é construir modelos preditivos e entender mecanismos emergentes que não são visíveis ao analisar uma única camada ômica.</li>
@@ -731,6 +733,8 @@ config:
    theme:redux
 ---
 flowchart LR
+    accTitle: Fontes de dados
+    accDescr: Dados ômicos e recursos de dados (bancos, ontologias e redes) convergem para formar o conjunto de dados a integrar.
     A["**DADOS!!!**"] ~~~ B("**ÔMICAS**")
     A ~~~ C("**Recursos de dados**")
     B --&gt; A
@@ -741,7 +745,7 @@ flowchart LR
 </div>
 </div>
 </div>
-<p><img src="img/06-Integracao-de-dados_1.jpg" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_1.jpg" class="img-fluid" alt="Ciclo da biologia de sistemas: visão biológica, geração de conhecimento, construção do modelo e previsões do modelo, voltando à visão biológica. A geração de conhecimento é alimentada pela análise integrativa, que combina dados ômicos (genômica, transcriptômica e proteômica) com recursos de dados (ontologias, vias e redes)."></p>
 <hr>
 </section>
 <section id="etapas-da-análise-integrativa" class="level1" data-number="5">
@@ -771,7 +775,7 @@ flowchart LR
 </section>
 <section id="integração-e-redução-de-dimensionalidade" class="level1" data-number="6">
 <h1 data-number="6"><span class="header-section-number">6</span> Integração e redução de dimensionalidade</h1>
-<p><img src="img/06-Integracao-de-dados_2.jpg" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_2.jpg" class="img-fluid" alt="Esquema da redução de dimensionalidade, da esquerda para a direita. Os dados ômicos brutos (blocos altos) passam por processamento e viram genes significativos; a integração com recursos de dados gera funções biológicas significativas, que levam à interpretação biológica. A dimensão dos dados diminui a cada etapa."></p>
 <p>Quando há integração dos dados, há redução de dimensionalidade, resultando em:</p>
 <ul>
 <li>Genes significativos</li>
@@ -790,7 +794,7 @@ flowchart LR
 <hr>
 <section id="processamento-de-dados" class="level2" data-number="7.1">
 <h2 data-number="7.1" class="anchored" data-anchor-id="processamento-de-dados"><span class="header-section-number">7.1</span> Processamento de Dados</h2>
-<p><img src="img/06-Integracao-de-dados_3.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_3.png" class="img-fluid" alt="O mesmo esquema, em inglês: dados ômicos brutos → processamento → genes significativos → integração com recursos de dados → funções biológicas significativas → interpretação biológica, com a dimensão diminuindo a cada etapa."></p>
 <p>Aplica ferramentas computacionais e estatísticas aos dados ômicos de alta dimensionalidade para:</p>
 <ul>
 <li>Eliminar erros e ruídos.</li>
@@ -1043,7 +1047,7 @@ Importante
 <p><strong>Pergunta central:</strong><br>
 “Dada uma lista de genes que mudaram em um experimento, quais processos ou vias biológicas estão sendo afetados de forma significativa?”</p>
 <p><strong>Etapas:</strong> 1. Calcular uma estatística para cada gene, que defina a mudança de expressão. 2. Associar funções a cada gene, de acordo com algum banco de dados. 3. Calcular um <em>score</em> de enriquecimento — de acordo com o valor estatístico, identificar quem tem as maiores mudanças e quem não tem mudança aparente.</p>
-<p><img src="img/06-Integracao-de-dados_4.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_4.png" class="img-fluid" alt="Análise de conjuntos de genes (GSA): uma lista de genes ordenados (gene 1 a 6) e um conjunto de definições de grupos de genes (redes pequenas) entram na análise, que devolve os conjuntos de genes significativos."></p>
 <hr>
 </section>
 </section>
@@ -1088,26 +1092,26 @@ Importante
 <li><strong>Projeção de Rede</strong>: usada para integrar redes heterogêneas — por exemplo, projetar uma rede Fármaco-Alvo em uma rede Alvo-Doença para inferir uma nova rede Fármaco-Doença.</li>
 </ul>
 <center>
-<img src="img/06-Integracao-de-dados_5.png" class="img-fluid">
+<img src="img/06-Integracao-de-dados_5.png" class="img-fluid" alt="Métodos de integração de redes. (a) Projeção: uma rede gene-gene (g1 a g8, em azul) ligada a uma rede doença-doença (d1 a d5, em vermelho) é projetada em uma rede só de genes e outra só de doenças, com arestas mais grossas onde há mais ligações compartilhadas. (b) Duas redes gene-gene diferentes são combinadas em uma rede integrada, e as arestas presentes nas duas ficam mais grossas.">
 </center>
 <ul>
 <li><strong>Propagação de Informação</strong>: técnica poderosa para difundir informação (ex.: escores de genes associados a uma doença) através de uma rede integrada, permitindo a priorização de novos genes ou fármacos.</li>
 </ul>
 <center>
-<img src="img/06-Integracao-de-dados_6.png" class="img-fluid">
+<img src="img/06-Integracao-de-dados_6.png" class="img-fluid" alt="Propagação de informação em uma rede, em cinco momentos (t = 0, 1, 2, 3 e infinito). Dois nós marcados com D começam com valor alto (vermelho escuro); a cada passo o valor se espalha pelas setas para os vizinhos, em escala de cor do amarelo claro (0) ao vermelho escuro (1), até estabilizar.">
 </center>
-<p><img src="img/06-Integracao-de-dados_7.png" class="img-fluid"> <img src="img/06-Integracao-de-dados_8.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_7.png" class="img-fluid" alt="Propagação passo a passo (0 a 9) em uma rede com nove nós (A a I). No início só A e H têm valor; a cada passo o valor se espalha pelas arestas e o nó H, muito conectado, acumula o maior valor (vermelho mais escuro)."> <img src="img/06-Integracao-de-dados_8.png" class="img-fluid" alt="Rede antes e depois da propagação. Antes, poucos nós estão coloridos: azul (perfil 1) ou amarelo (perfil 2). Depois, muitos vizinhos recebem cor, e uma região no alto, circulada, concentra nós verdes (presentes nos dois perfis)."></p>
 </section>
 <section id="outros-métodos-de-integração" class="level2" data-number="10.2">
 <h2 data-number="10.2" class="anchored" data-anchor-id="outros-métodos-de-integração"><span class="header-section-number">10.2</span> Outros métodos de integração</h2>
 <ul>
 <li><strong>Bayesianos</strong>: constroem modelos probabilísticos que explicitamente representam as dependências entre diferentes tipos de dados (ex.: genótipo → expressão gênica → fenótipo).</li>
 </ul>
-<p><img src="img/06-Integracao-de-dados_9.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_9.png" class="img-fluid" alt="Dois exemplos de redes bayesianas. (a) Um gene g1 influencia g2, g3 e g4; g3 e g4 influenciam g5. (b) Uma variável y influencia várias variáveis x1 até xN."></p>
 <ul>
 <li><strong>Baseados em kernels</strong>: usados para transformação e mudanças de dimensionalidade.</li>
 </ul>
-<p><img src="img/06-Integracao-de-dados_10.png" class="img-fluid"></p>
+<p><img src="img/06-Integracao-de-dados_10.png" class="img-fluid" alt="Exemplo de método baseado em kernel. À esquerda, pontos em um plano: vermelhos dentro de um círculo e roxos fora, impossíveis de separar por uma reta. À direita, os mesmos pontos levados para três dimensões, onde os vermelhos ficam embaixo e os roxos em cima, separáveis por um plano."></p>
 <ul>
 <li><strong>NMF</strong> (<em>Non-negative Matrix Factorization</em> — Fatoração de Matriz Não-Negativa): método de ranqueamento e clusterização, que encontra padrões por aproximações iterativas, fatorando a matriz de dados em duas outras — uma delas indica o grupo ao qual um dado pertence, de acordo com os padrões encontrados.</li>
 </ul>
@@ -1138,8 +1142,8 @@ Nota
 </section>
 <section id="sec-questoes" class="level1" data-number="11">
 <h1 data-number="11"><span class="header-section-number">11</span> Questões de fixação</h1>
-<div class="quiz" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1" data-titulo="Questões do Módulo 6" data-nota-minima="6">
-<div class="quiz-questao" data-n="1" data-tipo="ordenar" data-total-itens="4">
+<div class="quiz" data-titulo="Questões do Módulo 6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-nota-minima="6" data-quiz="1">
+<div class="quiz-questao" data-total-itens="4" data-tipo="ordenar" data-n="1">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -1164,7 +1168,7 @@ Identificação de características significativas
 <p>Erros nas primeiras etapas se propagam para todo o restante da análise; por isso o controle de qualidade vem sempre primeiro.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-n="2" data-tipo="multipla" data-k="cTEtMjox">
+<div class="quiz-questao" data-multi="false" data-k="cTEtMjox" data-tipo="multipla" data-n="2">
 <div class="quiz-cabecalho">
 <strong>Questão 2</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1189,7 +1193,7 @@ Porque o RNA-Seq não mede expressão gênica.
 <p>As camadas ômicas interagem de forma não linear; só integrando-as é possível captar mecanismos que não aparecem em uma camada isolada.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="3" data-lacunas="2" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="2" data-tipo="completar" data-n="3">
 <div class="quiz-cabecalho">
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
@@ -1200,23 +1204,23 @@ Porque o RNA-Seq não mede expressão gênica.
 <p>RNA-seq herda os erros do DNA-seq e acrescenta o excesso de rRNA. FPKM/RPKM corrigem a contagem pelo comprimento do gene (kilobase) e pela profundidade de sequenciamento (milhão de <em>reads</em>).</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="4" data-lacunas="3" data-tipo="completar">
+<div class="quiz-questao" data-lacunas="3" data-tipo="completar" data-n="4">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
 <p>Associe cada descrição à estratégia de integração:</p>
 <ul>
-<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-j="0" data-k="cTEtNDowOjA=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)"></span></li>
-<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-j="1" data-k="cTEtNDoxOjI=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)"></span></li>
-<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-j="2" data-k="cTEtNDoyOjE=" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)"></span></li>
+<li>Funde todos os dados em uma única matriz combinada antes da análise: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDowOjA=" data-j="0"></span></li>
+<li>Cria um modelo para cada tipo de dado e só combina os resultados: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoxOjI=" data-j="1"></span></li>
+<li>Aprende uma representação latente compartilhada a partir de todos os dados ao mesmo tempo: <span class="quiz-menu" data-opcoes="antecipada (completa)|intermediária (parcial)|tardia (de decisão)" data-k="cTEtNDoyOjE=" data-j="2"></span></li>
 </ul>
 </div>
 <div class="quiz-explicacao">
 <p>A integração intermediária costuma ser a mais indicada em Biologia de Sistemas, porque modela as relações entre as camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-n="5" data-tipo="vf" data-k="cTEtNTox">
+<div class="quiz-questao" data-multi="false" data-k="cTEtNTox" data-tipo="vf" data-n="5">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1235,7 +1239,7 @@ Falso
 <p>Falso. Como modela cada conjunto isoladamente, a integração tardia <strong>ignora</strong> essas relações entre camadas.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-n="6" data-tipo="multipla" data-k="cTEtNjox">
+<div class="quiz-questao" data-multi="false" data-k="cTEtNjox" data-tipo="multipla" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1260,7 +1264,7 @@ Quantas amostras são necessárias para normalizar os dados?
 <p>A GSA usa anotações (GO, KEGG) e um <em>score</em> de enriquecimento para traduzir listas de genes em processos biológicos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-n="7" data-tipo="multipla" data-k="cTEtNzow">
+<div class="quiz-questao" data-multi="false" data-k="cTEtNzow" data-tipo="multipla" data-n="7">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1285,7 +1289,7 @@ fatoração de matriz não-negativa (NMF).
 <p>As redes têm tipos diferentes de vértices e relações (integração heterogênea), e a projeção combina os dois mapeamentos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
 </div>

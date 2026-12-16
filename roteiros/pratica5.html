@@ -663,7 +663,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -690,6 +690,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Pipeline de anotação funcional
+    accDescr: Monta-se um banco BLAST, baixado do NCBI ou criado com makeblastdb a partir de sequências próprias, e executa-se o BLAST para buscar homólogos, com ou sem filtro taxonômico. Em seguida faz-se a anotação de domínios com InterProScan ou hmmscan contra o Pfam e interpretam-se função molecular, domínios, organismo homólogo e processos biológicos.
     A[Início] --&gt; B[Preparação das Sequências]
     B --&gt; C{Qual fonte de dados?}
     

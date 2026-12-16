@@ -33,6 +33,9 @@
     if (text != null) e.textContent = text;
     return e;
   }
+  var seqId = 0;
+  function idUnico(pref) { seqId += 1; return pref + '-' + seqId; }
+  function sr(text) { return el('span', 'quiz-sr', text); }
   function btn(text, cls) {
     var b = el('button', 'quiz-btn' + (cls ? ' ' + cls : ''), text);
     b.type = 'button';
@@ -143,6 +146,11 @@
     if (!box) return {};
     var mudou = function () { };
     box.setAttribute('role', multi ? 'group' : 'radiogroup');
+    var enun = q.querySelector('.quiz-enunciado');
+    if (enun) {
+      if (!enun.id) enun.id = idUnico('quiz-enun');
+      box.setAttribute('aria-labelledby', enun.id);
+    }
     var opcoes = toArr(box.querySelectorAll('.quiz-opcao'));
     if (quiz.getAttribute('data-embaralhar') === 'true' && q.getAttribute('data-tipo') !== 'vf') {
       shuffle(opcoes).forEach(function (o) { box.appendChild(o); });
@@ -184,14 +192,22 @@
         opcoes.forEach(function (o) {
           var i = Number(o.getAttribute('data-i'));
           o.tabIndex = -1;
-          if (key.indexOf(i) >= 0) o.classList.add('quiz-opcao-certa');
-          else if (sel.indexOf(i) >= 0) o.classList.add('quiz-opcao-errada');
-          if (sel.indexOf(i) >= 0) { o.classList.add('quiz-selecionada'); o.setAttribute('aria-checked', 'true'); }
+          var certa = key.indexOf(i) >= 0, marcada = sel.indexOf(i) >= 0;
+          if (certa) o.classList.add('quiz-opcao-certa');
+          else if (marcada) o.classList.add('quiz-opcao-errada');
+          if (marcada) { o.classList.add('quiz-selecionada'); o.setAttribute('aria-checked', 'true'); }
+          var velho = o.querySelector('.quiz-sr');
+          if (velho) velho.remove();
+          o.appendChild(sr(certa
+            ? (marcada ? ' (alternativa correta, foi a sua resposta)' : ' (esta era a alternativa correta)')
+            : (marcada ? ' (a sua resposta, incorreta)' : '')));
         });
       },
       limpar: function () {
         opcoes.forEach(function (o) {
           o.classList.remove('quiz-selecionada', 'quiz-opcao-certa', 'quiz-opcao-errada');
+          var velho = o.querySelector('.quiz-sr');
+          if (velho) velho.remove();
           o.setAttribute('aria-checked', 'false');
           o.tabIndex = 0;
         });
@@ -240,6 +256,9 @@
     function numerar() {
       atuais().forEach(function (it, k) { it.querySelector('.quiz-item-pos').textContent = (k + 1) + '.'; });
     }
+    var aviso = el('div', 'quiz-sr');
+    aviso.setAttribute('aria-live', 'polite');
+    box.parentNode.insertBefore(aviso, box.nextSibling);
     function mover(it, d) {
       if (q.classList.contains('quiz-respondida')) return;
       var lista = atuais();
@@ -247,6 +266,9 @@
       if (k < 0 || k >= lista.length) return;
       if (d < 0) box.insertBefore(it, lista[k]); else box.insertBefore(lista[k], it);
       numerar();
+      var corpo = it.querySelector('.quiz-item-corpo');
+      aviso.textContent = (corpo ? corpo.textContent.trim() : 'Item') +
+        ': agora na posição ' + (k + 1) + ' de ' + lista.length + '.';
     }
     function aplicar(ordem) {
       ordem.forEach(function (i) { if (itens[i]) box.appendChild(itens[i]); });
@@ -504,6 +526,11 @@
       ta.rows = 6;
       ta.maxLength = 3000;
       ta.placeholder = 'Escreva sua resposta aqui…';
+      ta.setAttribute('aria-label', 'Sua resposta para a questão ' + n);
+      if (enun) {
+        if (!enun.id) enun.id = idUnico('quiz-enun');
+        ta.setAttribute('aria-describedby', enun.id);
+      }
       try { ta.value = localStorage.getItem(dkey) || ''; } catch (e) { }
       ta.addEventListener('input', function () { try { localStorage.setItem(dkey, ta.value); } catch (e) { } });
 

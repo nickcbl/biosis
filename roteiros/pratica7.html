@@ -701,7 +701,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">15 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -749,6 +749,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Pipeline de RNA-seq
+    accDescr: Os arquivos FASTQ passam pelo controle de qualidade com FastQC; se a qualidade não for aceitável, são trimados e reavaliados. Depois são mapeados com o HISAT2, gerando SAM, que o samtools converte em BAM, ordena e indexa; o samtools flagstat dá a taxa de alinhamento. Os BAMs seguem para quantificação e expressão diferencial.
     A[Início] --&gt; B[Arquivos FASTQ&lt;br&gt;sample_R1.fastq.gz&lt;br&gt;sample_R2.fastq.gz]
     
     B --&gt; C[Etapa 1: Controle de Qualidade&lt;br&gt;FastQC]
@@ -896,6 +898,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart LR
+    accTitle: Comandos do pipeline
+    accDescr: Sequência de comandos: fastqc nos arquivos FASTQ, hisat2 para alinhar as reads pareadas gerando SAM, samtools view para converter em BAM, samtools sort para ordenar e, a partir do BAM ordenado, samtools index e samtools flagstat.
     A[fastqc *.fastq.gz] --&gt; B[hisat2 -x genome&lt;br&gt;-1 R1.fastq -2 R2.fastq&lt;br&gt;-S sample.sam]
     B --&gt; C[samtools view -bS&lt;br&gt;sample.sam &gt; sample.bam]
     C --&gt; D[samtools sort&lt;br&gt;sample.bam -o sample_sorted.bam]
@@ -1005,6 +1009,29 @@ document.addEventListener('DOMContentLoaded', function () {
 ├── ecoli_MG1655.gtf            # anotação dos genes (usada na Prática 8)
 ├── adapters.fa                 # adaptadores Illumina (para o Trimmomatic)
 └── resultados_prontos/aln/     # os 9 BAMs finais, para conferir ou usar se algo der erro</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>A mesma estrutura, em lista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dentro de <code>~/pratica07/</code>:</p>
+<ul>
+<li><code>dados/</code>: as 9 amostras, com dois arquivos cada (R1 e R2) — <code>Control_1</code> a <code>Control_3</code>, <code>HDA2mM_1</code> a <code>HDA2mM_3</code> e <code>HDA13mM_1</code> a <code>HDA13mM_3</code> — e o arquivo <code>amostras.tsv</code>, com amostra, condição e acesso no SRA;</li>
+<li><code>ecoli_MG1655_genoma.fasta</code>: genoma de referência (NC_000913.3);</li>
+<li><code>ecoli_MG1655.gtf</code>: anotação dos genes, usada na Prática 8;</li>
+<li><code>adapters.fa</code>: adaptadores Illumina, para o Trimmomatic;</li>
+<li><code>resultados_prontos/aln/</code>: os 9 BAMs finais, para conferir ou usar se algo der errado.</li>
+</ul>
+</div>
+</div>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ~/pratica07</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> dados/</span></code></pre></div><button title="Copiar para a área de transferência" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
@@ -1291,7 +1318,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </tbody>
 </table>
 <div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1300,7 +1327,7 @@ document.addEventListener('DOMContentLoaded', function () {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Sem trimagem:</strong> ~69–73% de alinhamento. A culpa não é da referência: ~35% das reads têm adaptador, porque muitos fragmentos de RNA são menores que 150 pb.</li>
@@ -1352,6 +1379,36 @@ document.addEventListener('DOMContentLoaded', function () {
     ├── 01_qc.sh
     ├── 02_align.sh
     └── 03_process.sh</code></pre>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>A mesma estrutura, em lista
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Dentro de <code>projeto_rnaseq/</code>:</p>
+<ul>
+<li><code>data/</code>
+<ul>
+<li><code>raw/</code>: <code>sample_R1.fastq.gz</code> e <code>sample_R2.fastq.gz</code>;</li>
+<li><code>reference/</code>: os arquivos de índice do genoma (<code>genome.1.ht2</code>, <code>genome.2.ht2</code> e os demais).</li>
+</ul></li>
+<li><code>results/</code>
+<ul>
+<li><code>qc/</code>: os relatórios do FastQC (<code>.html</code> e <code>.zip</code>) de R1 e R2;</li>
+<li><code>alignment/</code>: <code>sample.sam</code>, <code>sample.bam</code>, <code>sample_sorted.bam</code>, <code>sample_sorted.bam.bai</code>, <code>sample_hisat2_summary.txt</code> e <code>sample_flagstat.txt</code>;</li>
+<li><code>logs/</code>: <code>hisat2.log</code>.</li>
+</ul></li>
+<li><code>scripts/</code>: <code>01_qc.sh</code>, <code>02_align.sh</code> e <code>03_process.sh</code>.</li>
+</ul>
+</div>
+</div>
+</div>
 <hr>
 </section>
 <section id="comandos-completos-em-um-único-script-exemplo" class="level2" data-number="2.13">

@@ -260,11 +260,13 @@ document.addEventListener('DOMContentLoaded', function () {
 <meta property="og:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta property="og:image" content="https://nickcbl.github.io/biosis/modulos/img/07-Rede-Metabolica_0.png">
 <meta property="og:site_name" content="CI0932 - Biologia de Sistemas">
+<meta property="og:image:alt" content="A glicólise em duas representações. À esquerda, a via de glicose a piruvato, passo a passo, com os cofatores (ATP, ADP, NAD, NADH, Pi) entrando e saindo. À direita, a mesma via como grafo de metabólitos, em que os cofatores aparecem como nós muito ligados.">
 <meta property="og:image:height" content="1892">
 <meta property="og:image:width" content="2500">
 <meta name="twitter:title" content="07 — Redes Metabólicas – CI0932 - Biologia de Sistemas">
 <meta name="twitter:description" content="Material da disciplina CI0932 – Biologia de Sistemas (UFC): módulos, slides, roteiros práticos e listas de exercícios.">
 <meta name="twitter:image" content="https://nickcbl.github.io/biosis/modulos/img/07-Rede-Metabolica_0.png">
+<meta name="twitter:image:alt" content="A glicólise em duas representações. À esquerda, a via de glicose a piruvato, passo a passo, com os cofatores (ATP, ADP, NAD, NADH, Pi) entrando e saindo. À direita, a mesma via como grafo de metabólitos, em que os cofatores aparecem como nós muito ligados.">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -691,7 +693,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">13 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -779,7 +781,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <h2 data-number="5.2" class="anchored" data-anchor-id="representação-2-simplificada"><span class="header-section-number">5.2</span> Representação 2 (simplificada)</h2>
 <p>Podem também ser representadas por grafos direcionados, com vértices representando metabólitos e arestas correspondendo a reações que convertem um metabólito em outro. Essa simplificação é útil para a análise estrutural.</p>
 <p><strong>Problema</strong>: nessa representação, metabólitos moeda (ex.: ATP, NADH, H₂O) podem oferecer pequenos caminhos espúrios, distorcendo a análise topológica se não forem tratados adequadamente (ex.: removidos ou reponderados).</p>
-<p><img src="img/07-Rede-Metabolica_0.png" class="img-fluid"> <img src="img/07-Rede-Metabolica_1.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_0.png" class="img-fluid" alt="A glicólise em duas representações. À esquerda, a via de glicose a piruvato, passo a passo, com os cofatores (ATP, ADP, NAD, NADH, Pi) entrando e saindo. À direita, a mesma via como grafo de metabólitos, em que os cofatores aparecem como nós muito ligados."> <img src="img/07-Rede-Metabolica_1.png" class="img-fluid" alt="Duas redes metabólicas lado a lado: à esquerda, um emaranhado denso, com os cofatores incluídos como nós; à direita, a mesma rede sem os cofatores, bem mais esparsa e legível."></p>
 <hr>
 </section>
 </section>
@@ -805,6 +807,8 @@ config:
   layout: dagre
 ---
 flowchart LR
+    accTitle: Etapas da reconstrução metabólica
+    accDescr: Cinco etapas numeradas: rede rascunho, curadoria manual, modelo matemático, avaliação da rede e, por fim, concatenação, disseminação e uso. Da última etapa uma seta volta para a curadoria manual, formando um ciclo de refinamento.
     A("Rede Metabólica") ~~~ B(("1")) &amp; G("Rede Rascunho")
     B ~~~ C(("2"))
     C ~~~ D(("3"))
@@ -834,7 +838,7 @@ flowchart LR
 </div>
 </div>
 </div>
-<p><img src="img/07-Rede-Metabolica_2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/07-Rede-Metabolica_3.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/07-Rede-Metabolica_2.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Ciclo de reconstrução de um modelo metabólico. Do genoma anotado sai uma reconstrução rascunho, que é curada com literatura, especialistas e bancos de dados; o modelo curado é convertido em matriz estequiométrica e validado comparando o crescimento previsto (0,739 por hora) com o medido (0,621 por hora); o ciclo se repete até o modelo ser disseminado."> <img src="img/07-Rede-Metabolica_3.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Fluxograma em cinco etapas da reconstrução de uma rede metabólica, com a etapa 1 (rede rascunho) destacada: rede rascunho, curadoria manual, modelo matemático, avaliação da rede e, por fim, concatenação, disseminação e uso. Uma seta volta da última etapa para a curadoria manual."></p>
 <section id="estágio-1-criação-da-reconstrução-rascunho" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="estágio-1-criação-da-reconstrução-rascunho"><span class="header-section-number">6.1</span> Estágio 1: Criação da Reconstrução Rascunho</h2>
 <p><strong>O que precisamos para começar:</strong></p>
@@ -843,12 +847,12 @@ flowchart LR
 <p><strong>Estabelecimento das reações</strong> — as reações de genes metabólicos devem ser estabelecidas: se o gene codifica uma enzima, qual reação essa enzima catalisa. Isso resulta na criação de uma reconstrução rascunho preliminar, preparando para a fase seguinte.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/07-Rede-Metabolica_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/07-Rede-Metabolica_4.png" class="r-stretch img-fluid quarto-figure quarto-figure-center figure-img" alt="Fluxograma da montagem de uma rede metabólica a partir do genoma: a anotação do genoma identifica enzimas (por exemplo, glicoquinase, EC 2.7.1.2); um banco de reações dá as reações (ATP + D-glicose = ADP + D-glicose 6-fosfato); a informação de reversibilidade gera a matriz de conexões; e, removidas as ligações por metabólitos comuns (cofatores), obtém-se a rede metabólica."></p>
 </figure>
 </div>
 <section id="de-onde-vem-essa-informação-bancos-de-dados" class="level3" data-number="6.1.1">
 <h3 data-number="6.1.1" class="anchored" data-anchor-id="de-onde-vem-essa-informação-bancos-de-dados"><span class="header-section-number">6.1.1</span> De onde vem essa informação? Bancos de dados!</h3>
-<p><img src="img/07-Rede-Metabolica_5.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_5.png" class="img-fluid" alt="O mesmo fluxograma das cinco etapas da reconstrução metabólica, agora com a etapa 2 (curadoria manual) destacada."></p>
 <ul>
 <li>KEGG</li>
 <li>The SEED Viewer / modelSEED</li>
@@ -882,7 +886,7 @@ flowchart LR
 <p><strong>A reação de biomassa (função objetivo):</strong></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="img/07-Rede-Metabolica_6.png" class="img-fluid quarto-figure quarto-figure-center figure-img"></p>
+<p><img src="img/07-Rede-Metabolica_6.png" class="img-fluid quarto-figure quarto-figure-center figure-img" alt="Informações necessárias para a reação de biomassa, em três níveis. Primeiro, o essencial para calcular a taxa de crescimento: composição macromolecular (proteína, RNA, lipídios, DNA), metabólitos de cada classe e custos de biossíntese e manutenção. Depois, para ampliar a cobertura: cofatores, vitaminas, minerais e metabólitos solúveis. Por fim, para avaliar a essencialidade: componentes mínimos versus a composição da linhagem selvagem."></p>
 </figure>
 </div>
 <ul>
@@ -892,7 +896,7 @@ flowchart LR
 </ul>
 <p>A Reação de Biomassa é uma reação artificial (não enzimática) incluída em modelos metabólicos. Ela representa, em proporções molares exatas, o conjunto de todos os componentes necessários para a célula formar uma nova unidade de si mesma — ou seja, para crescer e se dividir. Funciona como uma “lista de compras” ultradetalhada do que a célula precisa para se duplicar.</p>
 <p><strong>Exemplo simplificado — fórmula de biomassa para bactérias gram-negativas:</strong> o lado do consumo soma dezenas de metabólitos precursores em proporções molares definidas — aminoácidos (ex.: 0,51 glicina, 0,43 L-alanina, 0,38 L-leucina…), nucleotídeos trifosfatados (ATP, GTP, CTP, UTP e seus análogos desoxirribonucleotídeos), lipídios de membrana (fosfatidiletanolamina, fosfatidilglicerol, cardiolipinas), componentes da parede celular (polímero de peptidoglicano, oligossacarídeo do Lipídio A), cofatores (NAD, NADP, FAD, coenzima A, tetrahidrofolato) e íons inorgânicos — junto com uma grande quantidade de ATP e água (40,11 ATP e 35,54 H₂O), refletindo o custo energético da síntese. O lado da produção gera 1 unidade de BIOMASSA, além de ADP, fosfato, H⁺ e pirofosfato (os subprodutos da hidrólise de ATP que sustenta o processo).</p>
-<p><img src="img/07-Rede-Metabolica_7.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_7.png" class="img-fluid" alt="O mesmo fluxograma das cinco etapas da reconstrução metabólica, agora com a etapa 3 (modelo matemático) destacada."></p>
 <p>Na prática, a produção de 1 unidade do metabólito BIOMASSA no modelo equivale à síntese equilibrada das seguintes classes de componentes celulares:</p>
 <p><strong>1. Macromoléculas estruturais e informacionais</strong> - <strong>Proteínas</strong> — principal fração da biomassa, representando cerca de 55% do peso seco em muitas bactérias. - <strong>RNA</strong> — incluindo rRNA, tRNA e mRNA. - <strong>DNA</strong> — todo o material genético. - <strong>Parede celular</strong> — essencialmente peptidoglicano (polímero de açúcares e aminoácidos) em bactérias. - <strong>Membrana celular</strong> — bicamada lipídica que inclui fosfolipídios (fosfatidiletanolamina, fosfatidilglicerol), cardiolipinas e outros lipídios de membrana.</p>
 <p><strong>2. Moléculas complexas e cofatores</strong> - <strong>Cofatores enzimáticos e vitaminas</strong> — indispensáveis para a atividade enzimática, como NAD, NADP, FAD, coenzima A, fosfato de piridoxal, hemo e tetrahidrofolato. - <strong>Pigmentos e quinonas</strong> — atuam em processos energéticos, como a respiração (ex.: ubiquinona e menaquinona). - <strong>Íons inorgânicos</strong> — essenciais como cofatores e para o equilíbrio iônico (K⁺, Mg²⁺, Ca²⁺, Fe²⁺/³⁺, Zn²⁺, entre outros).</p>
@@ -906,7 +910,7 @@ flowchart LR
 <li>Fornecer os limites do modelo em relação ao que entra e ao que sai dele.</li>
 </ul>
 <p>A conversão da rede para sua forma matemática é feita na construção de uma <strong>matriz estequiométrica</strong>.</p>
-<p><img src="img/07-Rede-Metabolica_8.1.png" class="r-stretch img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_8.1.png" class="r-stretch img-fluid" alt="Matriz estequiométrica de quatro reações do ciclo de Krebs e do glioxilato (isocitrato liase, isocitrato desidrogenase, alfa-cetoglutarato desidrogenase e succinil-CoA sintetase) nas colunas, e 14 metabólitos nas linhas. Os coeficientes são −1 para o metabólito consumido, 1 para o produzido e 0 quando não participa."></p>
 <p><strong>Matriz Estequiométrica:</strong></p>
 <ul>
 <li>Cada metabólito é posto em uma linha; cada reação é uma coluna.</li>
@@ -917,19 +921,19 @@ flowchart LR
 </ul></li>
 <li>Metabólitos obtidos do meio ou secretados para ele são descritos em <strong>reações de troca</strong>, que permitem que o sistema receba e exporte metabólitos; valores máximos e mínimos podem ser definidos para essas reações.</li>
 </ul>
-<p><img src="img/07-Rede-Metabolica_8.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_8.png" class="img-fluid" alt="Da rede à matriz: à esquerda, o mapa do metabolismo central (glicólise, via das pentoses-fosfato e ciclo de Krebs) com um trecho do ciclo ampliado; no centro, as quatro reações desse trecho escritas com substratos, produtos e cofatores; à direita, a matriz estequiométrica correspondente."></p>
 <p><em>Fonte: <span class="citation" data-cites="hefzi2013"><span class="nocase">Hefzi et al.</span> (<a href="#ref-hefzi2013" role="doc-biblioref">2013</a>)</span>.</em></p>
 <p><strong>Pseudo-reações:</strong> podem ser adicionadas quando sabemos que existem metabólitos gerados ou consumidos além do escopo do nosso modelo:</p>
 <ul>
 <li>Reações de demanda</li>
 <li>Reações de fornecimento</li>
 </ul>
-<p><img src="img/07-Rede-Metabolica_9.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_9.png" class="img-fluid" alt="Limites de um modelo metabólico. Um frasco de cultura troca metabólitos com o meio (reações de troca); dentro da célula ampliada, o modelo metabólico se liga ao meio por reações de transporte, aos outros processos celulares por reações de sumidouro e de demanda, e produz biomassa."></p>
 </section>
 <section id="após-a-transformação-matemática" class="level2" data-number="6.4">
 <h2 data-number="6.4" class="anchored" data-anchor-id="após-a-transformação-matemática"><span class="header-section-number">6.4</span> Após a Transformação Matemática</h2>
 <p>O modelo pode ser usado para simular como as vias são usadas.</p>
-<p><img src="img/07-Rede-Metabolica_10.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_10.png" class="img-fluid" alt="O mesmo fluxograma das cinco etapas da reconstrução metabólica, agora com a etapa 4 (avaliação da rede) destacada."></p>
 <p><strong>Flux Balance Analysis (FBA):</strong></p>
 <ul>
 <li>Assume um estado estacionário.</li>
@@ -947,7 +951,7 @@ flowchart LR
 <li><strong>Teste Quantitativo</strong>: crítico para testar a capacidade de predição de parâmetros quantitativos do modelo — identificando erros como crescer quando não deveria, não crescer quando deveria, ou crescer mais rápido ou mais devagar do que o esperado.</li>
 </ul>
 <p><strong>Resolução de problemas — <em>Gap Filling</em>:</strong> nessa etapa, informações novas são usadas para preencher lacunas nos modelos.</p>
-<p><img src="img/07-Rede-Metabolica_11.png" class="img-fluid"></p>
+<p><img src="img/07-Rede-Metabolica_11.png" class="img-fluid" alt="O mesmo fluxograma das cinco etapas da reconstrução metabólica, agora com a etapa 5 (concatenação, disseminação e uso) destacada."></p>
 </section>
 <section id="estágio-5-concatenação-disseminação-e-uso" class="level2" data-number="6.6">
 <h2 data-number="6.6" class="anchored" data-anchor-id="estágio-5-concatenação-disseminação-e-uso"><span class="header-section-number">6.6</span> Estágio 5: Concatenação, Disseminação e Uso</h2>
@@ -961,7 +965,7 @@ flowchart LR
 <li>Systems Biology Ontology</li>
 <li>Systems Biology Graphical Notation</li>
 </ul>
-<p><img src="img/07-Rede-Metabolica_12.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"> <img src="img/07-Rede-Metabolica_13.png" class="r-stretch img-fluid quarto-figure quarto-figure-center"></p>
+<p><img src="img/07-Rede-Metabolica_12.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="O fluxograma das cinco etapas da reconstrução metabólica sem destaque: rede rascunho, curadoria manual, modelo matemático, avaliação da rede e concatenação, disseminação e uso, com retorno à curadoria."> <img src="img/07-Rede-Metabolica_13.png" class="r-stretch img-fluid quarto-figure quarto-figure-center" alt="Hexágono com seis aplicações de uma reconstrução metabólica em escala genômica, o centro da figura: (A) engenharia metabólica, redirecionando fluxos; (B) descoberta de genes, quando previsão e experimento discordam; (C) avaliação de fenótipos, classificando reações em essenciais, condicionalmente essenciais e não essenciais; (D) análise de redes e reações acopladas; (E) análise de dados ômicos para criar modelos de tecidos (fígado, pele, neurônio, baço); (F) modelagem de comunidades de microrganismos."></p>
 <p><strong>Exemplo de SBML:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span><span class="ex">?xml</span> version=<span class="st">"1.0"</span> encoding=<span class="st">"UTF-8"</span><span class="pp">?</span><span class="op">&gt;</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">&lt;</span>sbml <span class="va">xmlns</span><span class="op">=</span><span class="st">"http://www.sbml.org/sbml/level2/version4"</span> <span class="va">level</span><span class="op">=</span><span class="st">"2"</span> <span class="va">version</span><span class="op">=</span><span class="st">"4"</span><span class="op">&gt;</span></span>
@@ -1022,8 +1026,8 @@ flowchart LR
 </section>
 <section id="sec-questoes" class="level1" data-number="8">
 <h1 data-number="8"><span class="header-section-number">8</span> Questões de fixação</h1>
-<div class="quiz" data-titulo="Questões do Módulo 7" data-quiz="1" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev">
-<div class="quiz-questao" data-total-itens="5" data-tipo="ordenar" data-n="1">
+<div class="quiz" data-nota-minima="6" data-ia="https://corretor-biosis.nicholas-237.workers.dev" data-quiz="1" data-titulo="Questões do Módulo 7">
+<div class="quiz-questao" data-tipo="ordenar" data-n="1" data-total-itens="5">
 <div class="quiz-cabecalho">
 <strong>Questão 1</strong> <span class="quiz-tipo">Ordenar</span>
 </div>
@@ -1067,13 +1071,13 @@ Concatenação, disseminação e uso
 <strong>Questão 3</strong> <span class="quiz-tipo">Completar</span>
 </div>
 <div class="quiz-enunciado">
-<p>Na Análise de Balanço de Fluxo (FBA), assume-se o estado estacionário, descrito pela equação <strong>S · v =</strong> <span class="quiz-lacuna" data-tamanho="4" data-k="cTEtMzowOjB8emVybw==" data-j="0"></span>, em que <strong>v</strong> é o vetor de <span class="quiz-lacuna" data-j="1" data-k="cTEtMzoxOmZsdXhvfGZsdXhvcw=="></span>.</p>
+<p>Na Análise de Balanço de Fluxo (FBA), assume-se o estado estacionário, descrito pela equação <strong>S · v =</strong> <span class="quiz-lacuna" data-k="cTEtMzowOjB8emVybw==" data-tamanho="4" data-j="0"></span>, em que <strong>v</strong> é o vetor de <span class="quiz-lacuna" data-k="cTEtMzoxOmZsdXhvfGZsdXhvcw==" data-j="1"></span>.</p>
 </div>
 <div class="quiz-explicacao">
 <p>S · v = 0: a soma dos fluxos que produzem e consomem cada metabólito é zero, ou seja, não há acúmulo.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-k="cTEtNDox" data-n="4">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNDox" data-n="4">
 <div class="quiz-cabecalho">
 <strong>Questão 4</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1098,7 +1102,7 @@ a reação é espontânea, sem enzima.
 <p>“OU” indica isoenzimas. “E” (como em <em>sdhA</em> E <em>sdhB</em> E <em>sdhC</em> E <em>sdhD</em>) indica subunidades que precisam estar todas presentes.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="vf" data-k="cTEtNTow" data-n="5">
+<div class="quiz-questao" data-tipo="vf" data-multi="false" data-k="cTEtNTow" data-n="5">
 <div class="quiz-cabecalho">
 <strong>Questão 5</strong> <span class="quiz-tipo">Verdadeiro ou falso</span>
 </div>
@@ -1117,7 +1121,7 @@ Falso
 <p>Verdadeiro. É a convenção usada quando a localização é indeterminada.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="false" data-tipo="multipla" data-k="cTEtNjox" data-n="6">
+<div class="quiz-questao" data-tipo="multipla" data-multi="false" data-k="cTEtNjox" data-n="6">
 <div class="quiz-cabecalho">
 <strong>Questão 6</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1142,7 +1146,7 @@ Eliminam todos os ciclos da rede.
 <p>Por participarem de muitas reações, os metabólitos moeda ligam vias sem relação real entre si, encurtando artificialmente os caminhos.</p>
 </div>
 </div>
-<div class="quiz-questao" data-multi="true" data-tipo="multipla" data-k="cTEtNzowLDEsMg==" data-n="7">
+<div class="quiz-questao" data-tipo="multipla" data-multi="true" data-k="cTEtNzowLDEsMg==" data-n="7">
 <div class="quiz-cabecalho">
 <strong>Questão 7</strong> <span class="quiz-tipo">Múltipla escolha</span>
 </div>
@@ -1167,7 +1171,7 @@ Representa em proporções molares os componentes necessários para formar a cé
 <p>A reação de biomassa resume a composição celular (proteínas, RNA, DNA, lipídios, cofatores…) e é a função objetivo típica da FBA.</p>
 </div>
 </div>
-<div class="quiz-questao" data-n="8" data-tipo="discursiva">
+<div class="quiz-questao" data-tipo="discursiva" data-n="8">
 <div class="quiz-cabecalho">
 <strong>Questão 8</strong> <span class="quiz-tipo">Discursiva</span>
 </div>

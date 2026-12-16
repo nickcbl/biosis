@@ -682,7 +682,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div>
     <div class="quarto-title-meta-heading">Data de Modificação</div>
     <div class="quarto-title-meta-contents">
-      <p class="date-modified">14 de dezembro de 2026</p>
+      <p class="date-modified">16 de dezembro de 2026</p>
     </div>
   </div>
     
@@ -732,6 +732,8 @@ document.addEventListener('DOMContentLoaded', function () {
 <div>
 
 <pre class="mermaid mermaid-js">flowchart TD
+    accTitle: Pipeline de montagem genômica
+    accDescr: As reads pareadas passam pelo controle de qualidade com FastQC. Se a qualidade não for aceitável, são limpas com o Trimmomatic (adaptadores, bases de baixa qualidade, janela deslizante e comprimento mínimo). As reads limpas são montadas com SPAdes, MaSuRCA e MEGAHIT; as montagens são comparadas pelo número de contigs, tamanho total e maior contig, avaliadas com o QUAST (N50, L50, GC) e discutidas.
     A[Início] --&gt; B[Dados de Entrada&lt;br&gt;reads_R1.fastq.gz&lt;br&gt;reads_R2.fastq.gz]
     
     B --&gt; C[Parte 1: Controle de Qualidade&lt;br&gt;FastQC]
